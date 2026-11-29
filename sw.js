@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.12.3';
+const cacheName = cachePrefix + '1.13.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-theme-components.css",
@@ -13,7 +13,7 @@ const assetNames = [
   "statistics-reset.js",
   "progress-summary.css",
   'progress-bar.css', 'progress-bar.js',
-  'games-chest/games.json',
+  'games-chest/games.json', 'games-chest/pan-icon.png',
   'games-chest/sudoku-logo.svg',
   'games-chest/domino-logo.svg',
   'games-chest/eightaces-icon.png',
