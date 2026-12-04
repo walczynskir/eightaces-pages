@@ -551,7 +551,7 @@
     const pileLabel = (label, count) => prefs.showCounts ? label + ' · ' + count : label;
     const count = state.goals.reduce((total, pile) => total + pile.length, 0);
     byId("tableau").closest(".game").classList.toggle("game-won", finished);
-    GameVictory(finished, victory);
+    GameVictory(finished, victory, byId('tableau'));
     const blocked = isBlocked(finished);
     const gameStatus = lost() ? tr('Game lost.') : finished ? victory : blocked ? tr('No available moves.') : instructions;
     byId('status').textContent = gameStatus + ' · ' + count + '/104';
