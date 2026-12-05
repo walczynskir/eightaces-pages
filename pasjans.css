@@ -29,15 +29,22 @@
   --wash: var(--control-wash);
 }
 
+:root[data-theme] body > .gc-theme-header { max-inline-size: 1240px; }
+
+/* The shared felt surrounds both the tableau and the stock and waste piles. */
+.game .table-surface {
+  padding: clamp(9px, 1.5vw, 18px);
+  border-radius: clamp(20px, 4vw, 48px);
+  isolation: isolate;
+}
+.table-surface > :is(.solitaire-board, .supply) { position: relative; }
+
 .solitaire-board {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   --board-gap: clamp(4px, 1vw, 14px);
   gap: var(--board-gap);
   align-items: center;
-  background: var(--wash);
-  border-radius: var(--radius);
-  padding: clamp(4px, 1vw, 14px);
 }
 .solitaire .game { padding: clamp(5px, 2vw, 20px); }
 .card-rows, .goals { display: grid; gap: 8px; }
@@ -75,6 +82,15 @@ button.playing-card.selected, button.playing-card.legal {
 }
 button.playing-card.selected { background: var(--wash); }
 button.playing-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.table-surface button:is(.playing-card.empty, .stock-card:not(.has-stock)):not(.tile) {
+  color: var(--gc-theme-panel-ink);
+  border-color: color-mix(in srgb, var(--gc-theme-panel-line) 60%, white);
+}
+.game .table-surface button.playing-card:focus-visible {
+  outline-color: #fff4bd;
+  outline-offset: 2px;
+}
+[data-theme="contrast"] .game .table-surface button.playing-card:focus-visible { outline-color: white; }
 .supply-slot {
   display: grid;
   grid-template-rows: 1fr auto;
@@ -199,7 +215,7 @@ body.table-only > :is(header, footer) { display: none; }
 .table-only .solitaire { background: var(--bg); }
 body.table-only main.solitaire.gc-card-game-layout {
   /* Four card rows and the supply need five card heights. */
-  --fullscreen-non-card-height: 286px;
+  --fullscreen-non-card-height: 300px;
   --card-space: calc(100dvh - var(--fullscreen-non-card-height)
     - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
   --card-width: min(var(--normal-card-width), max(23px, calc(var(--card-space) / 7)));
@@ -216,6 +232,7 @@ body.table-only main.solitaire.gc-card-game-layout {
   max-width: 760px;
   margin-inline: auto;
 }
+.table-only .game .table-surface { padding: clamp(7px, 1.2vw, 16px); }
 .table-only #status {
   text-align: center;
 }
@@ -243,7 +260,6 @@ body.table-only main.solitaire.gc-card-game-layout {
   .table-only .solitaire {
     --normal-card-width: 56px;
   }
-  .table-only .solitaire-board { padding: 4px; }
   .table-only .card-rows, .table-only .goals { row-gap: 4px; }
   .table-only .solitaire > .game { padding-block: 4px !important; }
   .table-only .supply { margin-block-start: 2px; }
@@ -336,16 +352,10 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 :is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) body > footer {
   background-color: color-mix(in srgb, var(--paper) 92%, transparent);
 }
-:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .game,
-:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .solitaire-board {
+:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .game {
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
-}
-:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .playing-card.empty,
-:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .stock-card:not(.has-stock) {
-  border-color: #e5ead6;
-  color: #f5f5ec;
 }
 /* Keep the full portrait board visible and size covered marks per row. */
 @media (max-width: 600px) and (orientation: portrait) {
@@ -399,22 +409,10 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 [data-theme="classic"] .solitaire > .game {
   background: var(--classic-felt);
 }
-[data-theme="classic"] .solitaire-board {
-  background-color: transparent;
-}
 [data-theme="classic"] .supply-count {
   border-color: #e0ebdc;
 }
-[data-theme="classic"] .playing-card.empty,
-[data-theme="classic"] .stock-card:not(.has-stock) {
-  border-color: #dbe9da;
-  color: #f7f5eb;
-}
 [data-theme="classic"] .solitaire .playing-card.red { color: #b22132; }
-[data-theme="classic"] .solitaire .playing-card:focus-visible {
-  outline-color: #fff4bd;
-  outline-offset: 2px;
-}
 .solitaire .stock-pile.single-stock-card button.stock-card.has-stock:not(.tile),
 .solitaire .stock-pile.single-stock-card.revealed-on-stock::before {
   box-shadow: none;
@@ -436,20 +434,10 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 .tangerine-grove-theme body > footer {
   background: var(--paper);
 }
-.tangerine-grove-theme .solitaire > .game,
-.tangerine-grove-theme .solitaire-board {
+.tangerine-grove-theme .solitaire > .game {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-}
-.tangerine-grove-theme .supply {
-  background: transparent;
-  color: #fff2d5;
-  text-shadow: 0 1px 3px #17220e, 0 0 6px #17220e;
-}
-.tangerine-grove-theme .playing-card.empty {
-  border-color: #fff2d5;
-  color: #fff2d5;
 }
 @media (max-width: 600px) {
   .tangerine-grove-theme body:not(.table-only) {
@@ -529,7 +517,7 @@ html[dir="rtl"] .game-toolbar .history-icon { transform: scaleX(-1); }
 }
 body.table-only main.solitaire.gc-card-game-layout > .game-toolbar { margin-block: 0 10px; }
 @media (orientation: landscape) and (max-height: 520px) {
-  body.table-only main.solitaire.gc-card-game-layout { --fullscreen-non-card-height: 142px; }
+  body.table-only main.solitaire.gc-card-game-layout { --fullscreen-non-card-height: 152px; }
   body.table-only main.solitaire.gc-card-game-layout > .game-toolbar {
     margin-block-end: 2px;
     padding-block: 0;

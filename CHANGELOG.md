@@ -1,3 +1,7 @@
+# 1.17.3
+
+- Rzędy, stosy docelowe, talia i stos odrzuconych leżą na stole z obrzeżem i wzorem Garibaldki. Obrzeże i karty dopasowują się do pełnego ekranu.
+
 # 1.17.2
 
 - Pasek gry, nagłówek i panel „Moje postępy” korzystają z kolorów i odstępów Kierek i Garibaldki.

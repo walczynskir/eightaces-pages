@@ -42,16 +42,10 @@ html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body >
   background-color: var(--paper);
   color: var(--ink);
 }
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) :is(.solitaire > .game, .solitaire-board) {
+html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .solitaire > .game {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-}
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) :is(.supply, .playing-card.empty) {
-  color: #fff5e6;
-}
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .playing-card.empty {
-  border-color: #fff5e6;
 }
 
 
