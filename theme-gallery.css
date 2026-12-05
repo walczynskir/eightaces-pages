@@ -38,8 +38,7 @@ html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .table
 html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body:not(.table-only) {
   background-attachment: fixed;
 }
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body > :is(header, footer),
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .game-toolbar button {
+html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body > footer {
   background-color: var(--paper);
   color: var(--ink);
 }
@@ -72,6 +71,5 @@ html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .playi
   }
   html[data-scenic-reward="copper"] body:not(.table-only) .solitaire {
     background-position: center top;
-    padding-block-start: clamp(24px, 9vw, 52px);
   }
 }
