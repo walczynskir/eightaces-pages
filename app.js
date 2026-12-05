@@ -93,56 +93,20 @@
     render();
   }
   function openGallery() {
-    const [title, rewards, close, , , lockedLabel, activeLabel, unlockedLabel] = galleryLabels();
-    byId('gallery-title').textContent = title;
-    byId('gallery-rewards-title').textContent = rewards;
-    byId('gallery-close').textContent = close;
-    const ordinary = byId('gallery-ordinary');
-    const achievement = byId('gallery-rewards');
-    ordinary.replaceChildren();
-    achievement.replaceChildren();
-    const ordinaryIds = Object.keys(themes).filter(id => !rewardIds.includes(id));
-    for (const value of [...ordinaryIds, ...rewardIds]) {
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.disabled = themeLocked(value);
-      if (prefs.theme === value) button.setAttribute('aria-current', 'true');
-      const thumbnail = document.createElement('span');
-      thumbnail.className = 'theme-thumbnail';
-      thumbnail.setAttribute('aria-hidden', 'true');
-      const frame = document.createElement('iframe');
-      frame.src = '?' + new URLSearchParams({ miniatura: value, jezyk: prefs.language, rev: '1.5.2' });
-      frame.title = themeName(value);
-      frame.setAttribute('scrolling', 'no');
-      frame.tabIndex = -1;
-      frame.loading = 'lazy';
-      frame.inert = true;
-      frame.setAttribute('sandbox', 'allow-scripts');
-      thumbnail.append(frame);
-      button.append(thumbnail);
-      const name = document.createElement('strong');
-      name.textContent = themeName(value);
-      button.append(name);
-      const reward = progressBackup.rewardProgress(value, results);
-      if (reward || prefs.theme === value) {
-        const details = document.createElement('small');
-        details.textContent = reward
-          ? rewardGoal(reward) + (button.disabled ? ' · ' + new Intl.NumberFormat(prefs.language).format(reward.count) + '/' + new Intl.NumberFormat(prefs.language).format(reward.goal) : '')
-          : activeLabel;
-        if (reward) details.textContent += ' · ' + (button.disabled ? lockedLabel : unlockedLabel);
-        button.append(details);
-      }
-      button.onclick = () => {
-        gallery.close();
-        applyTheme(value);
-        byId('theme').focus();
-      };
-      item.append(button);
-      (reward ? achievement : ordinary).append(item);
-    }
-    gallery.showModal();
+    GamesChestThemeGallery.open(gallery, {
+      entries: Object.keys(themes).map(id => {
+        const reward = progressBackup.rewardProgress(id, results);
+        return {
+          id, label: themeName(id), available: !themeLocked(id),
+          reward: reward && { ...reward, description: rewardGoal(reward) }
+        };
+      }),
+      featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame('?' + new URLSearchParams({ miniatura: id, jezyk: prefs.language }), label, true),
+      choose: applyTheme
+    });
   }
+
   const requestedThumbnail = params.get('miniatura');
   const thumbnailTheme = Object.hasOwn(themes, requestedThumbnail) ? requestedThumbnail : null;
   let wins = 0;
