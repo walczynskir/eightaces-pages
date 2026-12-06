@@ -1,4 +1,5 @@
 (() => {
+  const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
   const scoring = PasjansResults;
   const progressBackup = PasjansProgressBackup;
@@ -91,18 +92,6 @@
     save();
     render();
   }
-  const previewRows = (() => {
-    const face = (rank, suit) => ({ rank, suit });
-    return [
-      [{ role: 'column', cards: [face('K', 'spades')] }, { role: 'column', cards: [face('Q', 'hearts')] },
-        { role: 'column', cards: [face('9', 'diamonds')] }, { role: 'column', cards: [face('J', 'clubs')] }],
-      [{ role: 'stock', cards: [{ back: 'primary' }] }, { role: 'foundation', cards: [face('A', 'diamonds')] },
-        { role: 'foundation', cards: [face('2', 'spades')] }, { role: 'foundation', cards: [] },
-        { role: 'waste', cards: [face('10', 'clubs')] }],
-      [{ role: 'column', cards: [face('7', 'hearts')] }, { role: 'column', cards: [face('8', 'clubs')] },
-        { role: 'column', cards: [face('6', 'diamonds')] }, { role: 'column', cards: [face('5', 'spades')] }]
-    ];
-  })();
   function openGallery() {
     GamesChestThemeGallery.open(gallery, {
       entries: Object.keys(themes).map(id => {
@@ -113,9 +102,7 @@
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.tableau({
-        palette: paletteFor(id), scenery: id === 'night-sky' ? 'navy' : id, rows: previewRows, label
-      }),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.17.6`, label),
       choose: applyTheme
     });
   }
@@ -178,8 +165,6 @@
   const newGameLabels = ['Nowy pasjans', 'New solitaire', 'Nuevo solitario', 'Neue Patience',
     '新接龙', 'नया सॉलिटेयर', 'Nouveau solitaire', 'سوليتير جديد', 'Nuovo solitario', 'Новий пасьянс'];
 
-  const suits = ['♠', '♥', '♣', '♦'];
-  const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const tr = text => i18n.text(text, prefs.language);
   const refKey = ref => ref.group + (ref.index ?? '') + (ref.count > 1 ? '-' + ref.count : '');
 
@@ -368,24 +353,8 @@
   }
 
   function cardNode(card, label, empty, ref) {
-    const rank = ranks[engine.rank(card) - 1];
-    const suit = suits[engine.suit(card)];
-    const face = card === undefined ? '' : rank + suit;
-    const element = ref ? button('', event => choose(ref, event)) : document.createElement('span');
-    if (face) {
-      const value = document.createElement('span');
-      value.className = 'card-rank';
-      value.textContent = rank;
-      const symbol = document.createElement('span');
-      symbol.className = 'card-suit';
-      symbol.textContent = suit;
-      element.append(value, symbol);
-    } else {
-      element.textContent = '·';
-    }
-    element.className = 'playing-card';
-    if (card === undefined) element.classList.add('empty');
-    if ([1, 3].includes(engine.suit(card))) element.classList.add('red');
+    const face = boardView.cardName(card);
+    const element = boardView.card(card, ref ? button('', event => choose(ref, event)) : undefined);
     if (ref) {
       const active = Boolean(selected && refKey(selected) === refKey(ref));
       element.dataset.card = refKey(ref);
@@ -396,12 +365,6 @@
       element.classList.toggle('legal', legal);
       if (state.drawn.length && ref.group !== 'drawn') element.disabled = !legal;
     }
-    return element;
-  }
-
-  function section(className) {
-    const element = document.createElement('div');
-    element.className = className;
     return element;
   }
 
@@ -522,18 +485,6 @@
     fullscreen.setAttribute('aria-label', fullscreenLabel);
     fullscreen.title = fullscreenLabel;
 
-    function supplySlot(content, count) {
-      const slot = section('supply-slot');
-      slot.append(content);
-      if (prefs.showCounts) {
-        const badge = document.createElement('span');
-        badge.className = 'supply-count';
-        badge.setAttribute('aria-hidden', 'true');
-        badge.textContent = count;
-        slot.append(badge);
-      }
-      return slot;
-    }
     const drawCount = state.stock.length || (state.recycle ? state.waste.length : 0);
     const wasteRef = { group: 'waste' };
     const drawnTop = engine.top(state.drawn);
@@ -545,44 +496,25 @@
       : cardNode(drawnTop, pileLabel(drawn, state.stock.length), empty, drawnRef);
     if (drawnTop === undefined) {
       stockCard.dataset.action = 'draw';
-      stockCard.className = 'playing-card stock-card';
+      boardView.stockFace(stockCard, { available: drawCount > 0 });
       stockCard.setAttribute('aria-label', draw + ' · ' + pileLabel(stock, state.stock.length));
       stockCard.title = draw;
-      stockCard.classList.toggle('has-stock', drawCount > 0);
     }
-    const stockPile = section('stock-pile');
-    stockPile.classList.toggle('single-stock-card', (drawnTop === undefined ? drawCount : state.stock.length) === 1);
-    stockPile.classList.toggle('revealed-on-stock', drawnTop !== undefined && state.stock.length > 0);
-    stockPile.append(stockCard);
+    const stockPile = boardView.stockPile(stockCard, {
+      count: drawnTop === undefined ? drawCount : state.stock.length, revealed: drawnTop !== undefined
+    });
     const wasteCard = cardNode(engine.top(state.waste), pileLabel(waste, state.waste.length), empty, wasteRef);
     wasteCard.disabled = !state.drawn.length && !state.waste.length;
-    byId('supply').replaceChildren(
-      supplySlot(stockPile, state.stock.length),
-      supplySlot(wasteCard, state.waste.length)
-    );
-    const left = section('card-rows left-rows');
-    const right = section('card-rows');
-    const goals = section('goals');
-    state.rows.forEach((pile, index) => {
-      const line = section('card-row');
-      line.style.setProperty('--covered-count', Math.max(1, pile.length - 1));
-      const movable = state.drawn.length ? 1 : engine.sequenceLength(state, index);
-      for (let position = 0; position < pile.length - 1; position++) {
-        const count = pile.length - position;
-        const ref = count <= movable ? { group: 'rows', index, count } : undefined;
-        const covered = cardNode(pile[position], row + ' ' + (index + 1) + ' · ×' + count, empty, ref);
-        covered.classList.add('covered');
-        line.append(covered);
-      }
-      line.append(cardNode(engine.top(pile), row + ' ' + (index + 1), empty, { group: 'rows', index }));
-      (index < 4 ? left : right).append(line);
+    boardView.supply(byId('supply'), [
+      { element: stockPile, count: state.stock.length },
+      { element: wasteCard, count: state.waste.length }
+    ], prefs.showCounts);
+    const movable = state.rows.map((_, index) => state.drawn.length ? 1 : engine.sequenceLength(state, index));
+    boardView.tableau(byId('tableau'), state, (card, ref, covered) => {
+      const label = (ref.group === 'rows' ? row : goal) + ' ' + (ref.index + 1);
+      const target = covered && ref.count > movable[ref.index] ? undefined : ref;
+      return cardNode(card, covered ? label + ' · ×' + ref.count : label, empty, target);
     });
-    state.goals.forEach((pile, index) => {
-      goals.append(cardNode(engine.top(pile), goal + ' ' + (index + 1), empty, { group: 'goals', index }));
-    });
-    const tableau = byId('tableau');
-    tableau.style.setProperty('--max-covered-count', Math.max(1, ...state.rows.map(pile => pile.length - 1)));
-    tableau.replaceChildren(left, goals, right);
     if (activeCard) (document.querySelector('[data-card="' + activeCard + '"]:not(:disabled)') ?? stockCard).focus();
     if (activeAction) (document.querySelector('[data-action="' + activeAction + '"]:not(:disabled)') ?? stockCard).focus();
     renderSettings();

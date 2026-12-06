@@ -1,5 +1,9 @@
 # 1.17.3
 
+## 1.17.6
+
+- Miniatury motywów korzystają z tego samego renderera stołu co rozgrywka. Motywy jednolite i obrazkowe pokazują ten sam układ i kadr.
+
 ## 1.17.5
 
 - W miniaturach motywów obrazkowych ilustracja zajmuje większą część kadru. Stół i karty widać u dołu.

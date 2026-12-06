@@ -1,0 +1,46 @@
+body.gc-solitaire-preview { margin: 0; overflow: hidden; }
+body.gc-solitaire-preview > .solitaire {
+  --card-width: 35px;
+  --card-min-height: 34px;
+  display: grid;
+  place-items: end center;
+  inline-size: 100vw;
+  block-size: 100vh;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0 0 12px;
+}
+.gc-solitaire-preview > .solitaire > .game {
+  inline-size: 500px;
+  min-block-size: 0;
+  margin: 0;
+  padding: 6px;
+  gap: 4px;
+}
+.gc-solitaire-preview .game .table-surface { padding: 9px 16px; }
+.gc-solitaire-preview .solitaire-board { --card-spacing: 23px; --board-gap: 8px; }
+.gc-solitaire-preview :is(.card-rows, .goals) { gap: 4px; }
+.gc-solitaire-preview .playing-card {
+  --face-step: 18px;
+}
+.gc-solitaire-preview .supply { margin-block-start: 5px; }
+.gc-solitaire-preview .supply .playing-card { width: var(--card-width); }
+.gc-solitaire-preview .supply h2,
+.gc-solitaire-preview .supply > div > span:not(.playing-card) { display: none; }
+.gc-solitaire-preview[data-game="garibaldka"] > .solitaire { --card-width: 31px; }
+.gc-solitaire-preview[data-game="garibaldka"] > .solitaire > .game { inline-size: 432px; }
+.gc-solitaire-preview[data-game="garibaldka"] .supply { margin-block-start: 0; }
+.gc-solitaire-preview[data-game="garibaldka"] .supply > div { flex-basis: 3.4em; }
+
+:root[data-scenery="tropics"] .gc-solitaire-preview > .solitaire {
+  background-size: 145% auto;
+  background-position: 28% 78%;
+}
+:root[data-scenery="copper"] .gc-solitaire-preview > .solitaire {
+  background-image: url("copper-portrait.webp");
+  background-position: center top;
+}
+:root[data-scenery="starry-sky"] .gc-solitaire-preview > .solitaire {
+  background-image: url("andromeda-portrait.webp");
+  background-position: center 42%;
+}

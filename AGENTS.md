@@ -8,4 +8,4 @@
 
 - Galeria motywów korzysta z `shared-theme-gallery.js` i `shared-theme-gallery.css` z szablonu Games Chest. Gra przekazuje miniatury, katalog i warunki odblokowania. Komponent obsługuje podział na motywy zwykłe i nagrody, postęp, wybór i fokus.
 
-- Przycisk aktywnego motywu otwiera pełną galerię. Galeria i miniatury układu kart korzystają z pakietu `@games-chest/ui`. Gra dostarcza układ stosów i rewersy oraz zachowuje dotychczasowe progi i zapisane odblokowania. Polecenie `npm run check:ui` porównuje wygenerowane zasoby z przypiętą biblioteką.
+- Przycisk aktywnego motywu otwiera pełną galerię. Galeria i miniatury układu kart korzystają z pakietu `@games-chest/ui`. Rozgrywka i podgląd używają tego samego renderera `solitaire-board` i arkuszy stołu. Podgląd przekazuje przykładowe rozdanie oraz używa wspólnego kadru dla wszystkich motywów. Polecenie `npm run check:ui` porównuje wygenerowane zasoby z przypiętą biblioteką.

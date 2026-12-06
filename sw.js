@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.17.5';
+const cacheName = cachePrefix + '1.17.6';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
@@ -20,7 +20,7 @@ const assetNames = [
   'games-chest/gomoku-icon.png',
   'games-chest/kierki-icon.png',
 
-  'index.html', 'credits.html', 'version.json', 'manifest.webmanifest',
+  'index.html', 'theme-preview.html', 'theme-preview.js', 'credits.html', 'version.json', 'manifest.webmanifest',
   'logo.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'settings-gear.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'style.css', 'shared-settings.css', 'themes.css', 'shared-game.css', 'pasjans.css',
   'shared-victory.css', 'games-chest-menu.css', 'theme-gallery.css',
@@ -32,18 +32,6 @@ const assetNames = [
   "vendor/games-chest-ui/card-backs.css",
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
-  "vendor/games-chest-ui/court/jack-clubs.svg",
-  "vendor/games-chest-ui/court/jack-diamonds.svg",
-  "vendor/games-chest-ui/court/jack-hearts.svg",
-  "vendor/games-chest-ui/court/jack-spades.svg",
-  "vendor/games-chest-ui/court/king-clubs.svg",
-  "vendor/games-chest-ui/court/king-diamonds.svg",
-  "vendor/games-chest-ui/court/king-hearts.svg",
-  "vendor/games-chest-ui/court/king-spades.svg",
-  "vendor/games-chest-ui/court/queen-clubs.svg",
-  "vendor/games-chest-ui/court/queen-diamonds.svg",
-  "vendor/games-chest-ui/court/queen-hearts.svg",
-  "vendor/games-chest-ui/court/queen-spades.svg",
   "vendor/games-chest-ui/garden.webp",
   "vendor/games-chest-ui/manifest.json",
   "vendor/games-chest-ui/orange-grove.webp",
@@ -51,10 +39,9 @@ const assetNames = [
   "vendor/games-chest-ui/shared-theme-components.css",
   "vendor/games-chest-ui/shared-theme-gallery.css",
   "vendor/games-chest-ui/shared-theme-gallery.js",
+  "vendor/games-chest-ui/solitaire-board.js",
+  "vendor/games-chest-ui/solitaire-preview.css",
   "vendor/games-chest-ui/starry-sky.webp",
-  "vendor/games-chest-ui/theme-tableau.css",
-  "vendor/games-chest-ui/theme-tableau.html",
-  "vendor/games-chest-ui/theme-tableau.js",
   "vendor/games-chest-ui/tropics.webp",
   // END GAMES CHEST UI
 ];

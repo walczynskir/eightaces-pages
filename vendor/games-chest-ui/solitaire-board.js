@@ -1,0 +1,103 @@
+(() => {
+  const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const suits = ['♠', '♥', '♣', '♦'];
+  const rankOf = card => ranks[card % 13];
+  const suitOf = card => suits[Math.floor(card / 13) % 4];
+
+  function node(tag, name, text) {
+    const element = document.createElement(tag);
+    if (name) element.className = name;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function cardName(card) {
+    return card === undefined ? '' : rankOf(card) + suitOf(card);
+  }
+
+  function card(card, element = node('span')) {
+    element.className = 'playing-card';
+    if (card === undefined) {
+      element.classList.add('empty');
+      element.textContent = '·';
+      return element;
+    }
+    const suit = suitOf(card);
+    element.classList.toggle('red', suit === '♥' || suit === '♦');
+    element.append(node('span', 'card-rank', rankOf(card)), node('span', 'card-suit', suit));
+    return element;
+  }
+
+  function tableau(container, { rows, goals, incomingRow = -1 }, draw = value => card(value)) {
+    const left = node('div', 'card-rows left-rows');
+    const center = node('div', 'goals');
+    const right = node('div', 'card-rows right-rows');
+    const halfway = rows.length / 2;
+    rows.forEach((pile, index) => {
+      const row = node('div', 'card-row');
+      const coveredCount = index === incomingRow ? pile.length : pile.length - 1;
+      row.style.setProperty('--covered-count', Math.max(1, coveredCount));
+      for (let position = 0; position < coveredCount; position++) {
+        const element = draw(pile[position], { group: 'rows', index, count: pile.length - position }, true);
+        element.classList.add('covered');
+        row.append(element);
+      }
+      row.append(draw(pile.at(-1), { group: 'rows', index }, false));
+      (index < halfway ? left : right).append(row);
+    });
+    goals.forEach((pile, index) => center.append(draw(pile.at(-1), { group: 'goals', index }, false)));
+    container.style.setProperty('--max-covered-count', Math.max(1, ...rows.map(pile => pile.length - 1)));
+    container.replaceChildren(left, center, right);
+  }
+
+  function stockFace(element, { available, secondary = false }) {
+    element.className = 'playing-card stock-card';
+    element.classList.toggle('has-stock', available);
+    element.classList.toggle('second-deck-back', secondary);
+    return element;
+  }
+
+  function stockPile(element, { count, revealed }) {
+    const pile = node('div', 'stock-pile');
+    pile.classList.toggle('single-stock-card', count === 1);
+    pile.classList.toggle('revealed-on-stock', revealed && count > 0);
+    pile.append(element);
+    return pile;
+  }
+
+  function supply(container, piles, showCounts) {
+    container.replaceChildren(...piles.map(({ element, count }) => {
+      const slot = node('div', 'supply-slot');
+      slot.append(element);
+      if (showCounts) {
+        const badge = node('span', 'supply-count', count);
+        badge.setAttribute('aria-hidden', 'true');
+        slot.append(badge);
+      }
+      return slot;
+    }));
+  }
+
+  function playerPiles(container, name, piles) {
+    const heading = node('h2');
+    heading.append(node('span', 'gc-player-name', name));
+    container.replaceChildren(heading, ...piles.map(({ element, caption, covered }) => {
+      const wrapper = node('div');
+      wrapper.append(element, node('span', '', caption));
+      if (covered) wrapper.append(covered);
+      return wrapper;
+    }));
+  }
+
+  function previewTheme() {
+    const id = new URLSearchParams(location.search).get('theme') || 'classic';
+    const root = document.documentElement;
+    root.dataset.theme = ({ garden: 'sage', 'orange-grove': 'tangerine', 'starry-sky': 'night-sky' })[id] ?? id;
+    root.dataset.scenery = id === 'night-sky' ? 'navy' : id;
+    root.dataset.scenicReward = id;
+    root.classList.toggle('garden-theme', id === 'garden');
+    root.classList.toggle('tangerine-grove-theme', id === 'orange-grove');
+  }
+
+  globalThis.GamesChestSolitaireBoard = { card, cardName, tableau, stockFace, stockPile, supply, playerPiles, previewTheme };
+})();
