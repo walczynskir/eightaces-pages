@@ -1,15 +1,12 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.17.3';
+const cacheName = cachePrefix + '1.17.4';
 const scope = self.registration.scope;
 const assetNames = [
-  "shared-theme-gallery.js", "shared-theme-gallery.css",
   "shared-welcome.js", "shared-welcome.css",
-  "shared-theme-components.css",
   "game-update.js",
   "game-install.js",
   "shared-footer.css",
   "shared-footer.js",
-  "card-backs.css",
   "games-chest/domino-icon.png",
 
   "statistics-reset.js",
@@ -25,12 +22,41 @@ const assetNames = [
 
   'index.html', 'credits.html', 'version.json', 'manifest.webmanifest',
   'logo.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'settings-gear.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
-  'style.css', 'shared-settings.css', 'shared-palettes.css', 'themes.css', 'shared-game.css', 'pasjans.css',
+  'style.css', 'shared-settings.css', 'themes.css', 'shared-game.css', 'pasjans.css',
   'shared-victory.css', 'games-chest-menu.css', 'theme-gallery.css',
   'app.js', 'settings-strings.js', 'shared-preferences.js', 'shared-progress-backup.js', 'progress-backup.js', 'preferences-strings.js', 'results.js', 'move-worker.js', 'engine.js', 'locales.js', 'i18n.js', 'strings.js', 'game-help.js',
   'shared-victory.js', 'games-chest-menu.js', 'credits.js',
-  'garden.webp', 'tropics.webp', 'beach.webp', 'orange-grove.webp',
-  'copper-table.webp', 'copper-portrait.webp', 'starry-sky.webp', 'andromeda-portrait.webp'
+  // BEGIN GAMES CHEST UI
+  "vendor/games-chest-ui/andromeda-portrait.webp",
+  "vendor/games-chest-ui/beach.webp",
+  "vendor/games-chest-ui/card-backs.css",
+  "vendor/games-chest-ui/copper-portrait.webp",
+  "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/court/jack-clubs.svg",
+  "vendor/games-chest-ui/court/jack-diamonds.svg",
+  "vendor/games-chest-ui/court/jack-hearts.svg",
+  "vendor/games-chest-ui/court/jack-spades.svg",
+  "vendor/games-chest-ui/court/king-clubs.svg",
+  "vendor/games-chest-ui/court/king-diamonds.svg",
+  "vendor/games-chest-ui/court/king-hearts.svg",
+  "vendor/games-chest-ui/court/king-spades.svg",
+  "vendor/games-chest-ui/court/queen-clubs.svg",
+  "vendor/games-chest-ui/court/queen-diamonds.svg",
+  "vendor/games-chest-ui/court/queen-hearts.svg",
+  "vendor/games-chest-ui/court/queen-spades.svg",
+  "vendor/games-chest-ui/garden.webp",
+  "vendor/games-chest-ui/manifest.json",
+  "vendor/games-chest-ui/orange-grove.webp",
+  "vendor/games-chest-ui/shared-palettes.css",
+  "vendor/games-chest-ui/shared-theme-components.css",
+  "vendor/games-chest-ui/shared-theme-gallery.css",
+  "vendor/games-chest-ui/shared-theme-gallery.js",
+  "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/theme-tableau.css",
+  "vendor/games-chest-ui/theme-tableau.html",
+  "vendor/games-chest-ui/theme-tableau.js",
+  "vendor/games-chest-ui/tropics.webp",
+  // END GAMES CHEST UI
 ];
 const assets = new Set(assetNames.map(name => new URL(name, scope).href));
 

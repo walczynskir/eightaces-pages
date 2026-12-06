@@ -4,7 +4,6 @@
   const progressBackup = PasjansProgressBackup;
   const i18n = DominoI18n;
   const byId = id => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
   const key = 'pasjans.v1';
   const themes = {
     classic: 'Classic', garden: 'Garden', tropics: 'Tropics', beach: 'Beach', porcelain: 'Porcelain', ink: 'Ink & paper', sage: 'Sage', studio: 'Studio',
@@ -42,6 +41,7 @@
   const featuredThemes = ['classic', 'garden', 'tropics', 'beach', 'ukraine'];
   const prefs = { language: 'pl', theme: 'classic', contrast: false, large: false, sameSuit: false, recycle: false, kingsOnly: true, showCounts: false, showUndo: false };
   const rewardIds = progressBackup.rewardIds;
+  const paletteFor = id => ({ garden: 'sage', 'orange-grove': 'tangerine', 'starry-sky': 'night-sky' })[id] ?? id;
   const gallery = byId('theme-gallery');
   const galleryCopy = {
     pl: ['Więcej motywów…', 'Za osiągnięcia', 'Zamknij', 'Pomarańczowy gaj', 'wygranych', 'Zablokowany', 'Aktywny', 'Odblokowany'],
@@ -88,10 +88,21 @@
   }
   function applyTheme(value) {
     prefs.theme = value;
-    prefs.contrast = false;
     save();
     render();
   }
+  const previewRows = (() => {
+    const face = (rank, suit) => ({ rank, suit });
+    return [
+      [{ role: 'column', cards: [face('K', 'spades')] }, { role: 'column', cards: [face('Q', 'hearts')] },
+        { role: 'column', cards: [face('9', 'diamonds')] }, { role: 'column', cards: [face('J', 'clubs')] }],
+      [{ role: 'stock', cards: [{ back: 'primary' }] }, { role: 'foundation', cards: [face('A', 'diamonds')] },
+        { role: 'foundation', cards: [face('2', 'spades')] }, { role: 'foundation', cards: [] },
+        { role: 'waste', cards: [face('10', 'clubs')] }],
+      [{ role: 'column', cards: [face('7', 'hearts')] }, { role: 'column', cards: [face('8', 'clubs')] },
+        { role: 'column', cards: [face('6', 'diamonds')] }, { role: 'column', cards: [face('5', 'spades')] }]
+    ];
+  })();
   function openGallery() {
     GamesChestThemeGallery.open(gallery, {
       entries: Object.keys(themes).map(id => {
@@ -102,13 +113,13 @@
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.frame('?' + new URLSearchParams({ miniatura: id, jezyk: prefs.language }), label, true),
+      preview: ({ id, label }) => GamesChestThemeGallery.tableau({
+        palette: paletteFor(id), scenery: id === 'night-sky' ? 'navy' : id, rows: previewRows, label
+      }),
       choose: applyTheme
     });
   }
 
-  const requestedThumbnail = params.get('miniatura');
-  const thumbnailTheme = Object.hasOwn(themes, requestedThumbnail) ? requestedThumbnail : null;
   let wins = 0;
   let legacyCopper = false;
   let unlockedThemes = [];
@@ -123,7 +134,7 @@
   const drawnRef = { group: 'drawn' };
   let saved = true;
   try {
-    const stored = thumbnailTheme ? null : JSON.parse(localStorage.getItem(key));
+    const stored = JSON.parse(localStorage.getItem(key));
     Object.assign(prefs, stored?.prefs);
     wins = stored?.wins ?? 0;
     legacyCopper = stored?.legacyCopper ?? (wins >= 3);
@@ -138,16 +149,6 @@
       future = stored.future ?? [];
     }
   } catch { /* Start with a fresh deal if storage cannot be read. */ }
-  if (thumbnailTheme) {
-    document.documentElement.classList.add('theme-thumbnail-page');
-    prefs.theme = thumbnailTheme;
-    prefs.language = i18n.languages.includes(params.get('jezyk')) ? params.get('jezyk') : 'pl';
-    let seed = 731;
-    state = engine.deal(prefs, () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    });
-  }
   state ??= engine.deal(prefs);
   function newSession() {
     const id = crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
@@ -173,7 +174,7 @@
   let initialState = structuredClone(loadedSave?.initialState ?? history[0] ?? state);
   const earnedThemes = () => progressBackup.earnedThemes(results, unlockedThemes);
   const themeLocked = theme => rewardIds.includes(theme) && !earnedThemes().includes(theme);
-  if (!thumbnailTheme && (themeLocked(prefs.theme) || !Object.hasOwn(themes, prefs.theme))) prefs.theme = 'classic';
+  if (themeLocked(prefs.theme) || !Object.hasOwn(themes, prefs.theme)) prefs.theme = 'classic';
   const newGameLabels = ['Nowy pasjans', 'New solitaire', 'Nuevo solitario', 'Neue Patience',
     '新接龙', 'नया सॉलिटेयर', 'Nouveau solitaire', 'سوليتير جديد', 'Nuovo solitario', 'Новий пасьянс'];
 
@@ -187,7 +188,6 @@
   const lost = () => results.records[session.id]?.outcome === 'loss';
 
   function save() {
-    if (thumbnailTheme) return;
     try {
       localStorage.setItem(key, serializeSave());
       saved = true;
@@ -267,7 +267,7 @@
   let blockedSearch;
 
   function isBlocked(finished) {
-    if (thumbnailTheme || finished || lost() || engine.hasImmediateMove(state)) {
+    if (finished || lost() || engine.hasImmediateMove(state)) {
       blockedSearch?.worker?.terminate();
       blockedSearch = undefined;
       return false;
@@ -433,7 +433,6 @@
     currentStatistics, renderProgress);
 
   function renderProgress() {
-    if (thumbnailTheme) return;
     const next = rewardIds.find(themeLocked);
     const reward = next && { name: themeName(next), ...progressBackup.rewardProgress(next, results) };
     const shownWins = statisticsReset.count('wins', wins);
@@ -454,7 +453,7 @@
     const garden = prefs.theme === 'garden' && !prefs.contrast;
     const grove = prefs.theme === 'orange-grove' && !prefs.contrast;
     const root = document.documentElement;
-    root.dataset.theme = prefs.contrast ? 'contrast' : garden ? 'sage' : grove ? 'tangerine' : prefs.theme === 'starry-sky' ? 'night-sky' : prefs.theme;
+    root.dataset.theme = prefs.contrast ? 'contrast' : paletteFor(prefs.theme);
     root.dataset.scenicReward = prefs.contrast ? '' : prefs.theme;
     root.classList.toggle('tangerine-grove-theme', grove);
     root.classList.toggle('garden-theme', garden);
@@ -478,12 +477,7 @@
     byId('pick-variant').title = byId('pick-variant').getAttribute('aria-label');
     byId('language-label').textContent = tr('Language');
     byId('theme-label').textContent = tr('Appearance');
-    const visibleThemes = [...new Set([...featuredThemes.filter(id => !themeLocked(id)), prefs.theme])];
-    themeSelect.replaceChildren(
-      ...visibleThemes.map(value => new Option(themeName(value), value)),
-      new Option(galleryLabels()[0], 'more')
-    );
-    themeSelect.value = prefs.theme;
+    byId('current-theme').textContent = themeName(prefs.theme);
     byId('undo').querySelector('.history-label').textContent = undo;
     byId('undo').setAttribute('aria-label', undo);
     byId('undo').title = undo;
@@ -631,17 +625,7 @@
 
   i18n.addLanguages(byId('language'));
   byId('language').value = prefs.language;
-  const themeSelect = byId('theme');
-  themeSelect.translate = false;
-  themeSelect.onchange = () => {
-    const value = themeSelect.value;
-    if (value === 'more') {
-      themeSelect.value = prefs.theme;
-      openGallery();
-    } else if (Object.hasOwn(themes, value) && !themeLocked(value)) {
-      applyTheme(value);
-    }
-  };
+  byId('theme').onclick = openGallery;
   for (const name of ['language', 'large', 'sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']) {
     const control = byId(name);
     if (control.type === 'checkbox') control.checked = prefs[name];

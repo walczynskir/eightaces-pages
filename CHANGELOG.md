@@ -1,5 +1,9 @@
 # 1.17.3
 
+## 1.17.4
+
+- Przycisk aktywnego motywu otwiera pełną galerię. Miniatury renderuje wspólna biblioteka Games Chest UI z przykładowego układu kart. Galeria jest dostępna offline.
+
 - Rzędy, stosy docelowe, talia i stos odrzuconych leżą na stole z obrzeżem i wzorem Garibaldki. Obrzeże i karty dopasowują się do pełnego ekranu.
 
 # 1.17.2

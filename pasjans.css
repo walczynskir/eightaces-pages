@@ -319,7 +319,7 @@ body.large button[data-card="waste"] .card-rank { font-size: min(clamp(17px, 3.2
 body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5vw, 36px), calc(var(--card-width) * 0.55)); }
 
 .garden-theme {
-  --scenic-background: linear-gradient(#17251738, #17251738), url("garden.webp") center / cover no-repeat;
+  --scenic-background: linear-gradient(#17251738, #17251738), url("vendor/games-chest-ui/garden.webp") center / cover no-repeat;
   background-color: var(--bg);
 }
 :root[data-theme="tropics"] {
@@ -330,7 +330,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   --accent: #184e77;
   --line: #9eb6bf;
   --wash: #dcebef;
-  --scenic-background: linear-gradient(#12304b30, #0d354230), url("tropics.webp") center / cover no-repeat;
+  --scenic-background: linear-gradient(#12304b30, #0d354230), url("vendor/games-chest-ui/tropics.webp") center / cover no-repeat;
   background-color: var(--bg);
 }
 :root[data-theme="beach"] {
@@ -342,7 +342,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   --line: #9eaeb0;
   --wash: #e7eee8;
   --control-radius: 3px;
-  --scenic-background: linear-gradient(#123c451a, #123c4538), url("beach.webp") center / cover no-repeat;
+  --scenic-background: linear-gradient(#123c451a, #123c4538), url("vendor/games-chest-ui/beach.webp") center / cover no-repeat;
   background-color: var(--bg);
 }
 :is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) body,
@@ -429,7 +429,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 
 .tangerine-grove-theme body,
 .tangerine-grove-theme .table-only .solitaire {
-  background: linear-gradient(90deg, transparent, #14220c38 28% 72%, transparent), url("orange-grove.webp") center / cover no-repeat fixed #19240d;
+  background: linear-gradient(90deg, transparent, #14220c38 28% 72%, transparent), url("vendor/games-chest-ui/orange-grove.webp") center / cover no-repeat fixed #19240d;
 }
 .tangerine-grove-theme body > footer {
   background: var(--paper);
@@ -443,7 +443,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   .tangerine-grove-theme body:not(.table-only) {
     background: linear-gradient(90deg, transparent, #19240d55 30% 70%, transparent),
       linear-gradient(to bottom, transparent 68%, #19240d) center 110px / 100% calc(100vw * 2 / 3) no-repeat,
-      url("orange-grove.webp") center 110px / 100% auto no-repeat #19240d;
+      url("vendor/games-chest-ui/orange-grove.webp") center 110px / 100% auto no-repeat #19240d;
   }
 }
 

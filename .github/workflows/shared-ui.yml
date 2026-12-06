@@ -1,0 +1,59 @@
+name: Galeria i biblioteka Games Chest UI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  schedule:
+    - cron: '34 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pobierz przypięte zależności
+        env:
+          UI_READ_KEY: ${{ secrets.GAMES_CHEST_UI_READ_KEY }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          umask 077
+          key_dir=$(mktemp -d)
+          trap 'rm -rf -- "$key_dir"' EXIT
+          printf '%s\n' "$UI_READ_KEY" > "$key_dir/key"
+          unset UI_READ_KEY
+          curl --fail --silent --show-error https://api.github.com/meta |
+            jq -r '.ssh_keys[] | "github.com " + .' > "$key_dir/known_hosts"
+          test -s "$key_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key_dir/known_hosts -i $key_dir/key"
+          npm ci --ignore-scripts
+      - run: npm test
+      - run: node scripts/release-version.mjs --check
+      - run: npm run check:ui
+      - run: npx playwright install --with-deps chromium
+      - name: Sprawdź galerię wersji gry
+        if: github.event_name == 'push'
+        run: npm run test:gallery
+      - name: Sprawdź najnowsze wydanie biblioteki
+        if: github.event_name != 'push'
+        env:
+          UI_READ_KEY: ${{ secrets.GAMES_CHEST_UI_READ_KEY }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          umask 077
+          key_dir=$(mktemp -d)
+          trap 'rm -rf -- "$key_dir"' EXIT
+          printf '%s\n' "$UI_READ_KEY" > "$key_dir/key"
+          unset UI_READ_KEY
+          curl --fail --silent --show-error https://api.github.com/meta |
+            jq -r '.ssh_keys[] | "github.com " + .' > "$key_dir/known_hosts"
+          test -s "$key_dir/known_hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key_dir/known_hosts -i $key_dir/key"
+          npm run check:ui-latest
