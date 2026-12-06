@@ -1,5 +1,9 @@
 # 1.17.3
 
+## 1.17.8
+
+- Ikona motywu Plaża w polu wyboru przedstawia turkus wody i ciepły kolor piasku.
+
 ## 1.17.7
 
 - Powiększono ikonę motywu. Nazwa motywu ma taką samą wielkość tekstu jak pole języka, również przy włączonym A+.

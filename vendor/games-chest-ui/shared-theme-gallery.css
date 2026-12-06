@@ -25,6 +25,9 @@ body:has(.gc-theme-gallery[open]) { overflow: hidden; }
   border-radius: 4px;
   background: linear-gradient(135deg, var(--gc-theme-panel) 50%, var(--gc-theme-highlight) 50%);
 }
+:root[data-theme="beach"] .gc-theme-swatch {
+  background-image: linear-gradient(135deg, var(--card-back-color, #127272) 50%, #e3bf91 50%);
+}
 dialog.gc-theme-gallery {
   box-sizing: border-box;
   --gc-gallery-padding: clamp(12px, 3vw, 20px);
