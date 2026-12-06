@@ -39,7 +39,7 @@
     it: 'Rame e patina', uk: 'Мідь і патина'
   };
   const customThemeLabels = { garden: gardenLabels, classic: classicLabels, tropics: tropicsLabels, beach: beachLabels, copper: copperLabels };
-  const featuredThemes = ['classic', 'garden', 'tropics', 'beach', 'ukraine'];
+  const featuredThemes = ['classic', 'porcelain', 'ink', 'ukraine'];
   const prefs = { language: 'pl', theme: 'classic', contrast: false, large: false, sameSuit: false, recycle: false, kingsOnly: true, showCounts: false, showUndo: false };
   const rewardIds = progressBackup.rewardIds;
   const paletteFor = id => ({ garden: 'sage', 'orange-grove': 'tangerine', 'starry-sky': 'night-sky' })[id] ?? id;

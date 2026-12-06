@@ -9,3 +9,7 @@
 - Galeria motywów korzysta z `shared-theme-gallery.js` i `shared-theme-gallery.css` z szablonu Games Chest. Gra przekazuje miniatury, katalog i warunki odblokowania. Komponent obsługuje podział na motywy zwykłe i nagrody, postęp, wybór i fokus.
 
 - Przycisk aktywnego motywu otwiera pełną galerię. Galeria i miniatury układu kart korzystają z pakietu `@games-chest/ui`. Rozgrywka i podgląd używają tego samego renderera `solitaire-board` i arkuszy stołu. Podgląd przekazuje przykładowe rozdanie oraz używa wspólnego kadru dla wszystkich motywów. Polecenie `npm run check:ui` porównuje wygenerowane zasoby z przypiętą biblioteką.
+
+## Wybór motywu i galeria
+
+- Galeria motywów we wszystkich grach ma dwie sekcje. **Standardowe** to dziesięć motywów bez ilustracji dostępnych od razu: Klasyczny, Porcelana, Atrament i papier, Ukraina, Szałwia, Pracownia, Forma, Energia, Mandarynka i Granat. Klasyczny jest pierwszy i domyślny. **Za osiągnięcia** zawiera sześć ilustrowanych motywów zawsze w tej kolejności: Ogród, Tropiki, Plaża, Pomarańczowy gaj, Miedź i patyna, Nocne niebo. Gra określa warunek każdej nagrody i chroni zapisane odblokowania. Wysoki kontrast pozostaje osobną opcją dostępności.
