@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.2.0",
-  "revision": "34281c9f7e033f6a72a26f71c974829a262836ed",
+  "version": "0.2.1",
+  "revision": "d86ae40691633d7b154b6033bd54fa8d6f27c864",
   "game": "eightaces-pages",
   "modules": [
     "cards",
@@ -38,6 +38,6 @@
     "tropics.webp": "ab7eb54cb48351db5cd60eb44213585beacb22bb9ca61daca11e06f8f843389b",
     "theme-tableau.html": "48ae508a1a30433ecf3160c93e083b25b0be455c6e5c5fe15cb4d9779bc40459",
     "theme-tableau.js": "de7050779e33bcc8e9fcb955ebf2c19f912748e794e5faf733cf9badd6b787b1",
-    "theme-tableau.css": "f80fb7ecd45305389016529a20ffe02045fa06a9cfc512aa88e04c792cea509b"
+    "theme-tableau.css": "7ff7c429e92b52a8392cd4529d6945360105f68f02c0e20e7b10f222f842cd08"
   }
 }

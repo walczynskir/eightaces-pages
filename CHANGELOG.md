@@ -1,5 +1,9 @@
 # 1.17.3
 
+## 1.17.5
+
+- W miniaturach motywów obrazkowych ilustracja zajmuje większą część kadru. Stół i karty widać u dołu.
+
 ## 1.17.4
 
 - Przycisk aktywnego motywu otwiera pełną galerię. Miniatury renderuje wspólna biblioteka Games Chest UI z przykładowego układu kart. Galeria jest dostępna offline.
