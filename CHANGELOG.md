@@ -1,3 +1,7 @@
+# 1.18.2
+
+- Zaktualizowano wspólną bibliotekę Games Chest UI do wersji 0.6.0.
+
 # 1.18.1
 
 - Wspólny przycisk motywu pokazuje nazwę i próbkę kolorów oraz otwiera galerię bezpośrednio.
