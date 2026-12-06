@@ -1,3 +1,7 @@
+# 1.18.1
+
+- Wspólny przycisk motywu pokazuje nazwę i próbkę kolorów oraz otwiera galerię bezpośrednio.
+
 # 1.18.0
 
 - Galeria pokazuje 10 motywów standardowych i 6 ilustrowanych nagród we wspólnej kolejności Games Chest. Domyślny jest Klasyczny.

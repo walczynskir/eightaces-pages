@@ -440,7 +440,7 @@
     byId('pick-variant').title = byId('pick-variant').getAttribute('aria-label');
     byId('language-label').textContent = tr('Language');
     byId('theme-label').textContent = tr('Appearance');
-    byId('current-theme').textContent = themeName(prefs.theme);
+    updateThemeTrigger(themeName(prefs.theme), tr('Appearance'));
     byId('undo').querySelector('.history-label').textContent = undo;
     byId('undo').setAttribute('aria-label', undo);
     byId('undo').title = undo;
@@ -557,7 +557,7 @@
 
   i18n.addLanguages(byId('language'));
   byId('language').value = prefs.language;
-  byId('theme').onclick = openGallery;
+  const updateThemeTrigger = GamesChestThemeGallery.mountTrigger(byId('theme'), { dialog: byId('theme-gallery'), open: openGallery });
   for (const name of ['language', 'large', 'sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']) {
     const control = byId(name);
     if (control.type === 'checkbox') control.checked = prefs[name];
