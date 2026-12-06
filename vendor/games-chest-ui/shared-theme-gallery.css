@@ -11,14 +11,16 @@ body:has(.gc-theme-gallery[open]) { overflow: hidden; }
   border-radius: 12px;
   background: var(--palette-paper, var(--paper));
   color: var(--palette-ink, var(--ink));
-  font: inherit;
+  font-family: inherit;
   font-weight: 600;
+  line-height: 1.2;
   text-align: start;
   overflow-wrap: anywhere;
 }
 .gc-theme-swatch {
-  flex: 0 0 1.1em;
-  block-size: 1.1em;
+  flex: none;
+  inline-size: max(18px, 1.3em);
+  aspect-ratio: 1;
   border: 1px solid currentColor;
   border-radius: 4px;
   background: linear-gradient(135deg, var(--gc-theme-panel) 50%, var(--gc-theme-highlight) 50%);

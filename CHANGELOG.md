@@ -1,5 +1,9 @@
 # 1.17.3
 
+## 1.17.7
+
+- Powiększono ikonę motywu. Nazwa motywu ma taką samą wielkość tekstu jak pole języka, również przy włączonym A+.
+
 ## 1.17.6
 
 - Miniatury motywów korzystają z tego samego renderera stołu co rozgrywka. Motywy jednolite i obrazkowe pokazują ten sam układ i kadr.
