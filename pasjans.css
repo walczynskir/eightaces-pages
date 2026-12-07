@@ -17,12 +17,6 @@
 :root.garden-theme {
   --gc-theme-header-bg: var(--control-paper);
 }
-#my-progress {
-  --paper: var(--control-paper);
-  --ink: var(--control-ink);
-  --muted: var(--control-muted);
-  --wash: var(--control-wash);
-}
 
 :root[data-theme] body > .gc-theme-header { max-inline-size: 1240px; }
 
