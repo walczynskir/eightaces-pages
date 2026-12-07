@@ -430,7 +430,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   margin-inline-start: auto;
   flex-shrink: 0;
 }
-.solitaire .game-toolbar button {
+.solitaire .game-toolbar .game-tools > button {
   min-inline-size: 44px;
   min-block-size: 44px;
   border-radius: 10px;
@@ -449,27 +449,6 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   gap: 6px;
   padding: 8px 12px;
   line-height: 1.25;
-}
-.solitaire .game-toolbar .toolbar-icon,
-.solitaire .game-toolbar #fullscreen .fullscreen-icon { display: none; }
-.solitaire .game-toolbar #fullscreen .fullscreen-label { display: inline; }
-.solitaire .game-toolbar.compact-utilities :is(#fullscreen, #help-button),
-.solitaire .game-toolbar.compact-history :is(#undo, #redo) {
-  inline-size: 44px;
-  padding: 0;
-}
-.solitaire .game-toolbar.compact-utilities #fullscreen .fullscreen-label,
-.solitaire .game-toolbar.compact-utilities .help-button-label,
-.solitaire .game-toolbar.compact-history .history-label { display: none; }
-.solitaire .game-toolbar.compact-utilities #fullscreen .fullscreen-icon,
-.solitaire .game-toolbar.compact-utilities .help-icon,
-.solitaire .game-toolbar.compact-history .history-icon {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 22px;
-  block-size: 22px;
-  font-size: 22px;
-  line-height: 1;
 }
 html[dir="rtl"] .game-toolbar .history-icon { transform: scaleX(-1); }
 .solitaire .game-toolbar button:disabled { opacity: .45; }
@@ -517,8 +496,4 @@ header .text-size-control { min-block-size: 44px; }
 #confirm-new-game .game-tools button { padding-inline: 6px; overflow-wrap: break-word; }
 @media (orientation: portrait) and (max-width: 600px) {
   .solitaire > .game-toolbar { gap: 4px; }
-  body main.solitaire > .game-toolbar.toolbar-overflow { overflow: visible; }
-  .solitaire .game-toolbar.toolbar-overflow .game-tools { min-width: 0; flex-shrink: 1; }
-  .solitaire .game-toolbar.toolbar-overflow .game-tools button { min-inline-size: 0; flex: 1 1 44px; padding-inline: 0; }
-  .solitaire .game-toolbar.toolbar-overflow #end-blocked-game { white-space: normal; }
 }

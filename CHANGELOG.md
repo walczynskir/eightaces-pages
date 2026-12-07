@@ -1,3 +1,7 @@
+# 1.19.0
+
+- Wąska belka zachowuje jeden wiersz i stopniowo przenosi przyciski do panelu „Więcej opcji”. Strzałka nowej gry ma proporcje kompaktowego przycisku z Kierek.
+
 # 1.18.5
 
 - Ujednolicono przycisk nowej gry z komponentem Games Chest UI. Główna część z etykietą lub „+” jest szersza od strzałki.

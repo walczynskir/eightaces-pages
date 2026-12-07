@@ -477,12 +477,15 @@
     const blocked = isBlocked(finished);
     const gameStatus = lost() ? tr('Game lost.') : finished ? victory : blocked ? tr('No available moves.') : instructions;
     byId('status').textContent = gameStatus + ' · ' + count + '/104';
-    byId('end-blocked-game').hidden = !blocked;
-    byId('end-blocked-game').textContent = tr('End game');
+    const endGame = byId('end-blocked-game');
+    endGame.hidden = !blocked;
+    endGame.querySelector('[data-gc-toolbar-label]').textContent = tr('End game');
+    endGame.setAttribute('aria-label', tr('End game'));
+    endGame.title = tr('End game');
     const [full, exit] = solitaireTableLabels[prefs.language] ?? solitaireTableLabels.pl;
     const fullscreen = byId('fullscreen');
     const fullscreenLabel = document.body.classList.contains('table-only') ? exit : full;
-    fullscreen.querySelector('.fullscreen-label').textContent = fullscreenLabel;
+    fullscreen.querySelector('[data-gc-toolbar-label]').textContent = fullscreenLabel;
     fullscreen.setAttribute('aria-label', fullscreenLabel);
     fullscreen.title = fullscreenLabel;
 
@@ -519,12 +522,15 @@
     if (activeCard) (document.querySelector('[data-card="' + activeCard + '"]:not(:disabled)') ?? stockCard).focus();
     if (activeAction) (document.querySelector('[data-action="' + activeAction + '"]:not(:disabled)') ?? stockCard).focus();
     renderSettings();
+    const settingsButton = byId('settings-button');
+    settingsButton.querySelector('[data-gc-toolbar-label]').textContent = tr('Settings');
+    settingsButton.setAttribute('aria-label', tr('Settings'));
     renderProgress();
     i18n.apply(document.body, prefs.language);
     document.title = gameName();
     document.querySelector(".brand-name").textContent = document.title;
     fitHeader();
-    fitToolbar();
+    refreshToolbar();
   }
 
   function renderSettings() {
@@ -881,22 +887,8 @@
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement && document.body.classList.contains('table-only')) tableOnly(false);
   });
-  const toolbar = document.querySelector('.game-toolbar');
+  const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
   const header = document.querySelector('header');
-  document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
-  function fitToolbar() {
-    toolbar.classList.remove('compact-utilities', 'compact-history', 'toolbar-picker-icon', 'toolbar-overflow');
-    newGameControls.removeAttribute('data-compact');
-    const styles = getComputedStyle(toolbar);
-    const available = toolbar.clientWidth - parseFloat(styles.paddingInlineStart) - parseFloat(styles.paddingInlineEnd);
-    const required = () => Math.ceil(newGameControls.getBoundingClientRect().width
-      + toolbar.querySelector('.game-tools').getBoundingClientRect().width + parseFloat(styles.columnGap));
-    if (required() > available) toolbar.classList.add('compact-utilities');
-    if (required() > available) toolbar.classList.add('compact-history');
-    if (required() > available) newGameControls.setAttribute('data-compact', '');
-    if (required() > available) toolbar.classList.add('toolbar-picker-icon');
-    if (required() > available) toolbar.classList.add('toolbar-overflow');
-  }
   function fitHeader() {
     header.classList.remove('stacked-controls');
     const styles = getComputedStyle(header);
@@ -905,14 +897,7 @@
       + header.querySelector('.accessibility-controls').offsetWidth + parseFloat(styles.columnGap);
     if (required > available) header.classList.add('stacked-controls');
   }
-  const controlsObserver = new ResizeObserver(() => {
-    requestAnimationFrame(() => {
-      fitHeader();
-      fitToolbar();
-    });
-  });
-  controlsObserver.observe(toolbar);
-  controlsObserver.observe(header);
+  new ResizeObserver(() => requestAnimationFrame(fitHeader)).observe(header);
   save();
   render();
 })();

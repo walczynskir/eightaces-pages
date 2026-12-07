@@ -1,11 +1,12 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.8.0",
-  "revision": "2869ec01f0e8ec7ae2ac0498d2f8be872294f3ac",
+  "version": "0.9.0",
+  "revision": "33b1245a9522691897d9436a310fba3cf9fc81c1",
   "game": "eightaces-pages",
   "modules": [
     "card-backs",
+    "game-toolbar",
     "new-game-button",
     "solitaire-board",
     "theme",
@@ -27,7 +28,9 @@
     "tropics.webp": "ab7eb54cb48351db5cd60eb44213585beacb22bb9ca61daca11e06f8f843389b",
     "solitaire-board.js": "10c7a27ba5848e4abe8a2e6555abcee63b32805f580924c93904fde70afd2d3e",
     "solitaire-preview.css": "1a17d9456857dec681880d95e1aee1193cfcc5096dfbd6aa2f6fdb92af80e27a",
-    "new-game-button.css": "8c1498a2ac3397df64757443165f8f77f063b176bad752584ef5500a8ef212f9",
-    "new-game-button.js": "3eba384d82de9c65a5c885f608f96299e398f2b60fc855d08833fe218047bf35"
+    "new-game-button.css": "4192361465d11764ae52aa265a405b204a899b8f7b1f24fd22a4f80e4775c9f2",
+    "new-game-button.js": "3eba384d82de9c65a5c885f608f96299e398f2b60fc855d08833fe218047bf35",
+    "game-toolbar.css": "5c6f92844936fc6483d45e529b869a5c68356033432ee43514becacf1e66bbcd",
+    "game-toolbar.js": "6f6d39e32c4b76e5d3d2027088656830a868a78d5ff1bef2b5b2c5f49893b6cd"
   }
 }
