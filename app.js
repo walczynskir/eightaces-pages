@@ -102,7 +102,7 @@
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.17.6`, label),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.18.4`, label),
       choose: applyTheme
     });
   }
@@ -417,6 +417,7 @@
     const grove = prefs.theme === 'orange-grove' && !prefs.contrast;
     const root = document.documentElement;
     root.dataset.theme = prefs.contrast ? 'contrast' : paletteFor(prefs.theme);
+    root.dataset.gcPalette = prefs.contrast ? 'contrast' : prefs.theme === 'night-sky' ? 'navy' : prefs.theme;
     root.dataset.scenicReward = prefs.contrast ? '' : prefs.theme;
     root.classList.toggle('tangerine-grove-theme', grove);
     root.classList.toggle('garden-theme', garden);

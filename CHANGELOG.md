@@ -1,3 +1,7 @@
+# 1.18.4
+
+- Rozgrywka i galeria korzystają ze wspólnych palet Games Chest UI.
+
 # 1.18.3
 
 - Galeria motywów korzysta ze wspólnego przycisku zamykania z wyraźnym symbolem × i polem dotykowym 44 × 44 px.

@@ -93,6 +93,7 @@
     const id = new URLSearchParams(location.search).get('theme') || 'classic';
     const root = document.documentElement;
     root.dataset.theme = ({ garden: 'sage', 'orange-grove': 'tangerine', 'starry-sky': 'night-sky' })[id] ?? id;
+    root.dataset.gcPalette = id === 'night-sky' ? 'navy' : id;
     root.dataset.scenery = id === 'night-sky' ? 'navy' : id;
     root.dataset.scenicReward = id;
     root.classList.toggle('garden-theme', id === 'garden');

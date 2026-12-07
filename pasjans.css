@@ -12,14 +12,8 @@
   --control-muted: var(--palette-muted, #4a5b53);
   --control-wash: var(--palette-wash, #e8eee2);
 }
-:root[data-theme="classic"] {
-  --control-paper: #faf7ec;
-  --control-line: #aebcaf;
-  --control-ink: #20362d;
-}
+
 :root.garden-theme {
-  --control-paper: #dee9d7;
-  --control-wash: #cfdfc5;
   --gc-theme-header-bg: var(--control-paper);
 }
 #my-progress {
@@ -159,7 +153,6 @@ button.stock-card:not(:disabled):focus-visible {
 
 body.large .playing-card .card-rank { font-size: clamp(15px, 3vw, 28px); }
 body.large .playing-card .card-suit { font-size: clamp(16px, 3.2vw, 30px); }
-
 
 .stock-pile {
   position: relative;
@@ -323,24 +316,10 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   background-color: var(--bg);
 }
 :root[data-theme="tropics"] {
-  --bg: #e4edf0;
-  --paper: #f3f4eb;
-  --ink: #152f42;
-  --muted: #38596b;
-  --accent: #184e77;
-  --line: #9eb6bf;
-  --wash: #dcebef;
   --scenic-background: linear-gradient(#12304b30, #0d354230), url("vendor/games-chest-ui/tropics.webp") center / cover no-repeat;
   background-color: var(--bg);
 }
 :root[data-theme="beach"] {
-  --bg: #ebddc5;
-  --paper: #f7f2e7;
-  --ink: #12363f;
-  --muted: #3e5b60;
-  --accent: #07586a;
-  --line: #9eaeb0;
-  --wash: #e7eee8;
   --control-radius: 3px;
   --scenic-background: linear-gradient(#123c451a, #123c4538), url("vendor/games-chest-ui/beach.webp") center / cover no-repeat;
   background-color: var(--bg);
@@ -396,18 +375,8 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   }
 }
 
-:root[data-theme="classic"] {
-  --bg: #ecf0e5;
-  --paper: #f7f5eb;
-  --ink: #182d20;
-  --muted: #496151;
-  --accent: #225e3b;
-  --line: #acbeae;
-  --wash: #deebdd;
-  --classic-felt: radial-gradient(ellipse at 50% 38%, #287846, #125032 78%);
-}
 [data-theme="classic"] .solitaire > .game {
-  background: var(--classic-felt);
+  background: var(--palette-felt);
 }
 [data-theme="classic"] .supply-count {
   border-color: #e0ebdc;
