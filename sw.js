@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.19.3';
+const cacheName = cachePrefix + '1.19.4';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
@@ -30,6 +30,7 @@ const assetNames = [
   "vendor/games-chest-ui/andromeda-portrait.webp",
   "vendor/games-chest-ui/beach.webp",
   "vendor/games-chest-ui/card-backs.css",
+  "vendor/games-chest-ui/contrast-control.css",
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
   "vendor/games-chest-ui/game-toolbar.css",

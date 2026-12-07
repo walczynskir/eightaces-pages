@@ -27,3 +27,5 @@
 - We wspólnej belce `game-toolbar` zachowaj kompaktowy przycisk „+ / strzałka” zgodny z Kierkami (44 + 32 px). Gdy same ikony się nie mieszczą, panel „…” przejmuje razem „Inne gry” i „Pomoc”, następnie w miarę potrzeby „Pełny ekran” i „Ustawienia”. Uwzględnij szerokość „…”. „Nowa gra” i włączona para „Cofnij” oraz „Przywróć” pozostają na belce.
 
 - Promień narożników przycisków wspólnej belki określa aktywny motyw przez `--palette-control-radius`. W panelu „Więcej opcji” pozycje tworzą zwartą listę bez osobnych ramek, z widocznym fokusem klawiatury.
+
+- Przycisk „Kontrast” w nagłówku korzysta z `contrast-control.css` z biblioteki `@games-chest/ui` i atrybutu `data-gc-contrast`. Promień narożników określa aktywna paleta, z osobną wartością dla włączonego wysokiego kontrastu.

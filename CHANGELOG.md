@@ -1,3 +1,7 @@
+# 1.19.4
+
+- Przycisk „Kontrast” korzysta ze wspólnego kształtu aktywnego motywu.
+
 # 1.19.3
 
 - Ustabilizowano szerokość belki i etykiet przy zmianie rozmiaru okna. „Inne gry” nie zwijają się po poszerzeniu okna.
