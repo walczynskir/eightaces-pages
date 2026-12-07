@@ -1,3 +1,7 @@
+# 1.19.8
+
+- Kafelek i próbka motywu Ukraina pokazują niebieski oraz żółty z palety.
+
 # 1.19.7
 
 - Pasek „Moje postępy” ma taki sam promień narożników jak kontrolki aktywnego motywu.
