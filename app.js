@@ -434,11 +434,11 @@
     byId('help-button').title = help;
     byId('help-title').textContent = help;
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
-    byId('new-game').querySelector('.new-game-label').textContent = newGameLabel;
-    byId('new-game').setAttribute('aria-label', newGameLabel);
-    byId('new-game').title = newGameLabel;
-    byId('pick-variant').setAttribute('aria-label', newGameLabel + ' / ' + (restartLabels[prefs.language] ?? restartLabels.en));
-    byId('pick-variant').title = byId('pick-variant').getAttribute('aria-label');
+    updateNewGame({
+      label: newGameLabel,
+      optionsLabel: newGameLabel + ' / ' + (restartLabels[prefs.language] ?? restartLabels.en),
+      confirmStart: !Object.hasOwn(results.records, session.id)
+    });
     byId('language-label').textContent = tr('Language');
     byId('theme-label').textContent = tr('Appearance');
     updateThemeTrigger(themeName(prefs.theme), tr('Appearance'));
@@ -590,17 +590,27 @@
     uk: 'Початок нового пасьянсу зарахує поточну партію як поразку.'
   };
   const newGameDialog = byId('confirm-new-game');
+  const newGameControls = byId('new-game-controls');
+  let newGameOpener;
+  const updateNewGame = GamesChestNewGame.mount(newGameControls, {
+    startId: 'new-game',
+    onStart: opener => openNewGame(opener),
+    dialog: newGameDialog,
+    optionsId: 'pick-variant',
+    onOptions: opener => openNewGame(opener, true)
+  });
   const restartLabels = {
     pl: 'Rozegraj rozdanie od nowa', en: 'Restart this deal', de: 'Diese Partie neu starten',
     es: 'Reiniciar este reparto', fr: 'Rejouer cette donne', it: 'Ricomincia questa mano',
     uk: 'Почати цю роздачу заново', ar: 'أعد بدء هذه التوزيعة', hi: 'यह बाँट फिर से शुरू करें', 'zh-Hans': '重玩本局'
   };
-  function openNewGame(showRestart) {
+  function openNewGame(opener, showRestart = false) {
     if (!showRestart && Object.hasOwn(results.records, session.id)) {
       startNewGame();
       return;
     }
     pendingNewGame = session.id;
+    newGameOpener = opener;
     byId('confirm-new-title').textContent = tr('Start a new game?');
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
@@ -608,12 +618,10 @@
     byId('cancel-new').setAttribute('aria-label', galleryLabels()[2]);
     byId('restart-deal').hidden = !showRestart;
     byId('restart-deal').textContent = restartLabels[prefs.language] ?? restartLabels.en;
-    byId('accept-new').textContent = byId('new-game').querySelector('.new-game-label').textContent;
+    byId('accept-new').textContent = byId('new-game').getAttribute('aria-label');
     newGameDialog.returnValue = 'cancel';
     newGameDialog.showModal();
   }
-  byId('new-game').onclick = () => openNewGame(false);
-  byId('pick-variant').onclick = () => openNewGame(true);
   newGameDialog.querySelector('form').onsubmit = event => {
     event.preventDefault();
     const choice = pendingNewGame === session.id ? event.submitter?.value : 'cancel';
@@ -624,7 +632,10 @@
   newGameDialog.oncancel = () => { pendingNewGame = undefined; };
   newGameDialog.onclose = () => {
     // A queued close may belong to an earlier opening of this dialog.
-    if (!newGameDialog.open) pendingNewGame = undefined;
+    if (!newGameDialog.open) {
+      pendingNewGame = undefined;
+      newGameOpener?.focus({ preventScroll: true });
+    }
   };
 
   function startNewGame(restart = false) {
@@ -874,14 +885,15 @@
   const header = document.querySelector('header');
   document.querySelector('#game-picker-button').addEventListener('game-picker-label-change', fitToolbar);
   function fitToolbar() {
-    toolbar.classList.remove('compact-utilities', 'compact-history', 'compact-new', 'toolbar-picker-icon', 'toolbar-overflow');
+    toolbar.classList.remove('compact-utilities', 'compact-history', 'toolbar-picker-icon', 'toolbar-overflow');
+    newGameControls.removeAttribute('data-compact');
     const styles = getComputedStyle(toolbar);
     const available = toolbar.clientWidth - parseFloat(styles.paddingInlineStart) - parseFloat(styles.paddingInlineEnd);
-    const required = () => Math.ceil(toolbar.querySelector('.new-game-buttons').getBoundingClientRect().width
+    const required = () => Math.ceil(newGameControls.getBoundingClientRect().width
       + toolbar.querySelector('.game-tools').getBoundingClientRect().width + parseFloat(styles.columnGap));
     if (required() > available) toolbar.classList.add('compact-utilities');
     if (required() > available) toolbar.classList.add('compact-history');
-    if (required() > available) toolbar.classList.add('compact-new');
+    if (required() > available) newGameControls.setAttribute('data-compact', '');
     if (required() > available) toolbar.classList.add('toolbar-picker-icon');
     if (required() > available) toolbar.classList.add('toolbar-overflow');
   }
@@ -894,8 +906,10 @@
     if (required > available) header.classList.add('stacked-controls');
   }
   const controlsObserver = new ResizeObserver(() => {
-    fitHeader();
-    fitToolbar();
+    requestAnimationFrame(() => {
+      fitHeader();
+      fitToolbar();
+    });
   });
   controlsObserver.observe(toolbar);
   controlsObserver.observe(header);

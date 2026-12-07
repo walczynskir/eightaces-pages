@@ -442,7 +442,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   color: var(--control-ink);
   font-weight: 400;
 }
-.solitaire .game-toolbar button:not(.shared-settings-button) {
+.solitaire .game-toolbar .game-tools button:not(.shared-settings-button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -454,19 +454,16 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 .solitaire .game-toolbar #fullscreen .fullscreen-icon { display: none; }
 .solitaire .game-toolbar #fullscreen .fullscreen-label { display: inline; }
 .solitaire .game-toolbar.compact-utilities :is(#fullscreen, #help-button),
-.solitaire .game-toolbar.compact-history :is(#undo, #redo),
-.solitaire .game-toolbar.compact-new #new-game {
+.solitaire .game-toolbar.compact-history :is(#undo, #redo) {
   inline-size: 44px;
   padding: 0;
 }
 .solitaire .game-toolbar.compact-utilities #fullscreen .fullscreen-label,
 .solitaire .game-toolbar.compact-utilities .help-button-label,
-.solitaire .game-toolbar.compact-history .history-label,
-.solitaire .game-toolbar.compact-new .new-game-label { display: none; }
+.solitaire .game-toolbar.compact-history .history-label { display: none; }
 .solitaire .game-toolbar.compact-utilities #fullscreen .fullscreen-icon,
 .solitaire .game-toolbar.compact-utilities .help-icon,
-.solitaire .game-toolbar.compact-history .history-icon,
-.solitaire .game-toolbar.compact-new .new-game-icon {
+.solitaire .game-toolbar.compact-history .history-icon {
   display: inline-grid;
   place-items: center;
   inline-size: 22px;
@@ -506,29 +503,6 @@ header.stacked-controls .preferences { grid-row: 3; }
 header #contrast { min-block-size: 44px; }
 header .text-size-control { min-block-size: 44px; }
 
-.new-game-buttons { display: flex; flex: none; }
-.new-game-buttons #new-game {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.solitaire .game-toolbar #pick-variant {
-  min-inline-size: 32px;
-  padding: 0 6px;
-  border-inline-start: 0;
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  background: var(--control-wash);
-  border-color: var(--control-line);
-  color: var(--control-ink);
-}
-#pick-variant span {
-  width: 10px;
-  height: 10px;
-  border: solid currentColor;
-  border-width: 0 2.5px 2.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.new-game-buttons button:focus-visible { z-index: 1; }
 #confirm-new-game .dialog-heading { align-items: center; }
 #confirm-new-title { margin: 0; }
 #cancel-new { flex: none; min-inline-size: 44px; min-block-size: 44px; }

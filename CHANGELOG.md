@@ -1,3 +1,7 @@
+# 1.18.5
+
+- Ujednolicono przycisk nowej gry z komponentem Games Chest UI. Główna część z etykietą lub „+” jest szersza od strzałki.
+
 # 1.18.4
 
 - Rozgrywka i galeria korzystają ze wspólnych palet Games Chest UI.
