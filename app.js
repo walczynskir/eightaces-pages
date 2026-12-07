@@ -597,7 +597,7 @@
   };
   const newGameDialog = byId('confirm-new-game');
   const newGameControls = byId('new-game-controls');
-  let newGameOpener;
+  const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
   const updateNewGame = GamesChestNewGame.mount(newGameControls, {
     startId: 'new-game',
     onStart: opener => openNewGame(opener),
@@ -616,17 +616,14 @@
       return;
     }
     pendingNewGame = session.id;
-    newGameOpener = opener;
     byId('confirm-new-title').textContent = tr('Start a new game?');
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
     byId('confirm-new-description').textContent = replacementCopy[prefs.language] ?? replacementCopy.en;
-    byId('cancel-new').setAttribute('aria-label', galleryLabels()[2]);
     byId('restart-deal').hidden = !showRestart;
     byId('restart-deal').textContent = restartLabels[prefs.language] ?? restartLabels.en;
     byId('accept-new').textContent = byId('new-game').getAttribute('aria-label');
-    newGameDialog.returnValue = 'cancel';
-    newGameDialog.showModal();
+    showNewGameDialog({ opener });
   }
   newGameDialog.querySelector('form').onsubmit = event => {
     event.preventDefault();
@@ -638,10 +635,7 @@
   newGameDialog.oncancel = () => { pendingNewGame = undefined; };
   newGameDialog.onclose = () => {
     // A queued close may belong to an earlier opening of this dialog.
-    if (!newGameDialog.open) {
-      pendingNewGame = undefined;
-      newGameOpener?.focus({ preventScroll: true });
-    }
+    if (!newGameDialog.open) pendingNewGame = undefined;
   };
 
   function startNewGame(restart = false) {

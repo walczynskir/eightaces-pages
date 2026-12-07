@@ -1,3 +1,7 @@
+# 1.20.0
+
+- Okno „Nowa gra” korzysta ze wspólnego układu, przycisku zamykania i obsługi fokusu.
+
 # 1.19.13
 
 - Przy małej szerokości przycisku motywu próbka koloru przesuwa się nad nazwę, która zachowuje rozmiar tekstu.
