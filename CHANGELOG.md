@@ -1,3 +1,7 @@
+# 1.19.12
+
+- Skrócono polską nazwę motywu „Pomarańczowy gaj” do „Pomarańcze”.
+
 # 1.19.11
 
 - Klasyczny ma prostokątne przyciski i panel „Moje postępy”, co odróżnia go od Szałwii.
