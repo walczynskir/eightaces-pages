@@ -1,3 +1,7 @@
+# 1.19.2
+
+- Dopasowano zaokrąglenie przycisków belki w motywie Plaża do kontrolek nagłówka.
+
 # 1.19.1
 
 - Dopasowano narożniki przycisków belki do motywu i uproszczono panel „Więcej opcji”.

@@ -320,7 +320,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
   background-color: var(--bg);
 }
 :root[data-theme="beach"] {
-  --control-radius: 3px;
+  --control-radius: var(--palette-control-radius);
   --scenic-background: linear-gradient(#123c451a, #123c4538), url("vendor/games-chest-ui/beach.webp") center / cover no-repeat;
   background-color: var(--bg);
 }
