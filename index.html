@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="shared-game.css?v=1.6.4">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.7.0">
 <link rel="stylesheet" href="pasjans.css?v=1.20.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.9.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.12.1">
 <link rel="stylesheet" href="shared-victory.css?v=1.15.2">
-<link rel="stylesheet" href="games-chest-menu.css?v=1.15.2"><script defer src="games-chest-menu.js?v=1.15.2" data-game="eight-aces"></script><script>if (!new URLSearchParams(location.search).has("miniatura") || window === window.top) { const script = document.createElement("script"); script.defer = true; script.src = "https://cloud.umami.is/script.js"; script.setAttribute("data-website-id", "a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2"); script.setAttribute("data-domains", "eightaces.games-chest.com"); script.setAttribute("data-tag", "eight-aces"); document.head.append(script); }</script>
+<link rel="stylesheet" href="games-chest-menu.css?v=1.20.3"><script defer src="games-chest-menu.js?v=1.15.2" data-game="eight-aces"></script><script>if (!new URLSearchParams(location.search).has("miniatura") || window === window.top) { const script = document.createElement("script"); script.defer = true; script.src = "https://cloud.umami.is/script.js"; script.setAttribute("data-website-id", "a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2"); script.setAttribute("data-domains", "eightaces.games-chest.com"); script.setAttribute("data-tag", "eight-aces"); document.head.append(script); }</script>
 <link rel="stylesheet" href="theme-gallery.css?v=1.17.4">
 <link rel="stylesheet" href="shared-settings.css?v=1.9.2">
 <link rel="stylesheet" href="progress-bar.css?v=1.19.6">
@@ -36,7 +36,8 @@
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.10.8"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.10.9">
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 </head>
 <body>
 <header class="gc-theme-header"><a class="brand" href="./"><img class="brand-logo" src="icon-192.png?v=1.5.2" alt=""><span class="brand-name" translate="no">Osiem Asów</span></a><div class="header-controls"><div class="accessibility-controls"><button id="contrast" data-gc-contrast translate="no" aria-pressed="false"></button><label class="text-size-control"><input type="checkbox" id="large"><span id="large-label"></span></label></div><div class="preferences gc-theme-preferences"><label><span id="language-label"></span><select id="language"><option value="pl">Polski</option><option value="en">English</option></select></label><label><span id="theme-label"></span><button id="theme" class="gc-theme-trigger" type="button">Klasyczny</button></label></div></div></header>
@@ -79,14 +80,14 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.20.2</span>
+    <span id="footer-version" translate="no">v1.20.3</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
 <dialog id="progress-dialog" class="progress-summary" aria-labelledby="progress-title" translate="no">
   <div class="progress-heading">
     <h2 id="progress-title">My progress</h2>
-    <form method="dialog"><button id="progress-close" class="progress-summary-close" aria-label="Close" autofocus>×</button></form>
+    <form method="dialog"><button id="progress-close" class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Close" autofocus>×</button></form>
   </div>
   <dl id="progress-metrics"></dl>
   <p id="progress-reward-detail" hidden translate="no"></p>
@@ -94,7 +95,7 @@
 <dialog id="game-picker" aria-labelledby="game-picker-title" translate="no">
   <div class="game-picker-header">
     <h2 id="game-picker-title">Inne gry</h2>
-    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus>×</button></form>
+    <form method="dialog"><button id="game-picker-close" type="submit" aria-label="Zamknij" autofocus class="gc-dialog-button gc-dialog-close">×</button></form>
   </div>
   <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
   <a class="all-games game-picker-link" href="https://games-chest.com/">Wszystkie gry</a>
@@ -103,20 +104,20 @@
 <dialog id="confirm-new-game" aria-labelledby="confirm-new-title" aria-describedby="confirm-new-description" class="gc-new-game-dialog">
   <form method="dialog" class="gc-new-game-dialog__layout">
     <header class="gc-new-game-dialog__header"><h2 id="confirm-new-title" translate="no"></h2></header>
-    <div class="gc-new-game-dialog__body"><p id="confirm-new-description" data-gc-dialog-description translate="no"></p><button id="restart-deal" value="restart" translate="no"></button></div>
+    <div class="gc-new-game-dialog__body"><p id="confirm-new-description" data-gc-dialog-description translate="no"></p><button id="restart-deal" value="restart" translate="no" class="gc-dialog-button"></button></div>
     <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions"><button type="button" data-gc-dialog-cancel>Anuluj</button><button class="primary" id="accept-new" value="start" translate="no"></button></div></div>
   </form>
 </dialog>
 <dialog id="settings" class="shared-settings" aria-labelledby="settings-title" aria-describedby="next-rules" translate="no">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
-      <div class="settings-heading"><h2 id="settings-title"></h2><button id="settings-dismiss" type="submit" value="close" autofocus>×</button></div>
+      <div class="settings-heading"><h2 id="settings-title"></h2><button id="settings-dismiss" type="submit" value="close" autofocus class="gc-dialog-button gc-dialog-close">×</button></div>
       <p id="next-rules" class="settings-summary"></p>
     </header>
     <div class="settings-body">
       <div id="settings-save-error" class="settings-save-error" role="alert" hidden>
         <p id="settings-save-error-text"></p>
-        <button id="settings-save-retry" type="button"></button>
+        <button id="settings-save-retry" type="button" class="gc-dialog-button"></button>
       </div>
       <fieldset class="settings-section">
         <legend id="settings-rules-heading"></legend>
@@ -126,7 +127,7 @@
               <input type="checkbox" id="sameSuit">
               <span class="setting-caption"><span class="setting-name" id="same-label"></span><small class="setting-timing" data-setting-applies="next"></small></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="sameSuit-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="sameSuit-note">ⓘ</button>
           </div>
           <p class="setting-description" id="sameSuit-note" hidden></p>
         </div>
@@ -136,7 +137,7 @@
               <input type="checkbox" id="recycle">
               <span class="setting-caption"><span class="setting-name" id="recycle-label"></span><small class="setting-timing" data-setting-applies="next"></small></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="recycle-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="recycle-note">ⓘ</button>
           </div>
           <p class="setting-description" id="recycle-note" hidden></p>
         </div>
@@ -146,7 +147,7 @@
               <input type="checkbox" id="kingsOnly">
               <span class="setting-caption"><span class="setting-name" id="kingsOnly-label"></span><small class="setting-timing" data-setting-applies="now"></small></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="kingsOnly-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="kingsOnly-note">ⓘ</button>
           </div>
           <p class="setting-description" id="kingsOnly-note" hidden></p>
         </div>
@@ -159,7 +160,7 @@
               <input type="checkbox" id="showCounts">
               <span class="setting-caption"><span class="setting-name" id="showCounts-label"></span><small class="setting-timing" data-setting-applies="now"></small></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="showCounts-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="showCounts-note">ⓘ</button>
           </div>
           <p class="setting-description" id="showCounts-note" hidden></p>
         </div>
@@ -169,7 +170,7 @@
               <input type="checkbox" id="showUndo">
               <span class="setting-caption"><span class="setting-name" id="showUndo-label"></span><small class="setting-timing" data-setting-applies="now"></small></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="showUndo-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="showUndo-note">ⓘ</button>
           </div>
           <p class="setting-description" id="showUndo-note" hidden></p>
         </div>
@@ -179,7 +180,7 @@
               <input type="checkbox" id="expand-table-only" aria-describedby="expand-table-only-note">
               <span class="setting-caption"><span class="setting-name" id="expand-table-only-label"></span></span>
             </label>
-            <button class="setting-info" type="button" aria-expanded="false" aria-controls="expand-table-only-note">ⓘ</button>
+            <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="expand-table-only-note">ⓘ</button>
           </div>
           <p class="setting-description" id="expand-table-only-note" hidden></p>
         </div>
@@ -188,12 +189,12 @@
         <h3 id="preferences-file-heading"></h3>
         <p id="preferences-file-scope" class="settings-file-scope"></p>
         <div class="settings-backup-actions">
-          <button type="button" id="export-preferences"></button>
-          <button type="button" id="import-preferences"></button>
+          <button type="button" id="export-preferences" class="gc-dialog-button"></button>
+          <button type="button" id="import-preferences" class="gc-dialog-button"></button>
         </div>
         <input type="file" id="preferences-file" accept=".json,application/json" hidden>
         <p id="preferences-status" role="status" aria-live="polite"></p>
-        <button type="button" id="retry-preferences" hidden></button>
+        <button type="button" id="retry-preferences" hidden class="gc-dialog-button"></button>
       </section>
     </div>
   </form>
@@ -205,16 +206,16 @@
   <p id="progress-import-stats"></p>
   <p id="progress-import-note"></p>
   <p id="progress-import-error" role="alert" hidden></p>
-  <div class="settings-backup-actions"><button value="cancel" id="cancel-progress"></button><button type="button" id="restore-progress" class="primary"></button></div>
+  <div class="settings-backup-actions"><button value="cancel" id="cancel-progress" class="gc-dialog-button"></button><button type="button" id="restore-progress" class="primary gc-dialog-button"></button></div>
  </form>
 </dialog>
 <dialog id="help" aria-labelledby="help-title">
   <form method="dialog">
-    <div class="dialog-heading"><h2 id="help-title" translate="no">How to play</h2><button aria-label="Close">×</button></div>
+    <div class="dialog-heading"><h2 id="help-title" translate="no">How to play</h2><button aria-label="Close" class="gc-dialog-button gc-dialog-close">×</button></div>
     <div id="rules" translate="no"></div>
     <p><a href="https://www.solsuite.com/games/forty_and_eight.htm" target="_blank" rel="noopener noreferrer" translate="no">Forty and Eight · SolSuite ↗</a></p>
     <p data-save-help translate="no"></p>
-    <button class="primary">Done</button>
+    <button class="primary gc-dialog-button">Done</button>
   </form>
 </dialog>
 <script src="locales.js?v=fullscreen-notice-1"></script>
