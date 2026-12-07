@@ -29,3 +29,5 @@
 - Promień narożników przycisków wspólnej belki określa aktywny motyw przez `--palette-control-radius`. W panelu „Więcej opcji” pozycje tworzą zwartą listę bez osobnych ramek, z widocznym fokusem klawiatury.
 
 - Przycisk „Kontrast” w nagłówku korzysta z `contrast-control.css` z biblioteki `@games-chest/ui` i atrybutu `data-gc-contrast`. Promień narożników określa aktywna paleta, z osobną wartością dla włączonego wysokiego kontrastu.
+
+- Wybór języka i motywu korzysta z promienia `--palette-control-radius`, a pasek „Moje postępy” z `--palette-progress-radius`. Obie wartości określa aktywna paleta z biblioteki `@games-chest/ui`.
