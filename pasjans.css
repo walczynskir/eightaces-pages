@@ -1,5 +1,6 @@
 .solitaire {
   max-width: 1080px;
+  padding-inline: clamp(12px, calc(5vw - 15px), 24px);
   --normal-card-width: clamp(25px, 5vw, 64px);
   --card-width: var(--normal-card-width);
 }
@@ -420,7 +421,7 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 .solitaire > .game-toolbar {
   flex-wrap: nowrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: clamp(4px, calc(2vw - 8px), 8px);
   width: 100%;
 }
 .solitaire .game-toolbar .game-tools {
@@ -457,7 +458,7 @@ html[dir="rtl"] .game-toolbar .history-icon { transform: scaleX(-1); }
   justify-content: space-between;
   max-width: 760px;
   margin-inline: auto;
-  padding: 8px 16px;
+  padding: 8px clamp(8px, calc(5vw - 10px), 16px);
 }
 body.table-only main.solitaire.gc-card-game-layout > .game-toolbar { margin-block: 0 10px; }
 @media (orientation: landscape) and (max-height: 520px) {
@@ -466,9 +467,6 @@ body.table-only main.solitaire.gc-card-game-layout > .game-toolbar { margin-bloc
     margin-block-end: 2px;
     padding-block: 0;
   }
-}
-@media (max-width: 360px) {
-  .table-only .solitaire > .game-toolbar { padding-inline: 8px; }
 }
 @media (min-width: 850px) and (min-height: 560px) and (pointer: fine) {
   .table-only .solitaire > .game-toolbar { max-width: 1032px; }
@@ -493,6 +491,3 @@ header .text-size-control { min-block-size: 44px; }
   margin-block-start: 12px;
 }
 #confirm-new-game .game-tools button { padding-inline: 6px; overflow-wrap: break-word; }
-@media (orientation: portrait) and (max-width: 600px) {
-  .solitaire > .game-toolbar { gap: 4px; }
-}

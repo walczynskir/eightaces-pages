@@ -1,3 +1,7 @@
+# 1.19.3
+
+- Ustabilizowano szerokość belki i etykiet przy zmianie rozmiaru okna. „Inne gry” nie zwijają się po poszerzeniu okna.
+
 # 1.19.2
 
 - Dopasowano zaokrąglenie przycisków belki w motywie Plaża do kontrolek nagłówka.

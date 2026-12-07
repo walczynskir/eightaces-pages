@@ -192,7 +192,7 @@ select option:checked{background:var(--accent);color:#fff}
 #demo-scene[data-step="2"] .demo-selected{animation:demo-place .7s ease-out both}
 @keyframes demo-place{from{transform:translate(25px,70px);opacity:.3}to{transform:translate(0,0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#demo-scene *{animation:none!important}}
-@media(max-width:540px){#help{padding:18px}#help #demo-description{min-height:130px}.intro-actions{flex-wrap:wrap;justify-content:flex-end}#help-button{font-size:12px;padding:6px 10px}}
+@media(max-width:540px){#help{padding:18px}#help #demo-description{min-height:130px}.intro-actions{flex-wrap:wrap;justify-content:flex-end}}
 
 .drag-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);width:44px;height:80px;opacity:.9;box-shadow:0 5px 18px #0004}
 .drag-ghost .half{width:36px;height:36px}
@@ -291,7 +291,6 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 .game-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:10px}
 .game-tools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-inline-start:auto}
 .game-toolbar button{white-space:nowrap}
-@media(max-width:540px){.game-toolbar{gap:8px 12px}.game-toolbar button{font-size:12px}.game-toolbar button:not(.shared-settings-button){padding:8px 12px}.game-tools{gap:5px}}
 
 /* A non-playable tile is still a visible object, especially the blank double. */
 .game #hand .tile:disabled{opacity:1}
