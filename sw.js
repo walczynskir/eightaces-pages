@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.19.0';
+const cacheName = cachePrefix + '1.19.1';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",

@@ -1,3 +1,7 @@
+# 1.19.1
+
+- Dopasowano narożniki przycisków belki do motywu i uproszczono panel „Więcej opcji”.
+
 # 1.19.0
 
 - Wąska belka zachowuje jeden wiersz i stopniowo przenosi przyciski do panelu „Więcej opcji”. Strzałka nowej gry ma proporcje kompaktowego przycisku z Kierek.

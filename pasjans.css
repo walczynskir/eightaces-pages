@@ -433,7 +433,6 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 .solitaire .game-toolbar .game-tools > button {
   min-inline-size: 44px;
   min-block-size: 44px;
-  border-radius: 10px;
   flex-shrink: 0;
 }
 .solitaire .game-toolbar .game-tools button:not(.primary) {

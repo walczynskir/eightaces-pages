@@ -25,3 +25,5 @@
 - W układzie ikonowym przyciski belki poza dwuczęściową kontrolką „Nowa gra” mają pola co najmniej 44 × 44 px. W miarę dostępnego miejsca pokazuj etykiety w kolejności „Nowa gra”, „Inne gry”, „Pełny ekran”, „Pomoc”, „Ustawienia”, a potem „Cofnij” i „Przywróć” razem. Przy pomiarze uwzględnij odstępy, język i A+.
 
 - We wspólnej belce `game-toolbar` zachowaj kompaktowy przycisk „+ / strzałka” zgodny z Kierkami (44 + 32 px). Gdy same ikony się nie mieszczą, panel „…” przejmuje razem „Inne gry” i „Pomoc”, następnie w miarę potrzeby „Pełny ekran” i „Ustawienia”. Uwzględnij szerokość „…”. „Nowa gra” i włączona para „Cofnij” oraz „Przywróć” pozostają na belce.
+
+- Promień narożników przycisków wspólnej belki określa aktywny motyw przez `--palette-control-radius`. W panelu „Więcej opcji” pozycje tworzą zwartą listę bez osobnych ramek, z widocznym fokusem klawiatury.
