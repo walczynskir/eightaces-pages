@@ -1,3 +1,7 @@
+# 1.20.13
+
+- Doprecyzowano pionowe wyśrodkowanie strzałki w przycisku „Nowa gra”.
+
 # 1.20.12
 
 - Wyśrodkowano strzałkę w dwuczęściowym przycisku „Nowa gra”.
