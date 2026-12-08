@@ -1,3 +1,7 @@
+# 1.20.11
+
+- Stopka okna „Nowa gra” ma po 14 px odstępu nad i pod przyciskami oraz subtelniejszą kreskę.
+
 # 1.20.10
 
 - Uproszczono polskie ostrzeżenie o zapisaniu bieżącej partii jako przegranej po wybraniu „Nowa gra”.
