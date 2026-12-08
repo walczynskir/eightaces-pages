@@ -390,7 +390,7 @@
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
     updateNewGame({
       label: newGameLabel,
-      optionsLabel: newGameLabel + ' / ' + (restartLabels[prefs.language] ?? restartLabels.en),
+      optionsLabel: newGameLabel + ' / ' + repeatDealText()[0],
       confirmStart: !Object.hasOwn(results.records, session.id)
     });
     byId('language-label').textContent = tr('Language');
@@ -559,11 +559,19 @@
     optionsId: 'pick-variant',
     onOptions: opener => openNewGame(opener, true)
   });
-  const restartLabels = {
-    pl: 'Rozegraj rozdanie od nowa', en: 'Restart this deal', de: 'Diese Partie neu starten',
-    es: 'Reiniciar este reparto', fr: 'Rejouer cette donne', it: 'Ricomincia questa mano',
-    uk: 'Почати цю роздачу заново', ar: 'أعد بدء هذه التوزيعة', hi: 'यह बाँट फिर से शुरू करें', 'zh-Hans': '重玩本局'
+  const repeatDealCopy = {
+    pl: ['Powtórz rozdanie', 'Powtórzenie przywróci początkowy układ kart.'],
+    en: ['Replay deal', 'Replaying restores the starting layout of this deal.'],
+    de: ['Spiel wiederholen', 'Beim Wiederholen wird die ursprüngliche Anordnung der Karten wiederhergestellt.'],
+    es: ['Repetir reparto', 'Al repetir el reparto se restaura la disposición inicial de las cartas.'],
+    fr: ['Rejouer la donne', 'Rejouer la donne rétablit la disposition initiale des cartes.'],
+    it: ['Rigioca la mano', 'Rigiocare la mano ripristina la disposizione iniziale delle carte.'],
+    uk: ['Повторити роздачу', 'Повторення відновить початкове розташування карт.'],
+    ar: ['إعادة التوزيعة', 'تُعيد هذه العملية ترتيب البطاقات إلى وضعها في بداية التوزيعة.'],
+    hi: ['बाँट दोहराएँ', 'दोहराने पर पत्ते फिर से अपनी शुरुआती जगह पर आ जाएँगे।'],
+    'zh-Hans': ['重玩本局', '重玩会恢复本局牌的初始布局。']
   };
+  const repeatDealText = () => repeatDealCopy[prefs.language] ?? repeatDealCopy.en;
   function openNewGame(opener, showRestart = false) {
     if (!showRestart && Object.hasOwn(results.records, session.id)) {
       startNewGame();
@@ -574,8 +582,11 @@
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
     byId('confirm-new-description').textContent = replacementCopy[prefs.language] ?? replacementCopy.en;
+    const [repeatLabel, repeatDescription] = repeatDealText();
+    byId('confirm-repeat-description').hidden = !showRestart;
+    byId('confirm-repeat-description').textContent = repeatDescription;
     byId('restart-deal').hidden = !showRestart;
-    byId('restart-deal').textContent = restartLabels[prefs.language] ?? restartLabels.en;
+    byId('restart-deal-label').textContent = repeatLabel;
     byId('accept-new').textContent = byId('new-game').getAttribute('aria-label');
     showNewGameDialog({ opener });
   }

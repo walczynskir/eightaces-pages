@@ -1,3 +1,8 @@
+# 1.20.8
+
+- Stopka okna „Nowa gra” układa wszystkie akcje w jednym wierszu lub w jednej kolumnie.
+- „Powtórz rozdanie” ma ikonę i jest dostępne w stopce między „Anuluj” i „Nowy pasjans”.
+
 # 1.20.7
 
 - Przyciski w stopce okna „Nowa gra” mają równą szerokość i wyrównują się do końca wiersza w każdym języku.
