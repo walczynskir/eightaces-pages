@@ -1,3 +1,7 @@
+# 1.20.10
+
+- Uproszczono polskie ostrzeżenie o zapisaniu bieżącej partii jako przegranej po wybraniu „Nowa gra”.
+
 # 1.20.9
 
 - Wąskie okno „Nowa gra” wyśrodkowuje pionową kolumnę równych przycisków.

@@ -538,7 +538,7 @@
     render();
   };
   const replacementCopy = {
-    pl: 'Rozpoczęcie nowego pasjansa zaliczy bieżącą partię jako przegraną.',
+    pl: 'Nowa gra zakończy bieżącą partię i zapisze ją jako przegraną.',
     en: 'Starting a new solitaire will count the current game as a loss.',
     es: 'Empezar un nuevo solitario contará la partida actual como una derrota.',
     de: 'Eine neue Patience zählt die aktuelle Partie als Niederlage.',
