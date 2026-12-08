@@ -1,3 +1,7 @@
+# 1.20.5
+
+- Okno „Nowa gra” ma nagłówek na wzór „Ustawień” i ten sam przycisk zamykania ×.
+
 # 1.20.4
 
 - Wspólny układ pól języka i motywu zachowuje pełne nazwy motywów także z A+.
