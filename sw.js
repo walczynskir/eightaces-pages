@@ -1,10 +1,8 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.20.15';
+const cacheName = cachePrefix + '1.20.16';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
-  "game-update.js",
-  "game-install.js",
   "shared-footer.css",
   "shared-footer.js",
   "games-chest/domino-icon.png",
@@ -37,9 +35,12 @@ const assetNames = [
   "vendor/games-chest-ui/dialog-buttons.css",
   "vendor/games-chest-ui/game-header.css",
   "vendor/games-chest-ui/game-header.js",
+  "vendor/games-chest-ui/game-install.js",
   "vendor/games-chest-ui/game-panel.css",
   "vendor/games-chest-ui/game-toolbar.css",
   "vendor/games-chest-ui/game-toolbar.js",
+  "vendor/games-chest-ui/game-update.css",
+  "vendor/games-chest-ui/game-update.js",
   "vendor/games-chest-ui/garden.webp",
   "vendor/games-chest-ui/language-flags.png",
   "vendor/games-chest-ui/language-menu.js",

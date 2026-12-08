@@ -41,3 +41,4 @@
 - Kolory nagłówka, jego selektorów i paska „Moje postępy” określa aktywna paleta `@games-chest/ui`. Klasyczny używa wspólnego jasnozielonego tła tych elementów.
 
 - Nagłówek korzysta z modułu `game-header` biblioteki `@games-chest/ui`. Zachowuj istniejące elementy marki, identyfikatory kontrolek i zapis preferencji gry. Układ i listę języków z flagami rozwijaj w bibliotece.
+- `game-update.js`, `game-update.css` i `game-install.js` generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Komunikat pobiera kolory i promienie z aktywnej palety. Gra wskazuje `version.json` względem strony, zachowuje własną obsługę service workera i ustawia 45 sekund na przejęcie kontroli w `data-update-timeout-ms`.

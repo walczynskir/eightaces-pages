@@ -1,3 +1,7 @@
+# 1.20.16
+
+- Komunikat o aktualizacji korzysta ze wspólnego modułu PWA i bieżącej palety motywu.
+
 # 1.20.15
 
 - Wspólny nagłówek pokazuje flagi także przy pozycjach na liście języków.
