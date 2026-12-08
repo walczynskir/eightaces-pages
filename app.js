@@ -377,7 +377,7 @@
     root.classList.toggle('garden-theme', garden);
     updateThemeColor(root);
     document.body.classList.toggle('large', prefs.large);
-    byId('contrast').textContent = '◐ ' + (contrastLabels[prefs.language] ?? contrastLabels.en);
+    byId('contrast').textContent = contrastLabels[prefs.language] ?? contrastLabels.en;
     byId('contrast').setAttribute('aria-label', tr('High contrast'));
     byId('contrast').setAttribute('aria-pressed', prefs.contrast);
     byId('large-label').textContent = 'A+';
@@ -483,7 +483,6 @@
     i18n.apply(document.body, prefs.language);
     document.title = gameName();
     document.querySelector(".brand-name").textContent = document.title;
-    fitHeader();
     refreshToolbar();
   }
 
@@ -851,16 +850,6 @@
     if (!document.fullscreenElement && document.body.classList.contains('table-only')) tableOnly(false);
   });
   const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
-  const header = document.querySelector('header');
-  function fitHeader() {
-    header.classList.remove('stacked-controls');
-    const styles = getComputedStyle(header);
-    const available = header.clientWidth - parseFloat(styles.paddingInlineStart) - parseFloat(styles.paddingInlineEnd);
-    const required = header.querySelector('.brand').scrollWidth
-      + header.querySelector('.accessibility-controls').offsetWidth + parseFloat(styles.columnGap);
-    if (required > available) header.classList.add('stacked-controls');
-  }
-  new ResizeObserver(() => requestAnimationFrame(fitHeader)).observe(header);
   save();
   render();
 })();

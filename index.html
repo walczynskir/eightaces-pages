@@ -35,13 +35,14 @@
 <script defer src="shared-welcome.js?v=1.16.0" data-game="eight-aces"></script>
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.13.0"></script>
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.13.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.10.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.12.3">
+<link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.15.2">
+<link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.12.3">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
+<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.15.2">
 </head>
 <body>
-<header class="gc-theme-header"><a class="brand" href="./"><img class="brand-logo" src="icon-192.png?v=1.5.2" alt=""><span class="brand-name" translate="no">Osiem Asów</span></a><div class="header-controls"><div class="accessibility-controls"><button id="contrast" data-gc-contrast translate="no" aria-pressed="false"></button><label class="text-size-control"><input type="checkbox" id="large"><span id="large-label"></span></label></div><div class="preferences gc-theme-preferences gc-preference-fields"><span id="language-label" class="gc-preference-label"></span><select id="language" aria-labelledby="language-label"><option value="pl">Polski</option><option value="en">English</option></select><span id="theme-label" class="gc-preference-label"></span><button id="theme" class="gc-theme-trigger" type="button">Klasyczny</button></div></div></header>
+<header class="gc-theme-header" data-gc-game-header><a class="brand" href="./" data-gc-header-brand><img class="brand-logo" src="icon-192.png?v=1.5.2" alt=""><span class="brand-name" translate="no">Osiem Asów</span></a><div class="header-controls"><div class="accessibility-controls"><button id="contrast" data-gc-contrast translate="no" aria-pressed="false"></button><label data-gc-header-text-size><input type="checkbox" id="large"><span id="large-label"></span></label></div><div class="preferences gc-theme-preferences gc-preference-fields"><span id="language-label" class="gc-preference-label"></span><select id="language" aria-labelledby="language-label"><option value="pl">Polski</option><option value="en">English</option></select><span id="theme-label" class="gc-preference-label"></span><button id="theme" class="gc-theme-trigger" type="button">Klasyczny</button></div></div></header>
 <main class="solitaire gc-card-game-layout">
   <button id="my-progress" type="button" aria-haspopup="dialog" aria-controls="progress-dialog" translate="no">
   <strong id="progress-name">Moje postępy</strong>
@@ -81,7 +82,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.20.14</span>
+    <span id="footer-version" translate="no">v1.20.15</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -244,11 +245,12 @@
 <script src="statistics-reset.js?v=1.11.4"></script><script src="vendor/games-chest-ui/solitaire-board.js?v=0.7.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js?v=0.9.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script src="app.js?v=1.20.10"></script>
+<script src="app.js?v=1.20.15"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));
   }
 </script>
+<script type="module" src="vendor/games-chest-ui/game-header.js?v=0.15.2"></script>
 </body>
 </html>
