@@ -1,3 +1,7 @@
+# 1.20.6
+
+- Nagłówek okna „Nowa gra” na całej szerokości korzysta z kolorów głównego przycisku w aktywnym motywie.
+
 # 1.20.5
 
 - Okno „Nowa gra” ma nagłówek na wzór „Ustawień” i ten sam przycisk zamykania ×.
