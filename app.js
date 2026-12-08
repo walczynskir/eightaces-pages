@@ -390,7 +390,7 @@
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
     updateNewGame({
       label: newGameLabel,
-      optionsLabel: newGameLabel + ' / ' + repeatDealText()[0],
+      optionsLabel: newGameLabel + ' / ' + repeatDealText()[1],
       confirmStart: !Object.hasOwn(results.records, session.id)
     });
     byId('language-label').textContent = tr('Language');
@@ -560,16 +560,16 @@
     onOptions: opener => openNewGame(opener, true)
   });
   const repeatDealCopy = {
-    pl: ['Powtórz rozdanie', 'Powtórzenie przywróci początkowy układ kart.'],
-    en: ['Replay deal', 'Replaying restores the starting layout of this deal.'],
-    de: ['Spiel wiederholen', 'Beim Wiederholen wird die ursprüngliche Anordnung der Karten wiederhergestellt.'],
-    es: ['Repetir reparto', 'Al repetir el reparto se restaura la disposición inicial de las cartas.'],
-    fr: ['Rejouer la donne', 'Rejouer la donne rétablit la disposition initiale des cartes.'],
-    it: ['Rigioca la mano', 'Rigiocare la mano ripristina la disposizione iniziale delle carte.'],
-    uk: ['Повторити роздачу', 'Повторення відновить початкове розташування карт.'],
-    ar: ['إعادة التوزيعة', 'تُعيد هذه العملية ترتيب البطاقات إلى وضعها في بداية التوزيعة.'],
-    hi: ['बाँट दोहराएँ', 'दोहराने पर पत्ते फिर से अपनी शुरुआती जगह पर आ जाएँगे।'],
-    'zh-Hans': ['重玩本局', '重玩会恢复本局牌的初始布局。']
+    pl: ['Powtórz', 'Powtórz rozdanie', 'Powtórzenie przywróci początkowy układ kart.'],
+    en: ['Replay', 'Replay deal', 'Replaying restores the starting layout of this deal.'],
+    de: ['Wiederholen', 'Wiederholen (Spiel)', 'Beim Wiederholen wird die ursprüngliche Anordnung der Karten wiederhergestellt.'],
+    es: ['Repetir', 'Repetir reparto', 'Al repetir el reparto se restaura la disposición inicial de las cartas.'],
+    fr: ['Rejouer', 'Rejouer la donne', 'Rejouer la donne rétablit la disposition initiale des cartes.'],
+    it: ['Rigioca', 'Rigioca la mano', 'Rigiocare la mano ripristina la disposizione iniziale delle carte.'],
+    uk: ['Повторити', 'Повторити роздачу', 'Повторення відновить початкове розташування карт.'],
+    ar: ['إعادة', 'إعادة التوزيعة', 'تُعيد هذه العملية ترتيب البطاقات إلى وضعها في بداية التوزيعة.'],
+    hi: ['दोहराएँ', 'दोहराएँ (वही बाँट)', 'दोहराने पर पत्ते फिर से अपनी शुरुआती जगह पर आ जाएँगे।'],
+    'zh-Hans': ['重玩', '重玩本局', '重玩会恢复本局牌的初始布局。']
   };
   const repeatDealText = () => repeatDealCopy[prefs.language] ?? repeatDealCopy.en;
   function openNewGame(opener, showRestart = false) {
@@ -582,12 +582,16 @@
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
     byId('confirm-new-description').textContent = replacementCopy[prefs.language] ?? replacementCopy.en;
-    const [repeatLabel, repeatDescription] = repeatDealText();
+    const [shortRepeatLabel, repeatLabel, repeatDescription] = repeatDealText();
     byId('confirm-repeat-description').hidden = !showRestart;
     byId('confirm-repeat-description').textContent = repeatDescription;
-    byId('restart-deal').hidden = !showRestart;
-    byId('restart-deal-label').textContent = repeatLabel;
-    byId('accept-new').textContent = byId('new-game').getAttribute('aria-label');
+    const restart = byId('restart-deal');
+    restart.hidden = !showRestart;
+    restart.setAttribute('aria-label', repeatLabel);
+    byId('restart-deal-label').textContent = shortRepeatLabel;
+    const accept = byId('accept-new');
+    accept.querySelector('[data-gc-action-label]').textContent = byId('new-game').getAttribute('aria-label');
+    accept.querySelector('[data-gc-action-compact]').textContent = prefs.language === 'pl' ? 'Nowa gra' : tr('New game');
     showNewGameDialog({ opener });
   }
   newGameDialog.querySelector('form').onsubmit = event => {

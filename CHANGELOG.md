@@ -1,3 +1,8 @@
+# 1.20.9
+
+- Wąskie okno „Nowa gra” wyśrodkowuje pionową kolumnę równych przycisków.
+- Etykieta „Powtórz” zachowuje ikonę ↻. „Nowa gra” zastępuje „Nowy pasjans”, jeśli pozwala zmieścić akcje w wierszu.
+
 # 1.20.8
 
 - Stopka okna „Nowa gra” układa wszystkie akcje w jednym wierszu lub w jednej kolumnie.
