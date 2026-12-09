@@ -1,3 +1,7 @@
+## 1.20.22
+
+- Poprawiono narożniki na styku przycisku „Nowa gra” i strzałki.
+
 ## 1.20.21
 
 - Ujednolicono typografię, ramki i kolory wspólnych kontrolek w aktywnym motywie.
