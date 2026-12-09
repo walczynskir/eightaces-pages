@@ -1,3 +1,7 @@
+## 1.20.21
+
+- Ujednolicono typografię, ramki i kolory wspólnych kontrolek w aktywnym motywie.
+
 ## 1.20.20
 
 - Ujednolicono kolor etykiet aktywnych pól w Ustawieniach we wszystkich motywach.
