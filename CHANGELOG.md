@@ -1,3 +1,7 @@
+## 1.21.1
+
+- Wspólny HTML stopki z odnośnikami, tłumaczeniami i układem RTL.
+
 ## 1.21.0
 
 - Zorza jest dostępna od razu w galerii motywów. Pracownię zachowano dla graczy z zapisanym wyborem.
