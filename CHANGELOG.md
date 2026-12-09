@@ -1,3 +1,7 @@
+## 1.20.24
+
+- Ustawienia korzystają ze wspólnego układu opcji Games Chest UI.
+
 ## 1.20.23
 
 - Ustawienia korzystają ze wspólnego modułu Games Chest UI z zachowaniem opcji, zapisów i kopii gry.
