@@ -1,3 +1,7 @@
+## 1.20.23
+
+- Ustawienia korzystają ze wspólnego modułu Games Chest UI z zachowaniem opcji, zapisów i kopii gry.
+
 ## 1.20.22
 
 - Poprawiono narożniki na styku przycisku „Nowa gra” i strzałki.

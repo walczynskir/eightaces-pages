@@ -83,7 +83,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.20.22</span>
+    <span id="footer-version" translate="no">v1.20.23</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -123,7 +123,7 @@
 <dialog id="settings" class="shared-settings" aria-labelledby="settings-title" aria-describedby="next-rules" translate="no">
   <form method="dialog" class="settings-shell">
     <header class="settings-header">
-      <div class="settings-heading"><h2 id="settings-title"></h2><button id="settings-dismiss" type="submit" value="close" autofocus class="gc-dialog-button gc-dialog-close">×</button></div>
+      <div class="settings-heading"><h2 id="settings-title"></h2><button id="settings-dismiss" type="button" value="close" autofocus class="settings-close gc-dialog-button gc-dialog-close">×</button></div>
       <p id="next-rules" class="settings-summary"></p>
     </header>
     <div class="settings-body">
@@ -176,11 +176,11 @@
           </div>
           <p class="setting-description" id="showCounts-note" hidden></p>
         </div>
-        <div class="setting-item">
+        <div class="setting-item" data-gc-settings-undo>
           <div class="setting-row">
             <label>
               <input type="checkbox" id="showUndo">
-              <span class="setting-caption"><span class="setting-name" id="showUndo-label"></span><small class="setting-timing" data-setting-applies="now"></small></span>
+              <span class="setting-caption"><span class="setting-name" id="showUndo-label" data-gc-settings-undo-label></span><small class="setting-timing" data-setting-applies="now"></small></span>
             </label>
             <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="showUndo-note">ⓘ</button>
           </div>
@@ -197,12 +197,12 @@
           <p class="setting-description" id="expand-table-only-note" hidden></p>
         </div>
       </fieldset>
-      <section class="settings-section" aria-labelledby="preferences-file-heading">
-        <h3 id="preferences-file-heading"></h3>
+      <section class="settings-section" aria-labelledby="preferences-file-heading" data-gc-settings-backup>
+        <h3 id="preferences-file-heading" data-gc-settings-backup-title></h3>
         <p id="preferences-file-scope" class="settings-file-scope"></p>
         <div class="settings-backup-actions">
-          <button type="button" id="export-preferences" class="gc-dialog-button"></button>
-          <button type="button" id="import-preferences" class="gc-dialog-button"></button>
+          <button type="button" id="export-preferences" class="gc-dialog-button" data-gc-settings-export></button>
+          <button type="button" id="import-preferences" class="gc-dialog-button" data-gc-settings-import></button>
         </div>
         <input type="file" id="preferences-file" accept=".json,application/json" hidden>
         <p id="preferences-status" role="status" aria-live="polite"></p>
@@ -246,7 +246,7 @@
 <script src="statistics-reset.js?v=1.11.4"></script><script src="vendor/games-chest-ui/solitaire-board.js?v=0.7.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js?v=0.9.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=0.13.5"></script>
-<script src="app.js?v=1.20.15"></script>
+<script type="module" src="app.js?v=1.20.23"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

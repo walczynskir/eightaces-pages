@@ -1,3 +1,4 @@
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -487,6 +488,7 @@
   }
 
   function renderSettings() {
+    gameSettings.render(prefs.language);
     const labels = settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en;
     renderPreferencesTransfer();
     byId('settings-title').textContent = tr('Settings');
@@ -667,13 +669,10 @@
     if (saved) byId('status').focus();
   };
   byId('help-button').onclick = () => byId('help').showModal();
-  for (const button of byId('settings').querySelectorAll('.setting-info')) {
-    const description = byId(button.getAttribute('aria-controls'));
-    button.onclick = () => {
-      description.hidden = !description.hidden;
-      button.setAttribute('aria-expanded', String(!description.hidden));
-    };
-  }
+  const gameSettings = mountSettingsDialog(byId('settings'), {
+    opener: byId('settings-button'),
+    restoreFocus: () => GamesChestToolbar.focus(byId('settings-button')),
+  });
   const preferenceFiles = GamesChestBackup;
   const preferenceSchema = { game: 'eight-aces', languages: i18n.languages,
     options: Object.fromEntries(['sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']
@@ -800,16 +799,12 @@
 
   settings.addEventListener('close', () => {
     if (settings.open) return;
-    byId('settings-button').focus({ preventScroll: true });
     preferenceRead++;
     pendingPreferences = undefined;
     preferenceMessage = undefined;
     byId('import-preferences').disabled = false;
     renderPreferencesTransfer();
   });
-  byId('settings-button').onclick = () => {
-    settings.showModal();
-  };
   byId('settings-save-retry').onclick = () => {
     save();
     render();
