@@ -1,3 +1,7 @@
+## 1.21.3
+
+- Nagłówek, pasek postępów, belka i stopka korzystają ze wspólnego szablonu strony Games Chest.
+
 ## 1.21.2
 
 - Ostrzeżenie o przerwaniu partii korzysta ze wspólnego układu i kolorów aktywnego motywu.

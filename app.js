@@ -825,6 +825,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const tableOnly = open => {
     document.body.classList.toggle('table-only', open);
+    document.body.toggleAttribute('data-gc-page-fullscreen', open);
     fullscreenButton.setAttribute('aria-pressed', String(open));
     render();
   };

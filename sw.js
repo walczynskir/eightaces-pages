@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.21.2';
+const cacheName = cachePrefix + '1.21.3';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -33,6 +33,8 @@ const assetNames = [
   "vendor/games-chest-ui/game-header.css",
   "vendor/games-chest-ui/game-header.js",
   "vendor/games-chest-ui/game-install.js",
+  "vendor/games-chest-ui/game-page.css",
+  "vendor/games-chest-ui/game-page.js",
   "vendor/games-chest-ui/game-panel.css",
   "vendor/games-chest-ui/game-toolbar.css",
   "vendor/games-chest-ui/game-toolbar.js",
@@ -47,6 +49,9 @@ const assetNames = [
   "vendor/games-chest-ui/new-game-dialog.css",
   "vendor/games-chest-ui/new-game-dialog.js",
   "vendor/games-chest-ui/orange-grove.webp",
+  "vendor/games-chest-ui/progress-bar.css",
+  "vendor/games-chest-ui/progress-bar.js",
+  "vendor/games-chest-ui/progress-summary.css",
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",
   "vendor/games-chest-ui/shared-palettes.css",
@@ -60,6 +65,7 @@ const assetNames = [
   "vendor/games-chest-ui/solitaire-board.js",
   "vendor/games-chest-ui/solitaire-preview.css",
   "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/statistics-reset.js",
   "vendor/games-chest-ui/tropics.webp",
   // END GAMES CHEST UI
 ];

@@ -1,6 +1,10 @@
+.gc-game-page {
+  --gc-page-max-width: 1080px;
+  --gc-page-inline-inset: clamp(12px, calc(5vw - 15px), 24px);
+  --gc-page-fullscreen-inset: 4px;
+  --gc-page-fullscreen-gap: 0px;
+}
 .solitaire {
-  max-width: 1080px;
-  padding-inline: clamp(12px, calc(5vw - 15px), 24px);
   --normal-card-width: clamp(25px, 5vw, 64px);
   --card-width: var(--normal-card-width);
 }
@@ -198,23 +202,13 @@ body.large .solitaire-board .playing-card .card-suit {
   }
 }
 
-:root:has(body.table-only), body.table-only { overflow: hidden; }
-body.table-only > :is(header, footer) { display: none; }
 .table-only .solitaire { background: var(--bg); }
-body.table-only main.solitaire.gc-card-game-layout {
+body.table-only main.solitaire.gc-game-page__main {
   /* Four card rows and the supply need five card heights. */
   --fullscreen-non-card-height: 300px;
   --card-space: calc(100dvh - var(--fullscreen-non-card-height)
     - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
   --card-width: min(var(--normal-card-width), max(23px, calc(var(--card-space) / 7)));
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  overflow: auto;
-  max-width: none;
-  margin: 0;
-  padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-    max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 .table-only .solitaire > .game {
   max-width: 760px;
@@ -454,10 +448,10 @@ html[dir="rtl"] .game-toolbar .history-icon { transform: scaleX(-1); }
   margin-inline: auto;
   padding: 8px clamp(8px, calc(5vw - 10px), 16px);
 }
-body.table-only main.solitaire.gc-card-game-layout > .game-toolbar { margin-block: 0 10px; }
+body.table-only main.solitaire.gc-game-page__main > .game-toolbar { margin-block: 0 10px; }
 @media (orientation: landscape) and (max-height: 520px) {
-  body.table-only main.solitaire.gc-card-game-layout { --fullscreen-non-card-height: 152px; }
-  body.table-only main.solitaire.gc-card-game-layout > .game-toolbar {
+  body.table-only main.solitaire.gc-game-page__main { --fullscreen-non-card-height: 152px; }
+  body.table-only main.solitaire.gc-game-page__main > .game-toolbar {
     margin-block-end: 2px;
     padding-block: 0;
   }
