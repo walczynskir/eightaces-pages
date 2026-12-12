@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.21.7';
+const cacheName = cachePrefix + '1.21.8';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -19,7 +19,7 @@ const assetNames = [
   'logo.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'settings-gear.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'style.css', 'themes.css', 'shared-game.css', 'pasjans.css',
   'games-chest-menu.css', 'theme-gallery.css',
-  'app.js', 'settings-strings.js', 'shared-preferences.js', 'shared-progress-backup.js', 'progress-backup.js', 'preferences-strings.js', 'results.js', 'move-worker.js', 'engine.js', 'locales.js', 'i18n.js', 'strings.js', 'game-help.js',
+  'app.js', 'settings-strings.js', 'progress-backup.js', 'preferences-strings.js', 'results.js', 'move-worker.js', 'engine.js', 'locales.js', 'i18n.js', 'strings.js', 'game-help.js',
   'games-chest-menu.js', 'credits.js',
   // BEGIN GAMES CHEST UI
   "vendor/games-chest-ui/andromeda-portrait.webp",
@@ -58,6 +58,8 @@ const assetNames = [
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",
   "vendor/games-chest-ui/shared-palettes.css",
+  "vendor/games-chest-ui/shared-preferences.js",
+  "vendor/games-chest-ui/shared-progress-backup.js",
   "vendor/games-chest-ui/shared-settings.css",
   "vendor/games-chest-ui/shared-settings.js",
   "vendor/games-chest-ui/shared-theme-components.css",
