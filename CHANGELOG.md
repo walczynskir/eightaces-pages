@@ -1,3 +1,7 @@
+## 1.21.9
+
+- Strona „Autorzy i licencje” używa stałych sekcji Games Chest UI i pokazuje źródło wszystkich sześciu ilustrowanych motywów.
+
 ## 1.21.8
 
 - Kopie konfiguracji i postępów korzystają ze wspólnego modułu Games Chest UI.
