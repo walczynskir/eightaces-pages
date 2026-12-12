@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.21.3';
+const cacheName = cachePrefix + '1.21.4';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -29,6 +29,8 @@ const assetNames = [
   "vendor/games-chest-ui/contrast-control.css",
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/credits-page.css",
+  "vendor/games-chest-ui/credits-page.js",
   "vendor/games-chest-ui/dialog-buttons.css",
   "vendor/games-chest-ui/game-header.css",
   "vendor/games-chest-ui/game-header.js",
