@@ -1,3 +1,7 @@
+## 1.21.10
+
+- „Wprowadzenie do gry” przekazuje własne tłumaczenia do wspólnego modułu Games Chest UI.
+
 ## 1.21.9
 
 - Strona „Autorzy i licencje” używa stałych sekcji Games Chest UI i pokazuje źródło wszystkich sześciu ilustrowanych motywów.

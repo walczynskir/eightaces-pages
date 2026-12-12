@@ -1,6 +1,6 @@
 {
   "name": "games-chest-eight-aces",
-  "version": "1.21.9",
+  "version": "1.21.10",
   "private": true,
   "gamesChestUI": {
     "game": "eightaces-pages",

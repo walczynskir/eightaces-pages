@@ -54,3 +54,5 @@
 - Efekt zwycięstwa pobieraj z modułu `victory` pakietu `@games-chest/ui`. Gra przekazuje tłumaczenie i element planszy lub stołu do `GameVictory`. Pliki modułu dołącz do pamięci offline.
 
 - Kopie konfiguracji i postępów korzystają z modułu `backup` pakietu `@games-chest/ui`. Gra dostarcza adapter danych i zachowuje zgodność ze starszymi kopiami, bieżącą partię oraz historię ruchów.
+
+- Wprowadzenie podłącz przez `GamesChestWelcome.mount` z pakietu `@games-chest/ui`. Gra przekazuje tłumaczenia i akcje, zachowując istniejący identyfikator zapisu.

@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.21.9';
+const cacheName = cachePrefix + '1.21.10';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -19,6 +19,7 @@ const assetNames = [
   'logo.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'settings-gear.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'style.css', 'themes.css', 'shared-game.css', 'pasjans.css',
   'games-chest-menu.css', 'theme-gallery.css',
+  'welcome-content.js',
   'app.js', 'settings-strings.js', 'progress-backup.js', 'preferences-strings.js', 'results.js', 'move-worker.js', 'engine.js', 'locales.js', 'i18n.js', 'strings.js', 'game-help.js',
   'games-chest-menu.js', 'credits.js',
   // BEGIN GAMES CHEST UI
