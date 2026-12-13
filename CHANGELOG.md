@@ -1,3 +1,7 @@
+## 1.22.4
+
+- Okno „Nowa gra” korzysta ze wspólnej bazy i palety motywu Games Chest UI.
+
 ## 1.22.3
 
 - Ujednolicono zamykanie okna „Jak grać?” przez × w nagłówku i Escape.

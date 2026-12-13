@@ -563,7 +563,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const newGameDialog = byId('confirm-new-game');
   const newGameControls = byId('new-game-controls');
-  const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog);
+  const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog, { sharedWindow: true });
   const updateNewGame = GamesChestNewGame.mount(newGameControls, {
     startId: 'new-game',
     onStart: opener => openNewGame(opener),
