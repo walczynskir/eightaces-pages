@@ -2,6 +2,10 @@
 
 - „Moje postępy” pokazują komunikat i licznik po odblokowaniu kompletu nagród.
 
+## 1.22.2
+
+- Okno „Jak grać?” korzysta ze wspólnego nagłówka i przewijania z Games Chest UI.
+
 ## 1.22.0
 
 - „Moje postępy” korzystają ze wspólnego paska i okna Games Chest UI.

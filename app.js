@@ -399,7 +399,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     byId('help-button').querySelector('.help-button-label').textContent = help;
     byId('help-button').setAttribute('aria-label', help);
     byId('help-button').title = help;
-    byId('help-title').textContent = help;
+    byId('help-done').textContent = tr('Done');
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
     updateNewGame({
       label: newGameLabel,
@@ -680,7 +680,13 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     render();
     if (saved) byId('status').focus();
   };
-  byId('help-button').onclick = () => byId('help').showModal();
+  const renderHelp = GamesChestHelpDialog.mount(byId('help'), {
+    opener: byId('help-button'),
+    beforeOpen: () => {
+      renderHelp({ heading: prefs.language === 'pl' ? 'Jak grać?' : tr('How to play'), closeLabel: tr('Close') });
+    },
+    restoreFocus: () => GamesChestToolbar.focus(byId('help-button')),
+  });
   const gameSettings = mountSettingsDialog(byId('settings'), {
     opener: byId('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus(byId('settings-button')),

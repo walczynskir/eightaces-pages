@@ -45,6 +45,10 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.41.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css">
 <script src="vendor/games-chest-ui/progress-overview.js"></script>
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css">
+<link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
+<script src="vendor/games-chest-ui/dialog-window.js"></script>
+<script src="vendor/games-chest-ui/help-dialog.js"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main">
 <header data-gc-page-part="header" class="gc-theme-header" data-gc-game-header><a class="brand" href="./" data-gc-header-brand><img class="brand-logo" src="icon-192.png?v=1.5.2" alt=""><span class="brand-name" translate="no">Osiem Asów</span></a><div class="header-controls"><div class="accessibility-controls"><button id="contrast" data-gc-contrast translate="no" aria-pressed="false"></button><label data-gc-header-text-size><input type="checkbox" id="large"><span id="large-label"></span></label></div><div class="preferences gc-theme-preferences gc-preference-fields"><span id="language-label" class="gc-preference-label"></span><select id="language" aria-labelledby="language-label"><option value="pl">Polski</option><option value="en">English</option></select><span id="theme-label" class="gc-preference-label"></span><button id="theme" class="gc-theme-trigger" type="button">Klasyczny</button></div></div></header>
@@ -82,7 +86,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.22.1</span>
+    <span id="footer-version" translate="no">v1.22.2</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -216,13 +220,12 @@
   <div class="settings-backup-actions"><button value="cancel" id="cancel-progress" class="gc-dialog-button"></button><button type="button" id="restore-progress" class="primary gc-dialog-button"></button></div>
  </form>
 </dialog>
-<dialog id="help" aria-labelledby="help-title">
-  <form method="dialog">
-    <div class="dialog-heading"><h2 id="help-title" translate="no">How to play</h2><button aria-label="Close" class="gc-dialog-button gc-dialog-close">×</button></div>
-    <div id="rules" translate="no"></div>
-    <p><a href="https://www.solsuite.com/games/forty_and_eight.htm" target="_blank" rel="noopener noreferrer" translate="no">Forty and Eight · SolSuite ↗</a></p>
-    <p data-save-help translate="no"></p>
-    <button class="primary gc-dialog-button">Done</button>
+<dialog id="help">
+  <div id="rules" translate="no"></div>
+  <p><a href="https://www.solsuite.com/games/forty_and_eight.htm" target="_blank" rel="noopener noreferrer" translate="no">Forty and Eight · SolSuite ↗</a></p>
+  <p data-save-help translate="no"></p>
+  <form method="dialog" data-gc-dialog-footer>
+    <button id="help-done" class="primary gc-dialog-button" translate="no"></button>
   </form>
 </dialog>
 <script src="locales.js?v=fullscreen-notice-1"></script>
