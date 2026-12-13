@@ -1,13 +1,11 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.21.10';
+const cacheName = cachePrefix + '1.22.0';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
 
   "statistics-reset.js",
-  "progress-summary.css",
-  'progress-bar.css', 'progress-bar.js',
-  'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/tysiac-icon.svg',
+  'progress-bar.css', 'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/tysiac-icon.svg',
   'games-chest/sudoku-logo.svg',
   'games-chest/domino-logo.svg',
   'games-chest/eightaces-icon.png',
@@ -55,6 +53,8 @@ const assetNames = [
   "vendor/games-chest-ui/orange-grove.webp",
   "vendor/games-chest-ui/progress-bar.css",
   "vendor/games-chest-ui/progress-bar.js",
+  "vendor/games-chest-ui/progress-overview.css",
+  "vendor/games-chest-ui/progress-overview.js",
   "vendor/games-chest-ui/progress-summary.css",
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",

@@ -1,12 +1,12 @@
 {
   "name": "games-chest-eight-aces",
-  "version": "1.21.10",
+  "version": "1.22.0",
   "private": true,
   "gamesChestUI": {
     "game": "eightaces-pages",
     "site": ".",
     "output": "vendor/games-chest-ui",
-    "modules": "solitaire-board,game-toolbar,contrast-control,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices,victory,backup",
+    "modules": "solitaire-board,game-toolbar,contrast-control,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices,victory,backup,progress-overview",
     "footer": {}
   },
   "scripts": {
@@ -17,7 +17,7 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#8fc53a9a522787c904f0b83bc97751c19bc5278b",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#2645ebf361eed681efe6b6e599d0a527f6013293",
     "playwright": "1.58.2"
   }
 }

@@ -347,17 +347,29 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     return { wins, losses };
   }
 
-  const statisticsReset = createStatisticsReset('eight-aces-statistics-baseline-v1', '#progress-dialog',
+  const paintProgressOverview = GamesChestProgressOverview.mount({
+    trigger: byId('my-progress'), dialog: byId('progress-dialog'),
+    metricsList: byId('progress-metrics'),
+  });
+  const statisticsReset = createStatisticsReset('eight-aces-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
     currentStatistics, renderProgress);
 
   function renderProgress() {
     const next = rewardIds.find(themeLocked);
     const reward = next && { name: themeName(next), ...progressBackup.rewardProgress(next, results) };
     const shownWins = statisticsReset.count('wins', wins);
-    GamesChestProgressBar(prefs.language, shownWins, reward, () => {
-      const copy = progressTransferStrings[prefs.language] ?? progressTransferStrings.en;
-      const losses = statisticsReset.count('losses', currentStatistics().losses);
-      return [[statisticsReset.recordedLabel, shownWins + losses], [copy[9], shownWins], [copy[10], losses]];
+    paintProgressOverview({
+      language: prefs.language,
+      primary: { kind: 'wins', count: shownWins },
+      rewards: {
+        unlocked: earnedThemes().length, total: rewardIds.length,
+        next: reward && { ...reward, detail: i18n.text(reward.wins ? 'Games won' : 'Completed games', prefs.language) }
+      },
+      metrics: () => {
+        const copy = progressTransferStrings[prefs.language] ?? progressTransferStrings.en;
+        const losses = statisticsReset.count('losses', currentStatistics().losses);
+        return [[statisticsReset.recordedLabel, shownWins + losses], [copy[9], shownWins], [copy[10], losses]];
+      }
     });
   }
 
