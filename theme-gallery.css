@@ -29,10 +29,6 @@ html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .table
 html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body:not(.table-only) {
   background-attachment: fixed;
 }
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body > footer {
-  background-color: var(--paper);
-  color: var(--ink);
-}
 html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .solitaire > .game {
   background: transparent;
   border-color: transparent;

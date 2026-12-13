@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.56.0",
-  "revision": "e7c7ce31223eb15959867a1c74fc1e9b07777fa1",
+  "version": "0.56.1",
+  "revision": "def2ec4a1dd6b83f841edcdb7dcafb63f6978ba6",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -50,7 +50,7 @@
     "progress-bar.css": "a3e7b8b3bc2cdac383ff826434163e161622b1f2277f01990cced03440745fb8",
     "progress-bar.js": "23bb9612dd1ea241d031cf029292c1081e98ddcbbd7f7cc510e4726c447b8eb1",
     "progress-summary.css": "06bd96ab3a8fac6a5da4465c4a21703a7802594a005920a12527305a26e3038a",
-    "shared-footer.css": "9e0ac28b2b1b7a0e7e0dcd85ffd3b7e0cd8bed6b641548b994c90157511a26e2",
+    "shared-footer.css": "8ea9c08779fde5f08fb8bbc14b0521b2a838dea52c62b6e0452d92dc67483605",
     "shared-footer.js": "3cdc7430ec38e8d4fcbc4c59b7aa1d6ea937dcfe8bb1b32133e5c604cb29207f",
     "classic-control-borders.css": "f5f974938624ef25d3cf49ab500fd168e61b898b52b46e8a45c26daaf2e83427",
     "shared-palettes.css": "a63991786a20a7de0bd13cd9d5011f2c528f7066e6041179bb5f1ce679ec3d70",
@@ -63,7 +63,7 @@
     "shared-progress-backup.js": "bdf791438679efd5cd305d74f8995401dcabc6db1f32fe66d0305774c1535402",
     "shared-settings.css": "948f5d72424db652df1f48db20b95be797f046babeb27128d41ac0ddabcb2046",
     "shared-settings.js": "a20e274e84e0f9f15bc2fb04f8ddfa2692d8df2d38044afd772062182973f479",
-    "shared-theme-components.css": "1921f1d8e454d334f3be94f6c4613ebb4ebd6e1cefb0a0f2ca25560dd4a9f903",
+    "shared-theme-components.css": "d9233ba2e4dc9302e2331131298abf2ba4987000e2be03cc9a06719cea511f0b",
     "shared-theme-gallery.css": "5af03b28fb6d10ef563a3da36332e6529323d94fa4badffa5d10845feb374f9d",
     "shared-theme-gallery.js": "f2e119bfb388b50d71c9d4b62be3c47ab01de984a0c0d558ea5090fe72821d14",
     "shared-victory.css": "374f79ff3eaac0af819afe540939c22560d75a5553671aaca34e3f03952c4934",
@@ -84,7 +84,7 @@
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "8c9816a41e11e803a64366bb752da2ac8ed0ab870e1deb8b17d47dbed49bc6a6",
     "game-page.js": "0c26c697e75c4138fc7b124a741b3557c2bbbcda61cb054fa5a8323e33037a8a",
-    "game-page.css": "7d99c759850b11947c7c1e1512768f7da119d95a2a17e497b1cbc0d800458433",
+    "game-page.css": "d2efd46879b396184232a93c3323c00a103db59be1d8a2eb6bbb816c41f92e6a",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
     "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"

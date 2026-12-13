@@ -317,9 +317,6 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 :is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .table-only .solitaire {
   background: var(--scenic-background) var(--bg);
 }
-:is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) body > footer {
-  background-color: color-mix(in srgb, var(--paper) 92%, transparent);
-}
 :is(.garden-theme, [data-theme="tropics"], [data-theme="beach"]) .game {
   background-color: transparent;
   border-color: transparent;
@@ -388,9 +385,6 @@ body.large button[data-card="waste"] .card-suit { font-size: min(clamp(20px, 3.5
 .tangerine-grove-theme body,
 .tangerine-grove-theme .table-only .solitaire {
   background: linear-gradient(90deg, transparent, #14220c38 28% 72%, transparent), url("vendor/games-chest-ui/orange-grove.webp") center / cover no-repeat fixed #19240d;
-}
-.tangerine-grove-theme body > footer {
-  background: var(--paper);
 }
 .tangerine-grove-theme .solitaire > .game {
   background: transparent;

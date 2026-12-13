@@ -1,5 +1,9 @@
 ## 1.22.4
 
+## 1.22.5
+
+- Stopka strony korzysta ze wspólnej szerokości, odstępów i kolorów aktywnego motywu.
+
 - Okno „Nowa gra” korzysta ze wspólnej bazy i palety motywu Games Chest UI.
 
 ## 1.22.3
