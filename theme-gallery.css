@@ -6,51 +6,8 @@ html[data-scenic-reward="copper"] body.table-only {
 html[data-scenic-reward="copper"] .table-only .solitaire {
   overscroll-behavior: none;
 }
-html[data-scenic-reward="copper"] {
-  --reward-image: url("vendor/games-chest-ui/copper-table.webp");
-  --reward-background: #3a241d;
-  --reward-light: radial-gradient(ellipse at 16% 16%, #ffb56818, transparent 55%);
-}
-html[data-scenic-reward="starry-sky"] {
-  --reward-image: url("vendor/games-chest-ui/andromeda-portrait.webp");
-  --reward-background: #131d33;
-  --reward-light: radial-gradient(ellipse at 18% 18%, #8caeff26, transparent 58%);
-  --reward-position: center 27%;
-}
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body:not(.table-only),
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .table-only .solitaire {
-  background-color: var(--reward-background);
-  background-image: var(--reward-light), var(--reward-image);
-  background-position: var(--reward-position, center);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-blend-mode: screen, normal;
-}
-html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) body:not(.table-only) {
-  background-attachment: fixed;
-}
 html:is([data-scenic-reward="copper"], [data-scenic-reward="starry-sky"]) .solitaire > .game {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-}
-
-
-@media (max-width: 600px) and (orientation: portrait) {
-  html[data-scenic-reward="copper"] {
-    --reward-image: url("vendor/games-chest-ui/copper-portrait.webp");
-  }
-  html:is([data-scenic-reward="starry-sky"], [data-scenic-reward="copper"]) body:not(.table-only) {
-    background-image: none;
-  }
-  html:is([data-scenic-reward="starry-sky"], [data-scenic-reward="copper"]) body:not(.table-only) .solitaire {
-    background: var(--reward-image) center / 100% auto no-repeat var(--reward-background);
-  }
-  html[data-scenic-reward="copper"] .solitaire {
-    background-position: center top;
-    background-size: 100% auto;
-  }
-  html[data-scenic-reward="copper"] body:not(.table-only) .solitaire {
-    background-position: center top;
-  }
 }

@@ -385,7 +385,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const root = document.documentElement;
     root.dataset.theme = prefs.contrast ? 'contrast' : paletteFor(prefs.theme);
     root.dataset.gcPalette = prefs.contrast ? 'contrast' : prefs.theme === 'night-sky' ? 'navy' : prefs.theme;
-    root.dataset.scenicReward = prefs.contrast ? '' : prefs.theme;
+    if (!prefs.contrast && rewardIds.includes(prefs.theme)) root.dataset.scenicReward = prefs.theme;
+    else delete root.dataset.scenicReward;
     root.classList.toggle('tangerine-grove-theme', grove);
     root.classList.toggle('garden-theme', garden);
     updateThemeColor(root);
