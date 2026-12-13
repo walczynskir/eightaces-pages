@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.55.0",
-  "revision": "376c5a2b704fff3d52875e2561b4541bf614d659",
+  "version": "0.55.1",
+  "revision": "f3704ea9b61e5a5cb55813ad928e8deaa1db089e",
   "game": "eightaces-pages",
   "modules": [
     "backup",

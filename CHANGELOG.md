@@ -1,3 +1,7 @@
+## 1.22.3
+
+- Ujednolicono zamykanie okna „Jak grać?” przez × w nagłówku i Escape.
+
 ## 1.22.1
 
 - „Moje postępy” pokazują komunikat i licznik po odblokowaniu kompletu nagród.

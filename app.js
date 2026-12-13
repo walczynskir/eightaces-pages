@@ -399,7 +399,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     byId('help-button').querySelector('.help-button-label').textContent = help;
     byId('help-button').setAttribute('aria-label', help);
     byId('help-button').title = help;
-    byId('help-done').textContent = tr('Done');
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
     updateNewGame({
       label: newGameLabel,
