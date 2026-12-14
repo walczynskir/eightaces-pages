@@ -1,3 +1,7 @@
+## 1.22.13
+
+- „Inne gry” korzystają ze wspólnej bazy okien i katalogu Games Chest UI, dostępnego także bez połączenia.
+
 ## 1.22.7
 
 - Automatyczne przenoszenie dłuższych sekwencji sprawdza dodatkowo legalne ruchy ograniczone do jednego pomocniczego rzędu i stosów docelowych.

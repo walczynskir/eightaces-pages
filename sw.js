@@ -1,25 +1,18 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.22.12';
+const cacheName = cachePrefix + '1.22.13';
 const scope = self.registration.scope;
 const assetNames = [
-  "games-chest/domino-icon.png",
 
   "statistics-reset.js",
-  'progress-bar.css', 'games-chest/games.json', 'games-chest/pan-icon.png', 'games-chest/tysiac-icon.svg',
-  'games-chest/sudoku-logo.svg',
-  'games-chest/domino-logo.svg',
-  'games-chest/eightaces-icon.png',
-  'games-chest/garibaldka-icon.png',
-  'games-chest/gomoku-icon.png',
-  'games-chest/kierki-icon.png',
+  'progress-bar.css',
 
   'index.html', 'theme-preview.html', 'theme-preview.js', 'credits.html', 'version.json', 'manifest.webmanifest',
   'logo.svg', 'favicon.ico', 'favicon-32.png', 'favicon-48.png', 'settings-gear.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png',
   'style.css', 'themes.css', 'shared-game.css', 'pasjans.css',
-  'games-chest-menu.css', 'theme-gallery.css',
+  'theme-gallery.css',
   'welcome-content.js',
   'app.js', 'settings-strings.js', 'progress-backup.js', 'preferences-strings.js', 'results.js', 'move-worker.js', 'engine.js', 'locales.js', 'i18n.js', 'strings.js', 'game-help.js',
-  'games-chest-menu.js', 'credits.js',
+  'credits.js',
   // BEGIN GAMES CHEST UI
   "vendor/games-chest-ui/andromeda-portrait.webp",
   "vendor/games-chest-ui/beach.webp",
@@ -44,6 +37,18 @@ const assetNames = [
   "vendor/games-chest-ui/game-toolbar.js",
   "vendor/games-chest-ui/game-update.css",
   "vendor/games-chest-ui/game-update.js",
+  "vendor/games-chest-ui/games-chest-menu.css",
+  "vendor/games-chest-ui/games-chest-menu.js",
+  "vendor/games-chest-ui/games-chest/domino-icon.png",
+  "vendor/games-chest-ui/games-chest/domino-logo.svg",
+  "vendor/games-chest-ui/games-chest/eightaces-icon.png",
+  "vendor/games-chest-ui/games-chest/games.json",
+  "vendor/games-chest-ui/games-chest/garibaldka-icon.png",
+  "vendor/games-chest-ui/games-chest/gomoku-icon.png",
+  "vendor/games-chest-ui/games-chest/kierki-icon.png",
+  "vendor/games-chest-ui/games-chest/pan-icon.png",
+  "vendor/games-chest-ui/games-chest/sudoku-logo.svg",
+  "vendor/games-chest-ui/games-chest/tysiac-icon.svg",
   "vendor/games-chest-ui/garden.webp",
   "vendor/games-chest-ui/help-dialog.css",
   "vendor/games-chest-ui/help-dialog.js",
