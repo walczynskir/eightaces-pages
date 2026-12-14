@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.30.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -508,8 +508,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     byId('settings-display-heading').textContent = labels.display;
     byId('next-rules').textContent = labels.autosave;
     const close = tr('Close');
-    byId('settings-dismiss').setAttribute('aria-label', close);
-    byId('settings-dismiss').title = close;
     const error = byId('settings-save-error');
     const newError = !saved && error.hidden;
     error.hidden = saved;
@@ -688,6 +686,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     restoreFocus: () => GamesChestToolbar.focus(byId('help-button')),
   });
   const gameSettings = mountSettingsDialog(byId('settings'), {
+    sharedWindow: true,
     opener: byId('settings-button'),
     restoreFocus: () => GamesChestToolbar.focus(byId('settings-button')),
   });

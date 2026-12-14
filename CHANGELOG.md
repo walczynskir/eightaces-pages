@@ -2,6 +2,10 @@
 
 - Automatyczne przenoszenie dłuższych sekwencji sprawdza dodatkowo legalne ruchy ograniczone do jednego pomocniczego rzędu i stosów docelowych.
 
+## 1.22.8
+
+- Ustawienia korzystają ze wspólnej bazy okien i paska tytułowego w kolorach głównego przycisku motywu.
+
 ## 1.22.6
 
 - Tło strony i kadrowanie ilustracji w zwykłym i pełnym ekranie korzystają ze wspólnego szablonu Games Chest UI.
