@@ -74,9 +74,12 @@
     return state.rows.flatMap((row, index) => row.length || index === from || index === to ? [] : [index]);
   }
 
-  function searchAssistedPlan(state, from, to, count, { budget, maxDepth, groupMoves }) {
+  function searchAssistedPlan(state, from, to, count, { budget, maxDepth, groupMoves, supportRow }) {
     const refs = [...state.rows.map((_, index) => ({ group: 'rows', index })),
-      ...state.goals.map((_, index) => ({ group: 'goals', index }))];
+      ...state.goals.map((_, index) => ({ group: 'goals', index }))]
+      .map((ref, pileIndex) => [pileIndex, ref])
+      .filter(([, ref]) => supportRow === undefined || ref.group === 'goals'
+        || [from.index, to.index, supportRow].includes(ref.index));
     const initial = [...state.rows, ...state.goals];
     const expected = initial.slice();
     expected[from.index] = initial[from.index].slice(0, -count);
@@ -110,9 +113,9 @@
       if (!bucket.length) pending.delete(score);
       if (node.depth >= maxDepth) continue;
       const trial = { ...state, rows: node.piles.slice(0, state.rows.length), goals: node.piles.slice(state.rows.length) };
-      for (const [sourceIndex, source] of refs.entries()) {
+      for (const [sourceIndex, source] of refs) {
         if (!node.piles[sourceIndex].length) continue;
-        for (const [targetIndex, target] of refs.entries()) {
+        for (const [targetIndex, target] of refs) {
           if (!canMove(trial, source, target)) continue;
           if (rank(top(node.piles[sourceIndex])) === 1) continue;
           const cards = node.piles[sourceIndex].slice();
@@ -156,6 +159,15 @@
   function assistedPlan(state, from, to, count) {
     const quick = searchAssistedPlan(state, from, to, count, { budget: 1600, maxDepth: 16, groupMoves: false });
     if (quick.length) return quick;
+    if (count > 2) {
+      // Try one supporting row at a time so unrelated moves cannot exhaust the search.
+      for (const supportRow of state.rows.keys()) {
+        if (supportRow === from.index || supportRow === to.index) continue;
+        const plan = searchAssistedPlan(state, from, to, count,
+          { budget: 1000, maxDepth: 24, groupMoves: false, supportRow });
+        if (plan.length) return plan;
+      }
+    }
     const groupMoves = pile(state, to).length > 0;
     return searchAssistedPlan(state, from, to, count, { budget: 6000, maxDepth: 24, groupMoves });
   }

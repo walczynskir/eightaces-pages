@@ -1,4 +1,4 @@
-importScripts('engine.js?v=slow-search-1');
+importScripts('engine.js?v=1.22.7');
 
 self.onmessage = ({ data: { state, from } }) => {
   if (!from) {

@@ -194,7 +194,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       setTimeout(next, 0);
     };
     try {
-      search.worker = new Worker('move-worker.js?v=slow-search-1');
+      search.worker = new Worker('move-worker.js?v=1.22.7');
       search.worker.onmessage = ({ data }) => data.done ? stop() : found(data.index, data.plan);
       search.worker.onerror = fallback;
       search.worker.onmessageerror = fallback;
@@ -218,7 +218,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const search = { key, blocked: false };
     blockedSearch = search;
     try {
-      const worker = new Worker('move-worker.js?v=slow-search-1');
+      const worker = new Worker('move-worker.js?v=1.22.7');
       search.worker = worker;
       const stop = () => {
         worker.terminate();
