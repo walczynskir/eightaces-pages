@@ -1,3 +1,7 @@
+## 1.22.14
+
+- „Motywy” korzystają ze wspólnej bazy okien Games Chest UI. Galeria zachowuje neutralną paletę, kafelki i podglądy gry.
+
 ## 1.22.13
 
 - „Inne gry” korzystają ze wspólnej bazy okien i katalogu Games Chest UI, dostępnego także bez połączenia.
