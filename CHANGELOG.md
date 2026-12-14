@@ -2,6 +2,10 @@
 
 - Automatyczne przenoszenie dłuższych sekwencji sprawdza dodatkowo legalne ruchy ograniczone do jednego pomocniczego rzędu i stosów docelowych.
 
+## 1.22.9
+
+- Informacja o zastosowaniu zasad jest wyróżniona na początku treści Ustawień, pod paskiem tytułowym.
+
 ## 1.22.8
 
 - Ustawienia korzystają ze wspólnej bazy okien i paska tytułowego w kolorach głównego przycisku motywu.
