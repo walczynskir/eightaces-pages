@@ -36,8 +36,8 @@ jobs:
           npm ci --ignore-scripts
       - run: npm test
       - run: node scripts/release-version.mjs --check
-      - run: npm run check:ui
       - run: npx playwright install --with-deps chromium
+      - run: npm run check:ui
       - name: Sprawdź galerię wersji gry
         if: github.event_name == 'push'
         run: npm run test:gallery
