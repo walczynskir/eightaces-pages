@@ -2,6 +2,10 @@
 
 - Automatyczne przenoszenie dłuższych sekwencji sprawdza dodatkowo legalne ruchy ograniczone do jednego pomocniczego rzędu i stosów docelowych.
 
+## 1.22.12
+
+- „Moje postępy” korzystają ze wspólnego nagłówka, przewijania i przycisku zamykania Games Chest UI.
+
 ## 1.22.11
 
 - Belka gry używa wspólnych odstępów 12 px w zwykłym widoku. Kontrola UI sprawdza oba odstępy.
