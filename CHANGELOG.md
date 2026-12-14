@@ -2,6 +2,10 @@
 
 - Automatyczne przenoszenie dłuższych sekwencji sprawdza dodatkowo legalne ruchy ograniczone do jednego pomocniczego rzędu i stosów docelowych.
 
+## 1.22.11
+
+- Belka gry używa wspólnych odstępów 12 px w zwykłym widoku. Kontrola UI sprawdza oba odstępy.
+
 ## 1.22.10
 
 - Kontrola UI sprawdza odstęp między belką a panelem gry w mobilnym układzie, także z A+ i RTL.

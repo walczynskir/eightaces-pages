@@ -1,10 +1,10 @@
 {
   "name": "games-chest-eight-aces",
-  "version": "1.22.10",
+  "version": "1.22.11",
   "private": true,
   "gamesChestUI": {
     "pageLayout": {
-      "minimumGap": 12
+      "checkProgressGap": true
     },
     "game": "eightaces-pages",
     "site": ".",
@@ -20,7 +20,7 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#9fc3273fdbfc41e2c9cb54810c5eb388462afff6",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#f1fb1bbd2289098d1970893acfa6449880e33b76",
     "playwright": "1.58.2"
   }
 }

@@ -275,7 +275,7 @@ html[dir="rtl"] .eyebrow{letter-spacing:normal}
 }
 
 .game-column{min-width:0;max-width:100%}
-.game-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:10px}
+.game-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
 .game-tools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin-inline-start:auto}
 .game-toolbar button{white-space:nowrap}
 
