@@ -719,11 +719,14 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       id => Object.hasOwn(themes, id), id => !rewardIds.includes(id) || merged.unlockedThemes.includes(id));
     return { merged, imported };
   }
+  const backupDialog = byId('confirm-progress');
+  const openBackupConfirmation = GamesChestDialogWindow.mountConfirmation(backupDialog, {
+    beforeConfirm: () => pendingPreferences ? importPreferences(pendingPreferences) : false,
+  });
   function showProgressConfirmation(candidate) {
     pendingPreferences = candidate;
     const copy = progressTransferStrings[prefs.language] ?? progressTransferStrings.en;
     const plan = planProgress(candidate), before = progressBackup.summary(currentProgress()), after = progressBackup.summary(plan.merged);
-    byId('progress-import-title').textContent = copy[5];
     byId('progress-import-description').textContent = copy[6];
     byId('progress-import-stats').textContent = copy[12] + ': ' +
       [copy[9] + ' ' + before.wins + ' / ' + after.wins, copy[10] + ' ' + before.losses + ' / ' + after.losses,
@@ -733,7 +736,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     byId('cancel-progress').textContent = copy[7];
     byId('restore-progress').textContent = copy[8];
     byId('progress-import-error').hidden = true;
-    byId('confirm-progress').showModal();
+    openBackupConfirmation({ opener: byId('import-preferences'), heading: copy[5], closeLabel: tr('Close') });
   }
   function importPreferences(candidate) {
     const { merged, imported } = planProgress(candidate);
@@ -746,7 +749,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     catch {
       byId('progress-import-error').textContent = (preferencesTransferStrings[prefs.language] ?? preferencesTransferStrings.en)[12];
       byId('progress-import-error').hidden = false;
-      return;
+      byId('progress-import-error').scrollIntoView({ block: 'nearest' });
+      return false;
     }
     results = merged.results;
     wins = nextSave.wins;
@@ -762,8 +766,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       const control = byId(name);
       if (control.type === 'checkbox') control.checked = prefs[name]; else control.value = prefs[name];
     }
-    byId('confirm-progress').close('restored');
-    render();
+    return true;
   }
   const settings = byId('settings');
   byId('export-preferences').onclick = () => {
@@ -806,11 +809,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
   };
   byId('retry-preferences').onclick = () => { if (pendingPreferences) showProgressConfirmation(pendingPreferences); };
-  byId('restore-progress').onclick = () => { if (pendingPreferences) importPreferences(pendingPreferences); };
-  byId('confirm-progress').addEventListener('close', () => {
-    if (byId('confirm-progress').open) return;
+  backupDialog.addEventListener('close', () => {
+    if (backupDialog.open) return;
     pendingPreferences = undefined;
-    byId('import-preferences').focus();
+    if (backupDialog.returnValue === 'confirm') render();
     renderPreferencesTransfer();
   });
 

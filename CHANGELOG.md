@@ -1,3 +1,7 @@
+## 1.22.16
+
+- Wspólne potwierdzenia importu kopii i resetu statystyk z równymi przyciskami.
+
 ## 1.22.15
 
 - „Wprowadzenie do gry” korzysta ze wspólnego nagłówka, przewijanej treści i stopki Games Chest UI.

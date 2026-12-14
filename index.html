@@ -45,9 +45,9 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.61.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css?v=0.62.0">
 <script src="vendor/games-chest-ui/progress-overview.js?v=0.62.0"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.65.1">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.67.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
-<script src="vendor/games-chest-ui/dialog-window.js?v=0.63.0"></script>
+<script src="vendor/games-chest-ui/dialog-window.js?v=0.67.2"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
@@ -86,7 +86,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.22.15</span>
+    <span id="footer-version" translate="no">v1.22.16</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -203,15 +203,15 @@
     </div>
   </form>
 </dialog>
-<dialog id="confirm-progress" aria-labelledby="progress-import-title" aria-describedby="progress-import-description" translate="no">
- <form method="dialog">
-  <h2 id="progress-import-title"></h2>
-  <p id="progress-import-description"></p>
+<dialog id="confirm-progress" translate="no">
+  <p id="progress-import-description" data-gc-confirmation-description></p>
   <p id="progress-import-stats"></p>
   <p id="progress-import-note"></p>
   <p id="progress-import-error" role="alert" hidden></p>
-  <div class="settings-backup-actions"><button value="cancel" id="cancel-progress" class="gc-dialog-button"></button><button type="button" id="restore-progress" class="primary gc-dialog-button"></button></div>
- </form>
+  <div data-gc-dialog-footer>
+    <button id="cancel-progress" type="button" class="gc-dialog-button" data-gc-confirmation-cancel></button>
+    <button id="restore-progress" type="button" class="primary gc-dialog-button" data-gc-confirmation-accept></button>
+  </div>
 </dialog>
 <dialog id="help">
   <div id="rules" translate="no"></div>
@@ -231,10 +231,10 @@
 <script src="progress-backup.js?v=scenic-themes-1"></script>
 <script src="preferences-strings.js?v=1.9.2"></script>
 
-<script src="statistics-reset.js?v=1.11.4"></script><script src="vendor/games-chest-ui/solitaire-board.js?v=0.7.0"></script>
+<script src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/solitaire-board.js?v=0.7.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js?v=0.9.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.22.4"></script>
-<script type="module" src="app.js?v=1.22.9"></script>
+<script type="module" src="app.js?v=1.22.16"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

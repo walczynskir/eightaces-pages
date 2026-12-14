@@ -1,9 +1,8 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.22.15';
+const cacheName = cachePrefix + '1.22.16';
 const scope = self.registration.scope;
 const assetNames = [
 
-  "statistics-reset.js",
   'progress-bar.css',
 
   'index.html', 'theme-preview.html', 'theme-preview.js', 'credits.html', 'version.json', 'manifest.webmanifest',
