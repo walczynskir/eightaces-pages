@@ -1,3 +1,7 @@
+## 1.22.18
+
+- Plansza w miniaturach motywów jest wyśrodkowana w pionie.
+
 ## 1.22.17
 
 - Wspólna biblioteka ustala paletę, ilustrację i kadr miniatur w galerii motywów.

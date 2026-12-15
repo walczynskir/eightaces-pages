@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.69.1",
-  "revision": "74a1d6c6083a1641584a022c8b28c02f85ecf7fe",
+  "version": "0.69.2",
+  "revision": "df7f1cef59dd0baf6620a52be33c0a0d3512b839",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -87,7 +87,7 @@
     "statistics-reset.js": "f84d086506400336d59c16519ddab610a94b15e71a9763ce69bb74453deb9fd5",
     "tropics.webp": "ab7eb54cb48351db5cd60eb44213585beacb22bb9ca61daca11e06f8f843389b",
     "solitaire-board.js": "10c7a27ba5848e4abe8a2e6555abcee63b32805f580924c93904fde70afd2d3e",
-    "solitaire-preview.css": "6effdab071627f1139e953584b80744ccaa85de741caaaea5edcd3cf8d4dd346",
+    "solitaire-preview.css": "feb10c5ab985e3a87072f1cb25de4e09c19dcb10a8a87c63740900e88b60a240",
     "new-game-button.css": "031d5b17eeb4f46e212fdd7f12b2583d20eff5c14401313cdb37165b6df1f092",
     "new-game-button.js": "48167b9e62577e56c7b35f45e85b3afe72a17399b9cdba8c7ba8fc3a919176fd",
     "game-toolbar.css": "ffe5661dc429a507021db0500a2f98e1801431444287496859fd3f78e6ac3bd5",

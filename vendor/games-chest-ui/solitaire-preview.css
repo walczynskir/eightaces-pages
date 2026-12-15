@@ -10,6 +10,10 @@ body.gc-solitaire-preview > .solitaire {
   margin: 0;
   padding: 0 0 12px;
 }
+body.gc-solitaire-preview > .solitaire.gc-theme-preview-scene {
+  align-items: center;
+  padding: 0;
+}
 .gc-solitaire-preview > .solitaire > .game {
   inline-size: 500px;
   min-block-size: 0;
