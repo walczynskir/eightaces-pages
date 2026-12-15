@@ -1,3 +1,7 @@
+## 1.22.19
+
+- Miniatury standardowych motywów pokazują kolor lub gradient nagłówka.
+
 ## 1.22.18
 
 - Plansza w miniaturach motywów jest wyśrodkowana w pionie.
