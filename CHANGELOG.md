@@ -1,3 +1,7 @@
+## 1.22.20
+
+- Wyższy pasek koloru nagłówka nad miniaturami standardowych motywów.
+
 ## 1.22.19
 
 - Miniatury standardowych motywów pokazują kolor lub gradient nagłówka.
