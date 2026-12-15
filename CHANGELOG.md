@@ -1,3 +1,7 @@
+## 1.22.21
+
+- Nagłówek Ustawień w Porcelanie korzysta z kolorów motywu. Opis kopii używa wspólnej palety.
+
 ## 1.22.20
 
 - Wyższy pasek koloru nagłówka nad miniaturami standardowych motywów.

@@ -273,7 +273,7 @@ body.table-only main.solitaire.gc-game-page__main {
   }
 }
 
-:root[data-theme="porcelain"] header,
+:root[data-theme="porcelain"] header:where([data-gc-page-part="header"]),
 :root:is([data-theme="energy"], [data-theme="ukraine"]) .preferences :is(select, button) {
   background-color: var(--paper);
   border-color: var(--line);
@@ -419,12 +419,12 @@ body.table-only main.solitaire.gc-game-page__main > .game-toolbar { margin-block
   .table-only .solitaire > .game-toolbar { max-width: 1032px; }
 }
 
-header.stacked-controls .brand { grid-column: 1 / -1; grid-row: 1; }
-header.stacked-controls .accessibility-controls { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
-header.stacked-controls .preferences { grid-row: 3; }
+header:where([data-gc-page-part="header"]).stacked-controls .brand { grid-column: 1 / -1; grid-row: 1; }
+header:where([data-gc-page-part="header"]).stacked-controls .accessibility-controls { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+header:where([data-gc-page-part="header"]).stacked-controls .preferences { grid-row: 3; }
 
-header #contrast { min-block-size: 44px; }
-header .text-size-control { min-block-size: 44px; }
+header:where([data-gc-page-part="header"]) #contrast { min-block-size: 44px; }
+header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 44px; }
 
 #confirm-new-title { margin: 0; }
 #cancel-new { flex: none; min-inline-size: 44px; min-block-size: 44px; }
