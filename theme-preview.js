@@ -1,6 +1,7 @@
 (() => {
   const view = GamesChestSolitaireBoard;
   view.previewTheme();
+  document.querySelector('.gc-theme-preview-scene').dataset.gcPalette = document.documentElement.dataset.gcPalette;
   const draw = value => {
     const button = document.createElement('button');
     button.type = 'button';

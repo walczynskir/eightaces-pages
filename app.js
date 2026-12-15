@@ -57,7 +57,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.18.4`, label),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.22.17`, label),
       choose: applyTheme
     });
   }

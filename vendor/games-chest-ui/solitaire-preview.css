@@ -31,16 +31,3 @@ body.gc-solitaire-preview > .solitaire {
 .gc-solitaire-preview[data-game="garibaldka"] > .solitaire > .game { inline-size: 432px; }
 .gc-solitaire-preview[data-game="garibaldka"] .supply { margin-block-start: 0; }
 .gc-solitaire-preview[data-game="garibaldka"] .supply > div { flex-basis: 3.4em; }
-
-:root[data-scenery="tropics"] .gc-solitaire-preview > .solitaire {
-  background-size: 145% auto;
-  background-position: 28% 78%;
-}
-:root[data-scenery="copper"] .gc-solitaire-preview > .solitaire {
-  background-image: url("copper-portrait.webp");
-  background-position: center top;
-}
-:root[data-scenery="starry-sky"] .gc-solitaire-preview > .solitaire {
-  background-image: url("andromeda-portrait.webp");
-  background-position: center 42%;
-}

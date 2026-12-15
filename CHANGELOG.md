@@ -1,3 +1,7 @@
+## 1.22.17
+
+- Wspólna biblioteka ustala paletę, ilustrację i kadr miniatur w galerii motywów.
+
 ## 1.22.16
 
 - Wspólne potwierdzenia importu kopii i resetu statystyk z równymi przyciskami.
