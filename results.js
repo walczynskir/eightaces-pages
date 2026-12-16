@@ -16,6 +16,23 @@
 
   const winCount = results => results.baseWins
     + Object.values(results.records).filter(record => record.outcome === 'win' && record.counted).length;
+  const trendWindow = 20;
+  const validDate = value => Number.isSafeInteger(value) && value >= 0 && value <= 8_640_000_000_000_000;
+
+  function winStatistics(entries, shownWins, shownLosses) {
+    const wins = Math.min(shownWins, entries.filter(([, record]) => record.outcome === 'win').length);
+    const losses = Math.min(shownLosses, entries.filter(([, record]) => record.outcome === 'loss').length);
+    const dated = entries.filter(([, record]) => validDate(record.completedAt))
+      .sort(([idA, a], [idB, b]) => a.completedAt - b.completedAt || idA.localeCompare(idB, 'en'))
+      .map(([, record]) => record);
+    let recentWins = 0;
+    const trend = dated.map((record, index) => {
+      recentWins += Number(record.outcome === 'win');
+      if (index >= trendWindow) recentWins -= Number(dated[index - trendWindow].outcome === 'win');
+      return { completedAt: record.completedAt, rate: recentWins / Math.min(index + 1, trendWindow) };
+    });
+    return { wins, total: wins + losses, trend };
+  }
 
   function read(save) {
     const results = save.results ? structuredClone(save.results)
@@ -27,9 +44,11 @@
     return { results, session };
   }
 
-  function finish(results, session, outcome, reason) {
+  function finish(results, session, outcome, reason, completedAt) {
     if (Object.hasOwn(results.records, session.id)) return false;
-    results.records = { ...results.records, [session.id]: { outcome, reason, counted: outcome === 'win' } };
+    const record = { outcome, reason, counted: outcome === 'win' };
+    if (validDate(completedAt)) record.completedAt = completedAt;
+    results.records = { ...results.records, [session.id]: record };
     return true;
   }
 
@@ -63,10 +82,11 @@
       && results.records && typeof results.records === 'object' && !Array.isArray(results.records)
       && Object.entries(results.records).every(([id, record]) => id.length > 0 && id.length <= 200
         && record && ['win', 'loss'].includes(record.outcome)
-        && ['completed', 'replaced'].includes(record.reason) && typeof record.counted === 'boolean'));
+        && ['completed', 'replaced'].includes(record.reason) && typeof record.counted === 'boolean'
+        && (!Object.hasOwn(record, 'completedAt') || validDate(record.completedAt))));
   }
 
-  const api = { read, finish, merge, importSave, valid, winCount };
+  const api = { read, finish, merge, importSave, valid, winCount, winStatistics, trendWindow };
   if (typeof module !== 'undefined') module.exports = api;
   root.PasjansResults = api;
 })(globalThis);

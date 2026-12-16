@@ -28,7 +28,8 @@
    ||!v.unlockedThemes.every(id=>rewardIds.includes(id)))return false;
   const r=v.results;
   return exact(r,['baseWins','records'])&&scoring.valid({results:r})
-   &&Object.values(r.records).every(record=>exact(record,['outcome','reason','counted'])
+   &&Object.values(r.records).every(record=>exact(record,Object.hasOwn(record,'completedAt')
+    ? ['outcome','reason','counted','completedAt'] : ['outcome','reason','counted'])
     &&(record.outcome==='win'?record.reason==='completed':!record.counted))
    &&Number.isSafeInteger(scoring.winCount(r));
  }

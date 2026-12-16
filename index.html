@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="themes.css?v=1.22.21">
 <link rel="stylesheet" href="shared-game.css?v=1.6.4">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.7.0">
-<link rel="stylesheet" href="pasjans.css?v=1.22.21">
+<link rel="stylesheet" href="pasjans.css?v=1.23.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -86,13 +86,33 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.22.21</span>
+    <span id="footer-version" translate="no">v1.23.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
 <dialog id="progress-dialog" aria-labelledby="progress-title" translate="no">
   <dl id="progress-metrics"></dl>
-
+  <section class="win-rate" aria-labelledby="win-rate-title">
+    <div class="win-rate-heading">
+      <h3 id="win-rate-title"></h3>
+      <strong id="win-rate-value"></strong>
+    </div>
+    <p id="win-rate-sample"></p>
+    <h4 id="win-trend-title"></h4>
+    <p id="win-trend-description"></p>
+    <div id="win-trend-chart" class="win-trend-chart" hidden>
+      <div class="win-trend-axis" aria-hidden="true">
+        <span data-tick="1"></span><span data-tick="0.5"></span><span data-tick="0"></span>
+      </div>
+      <svg id="win-trend-plot" viewBox="0 0 240 100" preserveAspectRatio="none" role="img">
+        <path class="win-trend-grid" d="M2 2H238 M2 50H238 M2 98H238"></path>
+        <polyline id="win-trend-line" class="win-trend-line"></polyline>
+      </svg>
+    </div>
+    <p id="win-trend-dates" class="win-trend-dates" hidden>
+      <bdi id="win-trend-start"></bdi><bdi id="win-trend-end"></bdi>
+    </p>
+  </section>
 </dialog>
 <dialog id="game-picker" translate="no"></dialog>
 <dialog id="theme-gallery"></dialog>
@@ -221,20 +241,20 @@
 <script src="locales.js?v=fullscreen-notice-1"></script>
 <script src="i18n.js"></script>
 <script src="engine.js?v=1.22.7"></script>
-<script src="strings.js?v=1.9.2"></script>
+<script src="strings.js?v=1.23.0"></script>
 <script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="game-help.js?v=row-collect-1"></script>
-<script src="results.js?v=1.7.1"></script>
+<script src="results.js?v=1.23.0"></script>
 <script src="settings-strings.js?v=1.9.2"></script>
 <script src="vendor/games-chest-ui/shared-preferences.js"></script>
 <script src="vendor/games-chest-ui/shared-progress-backup.js"></script>
-<script src="progress-backup.js?v=scenic-themes-1"></script>
+<script src="progress-backup.js?v=1.23.0"></script>
 <script src="preferences-strings.js?v=1.9.2"></script>
 
 <script src="vendor/games-chest-ui/statistics-reset.js?v=0.67.2"></script><script src="vendor/games-chest-ui/solitaire-board.js?v=0.7.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js?v=0.9.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.22.4"></script>
-<script type="module" src="app.js?v=1.22.18"></script>
+<script type="module" src="app.js?v=1.23.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

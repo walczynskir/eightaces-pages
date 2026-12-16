@@ -1,3 +1,7 @@
+## 1.23.0
+
+- „Moje postępy” pokazują odsetek wygranych i jego zmianę na podstawie ostatnich 20 partii z datą. Nowe wyniki zachowują datę także w kopii postępów.
+
 ## 1.22.21
 
 - Nagłówek Ustawień w Porcelanie korzysta z kolorów motywu. Opis kopii używa wspólnej palety.

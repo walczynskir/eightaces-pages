@@ -264,7 +264,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       await animateFinish(plan);
     }
     if (engine.won(state)) {
-      scoring.finish(results, session, 'win', 'completed');
+      scoring.finish(results, session, 'win', 'completed', Date.now());
       wins = scoring.winCount(results);
       rewarded = true;
     }
@@ -347,12 +347,47 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     return { wins, losses };
   }
 
+  const progressDialog = byId('progress-dialog');
   const paintProgressOverview = GamesChestProgressOverview.mount({
-    trigger: byId('my-progress'), dialog: byId('progress-dialog'),
-    metricsList: byId('progress-metrics'),
+    trigger: byId('my-progress'), dialog: progressDialog,
+    metricsList: byId('progress-metrics'), beforeOpen: renderWinRate,
   });
   const statisticsReset = createStatisticsReset('eight-aces-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
-    currentStatistics, renderProgress);
+    () => ({ ...currentStatistics(), ids: Object.keys(results.records) }), renderProgress);
+
+  function renderWinRate() {
+    const language = prefs.language;
+    const [label, sample, noResults, trendLabel, trendHelp, noTrend, trendRange] =
+      solitaireWinRateStrings[language] ?? solitaireWinRateStrings.en;
+    const number = new Intl.NumberFormat(language);
+    const percent = new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 1 });
+    const entries = statisticsReset.records(Object.entries(results.records));
+    const { wins: recordedWins, total, trend } = scoring.winStatistics(entries,
+      statisticsReset.count('wins', wins), statisticsReset.count('losses', currentStatistics().losses));
+    byId('win-rate-title').textContent = label;
+    byId('win-rate-value').textContent = total ? percent.format(recordedWins / total) : '—';
+    byId('win-rate-sample').textContent = total
+      ? sample.replace('{wins}', number.format(recordedWins)).replace('{total}', number.format(total))
+      : noResults;
+    byId('win-trend-title').textContent = trendLabel;
+    byId('win-trend-description').textContent = trend.length < 2
+      ? noTrend : trendHelp.replace('{window}', number.format(scoring.trendWindow));
+    const chart = byId('win-trend-chart');
+    const range = byId('win-trend-dates');
+    chart.hidden = range.hidden = trend.length < 2;
+    if (chart.hidden) return;
+
+    const first = trend[0];
+    const last = trend.at(-1);
+    const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium' });
+    byId('win-trend-start').textContent = date.format(first.completedAt);
+    byId('win-trend-end').textContent = date.format(last.completedAt);
+    for (const tick of chart.querySelectorAll('[data-tick]')) tick.textContent = percent.format(Number(tick.dataset.tick));
+    const plot = byId('win-trend-plot');
+    plot.setAttribute('aria-label', trendRange.replace('{first}', percent.format(first.rate)).replace('{last}', percent.format(last.rate)));
+    byId('win-trend-line').setAttribute('points', trend.map(({ rate }, index) =>
+      (2 + 236 * index / (trend.length - 1)).toFixed(2) + ',' + (98 - 96 * rate).toFixed(2)).join(' '));
+  }
 
   function renderProgress() {
     const next = rewardIds.find(themeLocked);
@@ -371,6 +406,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
         return [[statisticsReset.recordedLabel, shownWins + losses], [copy[9], shownWins], [copy[10], losses]];
       }
     });
+    if (progressDialog.open) renderWinRate();
   }
 
   function render() {
@@ -623,7 +659,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     transitioning = true;
     try {
       const nextResults = structuredClone(results);
-      if (!restart) scoring.finish(nextResults, session, 'loss', 'replaced');
+      if (!restart) scoring.finish(nextResults, session, 'loss', 'replaced', Date.now());
       const nextState = restart ? { ...structuredClone(initialState), kingsOnly: state.kingsOnly } : engine.deal(prefs);
       const nextSession = restart && !Object.hasOwn(results.records, session.id) ? session : newSession();
       const nextInitial = structuredClone(nextState);
@@ -666,7 +702,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   byId('end-blocked-game').onclick = () => {
     if (transitioning || !isBlocked(engine.won(state))) return;
     const nextResults = structuredClone(results);
-    if (!scoring.finish(nextResults, session, 'loss', 'completed')) return;
+    if (!scoring.finish(nextResults, session, 'loss', 'completed', Date.now())) return;
     try {
       localStorage.setItem(key, JSON.stringify({ ...saveValue(), results: nextResults }));
       results = nextResults;
