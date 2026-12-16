@@ -287,8 +287,10 @@ body.table-only main.solitaire.gc-game-page__main {
 :root[data-theme="night-sky"] .solitaire .playing-card.red {
   color: #ff9fb1;
 }
-.table-only .solitaire > .game.game-won {
-  max-width: 520px;
+@media (orientation: portrait) {
+  .table-only .solitaire > .game.game-won {
+    max-width: 520px;
+  }
 }
 
 .card-row button.playing-card, .supply button.playing-card { touch-action: manipulation; }
