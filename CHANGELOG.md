@@ -1,3 +1,7 @@
+## 1.23.2
+
+- W pełnym ekranie belka wykorzystuje dostępną szerokość. „Inne gry” i „Jak grać?” pozostają widoczne, gdy jest miejsce na ich ikony.
+
 ## 1.23.1
 
 - Stół zachowuje szerokość po zwycięstwie w poziomym pełnym ekranie.

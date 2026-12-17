@@ -74,3 +74,5 @@
 - „Inne gry” korzystają z modułu `catalog` w `@games-chest/ui`. Gra przekazuje identyfikator przez `data-game` na skrypcie katalogu i udostępnia pusty `#game-picker`. Pakiet dostarcza okno, obsługę fokusu oraz katalog zapasowy z ikonami do pamięci offline.
 
 - Miniatura motywu korzysta z klasy `gc-theme-preview-scene` i identyfikatora `data-gc-palette` z katalogu. Biblioteka ustala kadr i paletę. Gra rysuje własną przykładową scenę.
+
+- W pionowym pełnym ekranie belka zajmuje szerokość dostępną w głównym panelu. Odstępy boczne ustawia `game-page`. Nie dodawaj poziomego dopełnienia belki. W siatce z jedną kolumną stosuj `minmax(0, 1fr)`. Od UI 0.85.2 `check:ui` sprawdza pola dotykowe, przedwczesne „…” i szerokość po obrocie z A+ w LTR i RTL.
