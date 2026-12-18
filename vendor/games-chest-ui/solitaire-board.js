@@ -23,8 +23,10 @@
       return element;
     }
     const suit = suitOf(card);
-    element.classList.toggle('red', suit === '♥' || suit === '♦');
-    element.append(node('span', 'card-rank', rankOf(card)), node('span', 'card-suit', suit));
+    const face = GamesChestPlayingCard.face({ rank: rankOf(card), suit, label: cardName(card) }, 'solitaire');
+    // Buttons already announce the pile, value and suit in the game's language.
+    if (element.localName === 'button') face.setAttribute('aria-hidden', 'true');
+    element.append(face);
     return element;
   }
 
@@ -40,6 +42,8 @@
       for (let position = 0; position < coveredCount; position++) {
         const element = draw(pile[position], { group: 'rows', index, count: pile.length - position }, true);
         element.classList.add('covered');
+        const face = element.querySelector('.gc-pc-solitaire');
+        if (face) face.dataset.gcEdge = index < halfway ? 'right' : 'left';
         row.append(element);
       }
       row.append(draw(pile.at(-1), { group: 'rows', index }, false));

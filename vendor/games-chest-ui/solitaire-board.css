@@ -1,0 +1,36 @@
+/* The existing controls own the card rectangle, focus and selection. */
+:where(.playing-card:has(> .gc-pc-solitaire)) { position: relative; }
+.playing-card > .gc-playing-card.gc-pc-solitaire {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+/* One measurement drives both the overlap and the available index width.
+   Rows grow away from the centre, also on an RTL page. */
+.solitaire-board .card-row {
+  display: flex;
+  direction: ltr;
+  min-width: 0;
+  container-type: inline-size;
+}
+.solitaire-board .left-rows .card-row { flex-direction: row-reverse; }
+.solitaire-board .card-row > .playing-card {
+  --gc-row-step: min(var(--card-spacing, 23px), (100cqi - var(--card-width)) / var(--covered-count));
+  position: relative;
+  flex: none;
+  margin: 0;
+}
+.solitaire-board .right-rows .playing-card:not(:first-child) { margin-left: calc(var(--gc-row-step) - var(--card-width)); }
+.solitaire-board .left-rows .playing-card:not(:first-child) { margin-right: calc(var(--gc-row-step) - var(--card-width)); }
+.solitaire-board .card-row > button.playing-card { z-index: 1; }
+.solitaire-board .card-row > .covered {
+  --gc-card-exposed: max(1px, var(--gc-row-step) - 1px);
+  overflow: hidden;
+}
+.reserve-faces .gc-pc-mark { flex-direction: row; }
+.reserve-faces .gc-pc-mark b { font-size: min(44cqw, 88cqh); }
+.reserve-faces .gc-pc-mark svg { width: min(43cqw, 88cqh); }

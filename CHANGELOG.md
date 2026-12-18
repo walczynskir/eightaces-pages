@@ -1,3 +1,7 @@
+## 1.23.3
+
+- Wartość i symbol koloru karty dopasowują się do odsłoniętego miejsca w każdym rzędzie, również w galerii motywów.
+
 ## 1.23.2
 
 - W pełnym ekranie belka wykorzystuje dostępną szerokość. „Inne gry” i „Jak grać?” pozostają widoczne, gdy jest miejsce na ich ikony.

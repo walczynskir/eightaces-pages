@@ -1,6 +1,6 @@
 {
   "name": "games-chest-eight-aces",
-  "version": "1.23.2",
+  "version": "1.23.3",
   "private": true,
   "gamesChestUI": {
     "pageLayout": {
@@ -20,7 +20,7 @@
     "check:ui-latest": "node node_modules/@games-chest/ui/bin/game-ui.mjs latest"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#6ce3a17f66b1fcba8940a6d0771b4a9bab610b7a",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#8a7b5cb3f2ea4a218122bd3ff51610651fea27f1",
     "playwright": "1.58.2"
   }
 }

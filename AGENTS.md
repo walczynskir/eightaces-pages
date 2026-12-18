@@ -76,3 +76,5 @@
 - Miniatura motywu korzysta z klasy `gc-theme-preview-scene` i identyfikatora `data-gc-palette` z katalogu. Biblioteka ustala kadr i paletę. Gra rysuje własną przykładową scenę.
 
 - W pionowym pełnym ekranie belka zajmuje szerokość dostępną w głównym panelu. Odstępy boczne ustawia `game-page`. Nie dodawaj poziomego dopełnienia belki. W siatce z jedną kolumną stosuj `minmax(0, 1fr)`. Od UI 0.85.2 `check:ui` sprawdza pola dotykowe, przedwczesne „…” i szerokość po obrocie z A+ w LTR i RTL.
+
+- Od Games Chest UI 0.91.0 w pasjansach z kompaktowymi kartami używaj formatu `solitaire` w `playing-card`. Przy własnym układzie dodaj `playing-card-core` i podaj odsłoniętą krawędź oraz `--gc-card-exposed`. Przy układzie Ośmiu Asów i Garibaldki użyj `solitaire-board`, który sam wylicza widoczną część kart. Załaduj CSS i JS `playing-card` przed `solitaire-board` w grze oraz w galerii. Sprawdzaj długie rzędy, dziesiątki, A+, RTL i tryb offline.

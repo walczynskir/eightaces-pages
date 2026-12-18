@@ -24,9 +24,6 @@ body.gc-solitaire-preview > .solitaire.gc-theme-preview-scene {
 .gc-solitaire-preview .game .table-surface { padding: 9px 16px; }
 .gc-solitaire-preview .solitaire-board { --card-spacing: 23px; --board-gap: 8px; }
 .gc-solitaire-preview :is(.card-rows, .goals) { gap: 4px; }
-.gc-solitaire-preview .playing-card {
-  --face-step: 18px;
-}
 .gc-solitaire-preview .supply { margin-block-start: 5px; }
 .gc-solitaire-preview .supply .playing-card { width: var(--card-width); }
 .gc-solitaire-preview .supply h2,
