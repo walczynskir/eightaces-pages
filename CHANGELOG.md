@@ -1,3 +1,7 @@
+## 1.24.0
+
+- Przeciągaj pojedyncze karty i sekwencje. Gra sprawdza, czy da się przełożyć sekwencję zgodnie z zasadami. Nadal możesz też wskazać kartę, a potem miejsce docelowe.
+
 ## 1.23.3
 
 - Wartość i symbol koloru karty dopasowują się do odsłoniętego miejsca w każdym rzędzie, również w galerii motywów.

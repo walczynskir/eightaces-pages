@@ -160,8 +160,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
   }
 
-  let lastCollectTap;
-
   let routeSearch;
 
   function updateRouteSearch() {
@@ -248,7 +246,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
 
   async function action(apply, nextSelection) {
     if (lost()) return;
-    lastCollectTap = undefined;
+    stack.reset();
     const previous = structuredClone(state);
     if (!apply()) {
       render();
@@ -272,31 +270,26 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     render();
   }
 
-  function choose(ref, event) {
-    if (lost() || engine.won(state)) return;
-    const previousTap = lastCollectTap;
-    lastCollectTap = undefined;
-    const card = engine.top(engine.pile(state, ref));
-    const canCollect = ref.group === 'rows' || ref.group === 'waste'
-      || ref.group === 'drawn';
-    const collectTap = event.detail > 0 && canCollect && !ref.count && card !== undefined;
-    const now = performance.now();
-    if (collectTap && previousTap?.key === refKey(ref) && previousTap.card === card && now - previousTap.time <= 400) {
-      const rtl = document.documentElement.dir === "rtl";
-      action(() => engine.collectToFoundation(state, ref, rtl));
-      return;
+  const stack = GamesChestCardStack.mount(byId('tableau').closest('.game'), {
+    key: refKey,
+    onSelect(next) {
+      if (lost() || engine.won(state) || state.drawn.length) return;
+      selected = next;
+      render();
+    },
+    onDoubleTap(ref) {
+      if (lost() || engine.won(state) || ref.group === 'goals') return false;
+      action(() => engine.collectToFoundation(state, ref, document.documentElement.dir === 'rtl'));
+      return true;
+    },
+    onMove(from, to) {
+      if (lost() || engine.won(state) || to.count) return;
+      // A quick drag can finish before the worker has found a route.
+      const plan = (from === selected && to.group === 'rows' && routeSearch?.plans[to.index])
+        || engine.selectionPlan(state, from, to);
+      if (plan.length) action(() => engine.applySelectionPlan(state, plan));
     }
-    const plan = planTo(ref);
-    if (plan.length) {
-      action(() => engine.applySelectionPlan(state, plan));
-      return;
-    }
-    if (collectTap) lastCollectTap = { key: refKey(ref), card, time: now };
-    if (state.drawn.length) return;
-    selected = engine.pile(state, ref).length && refKey(ref) !== (selected && refKey(selected))
-      ? ref : undefined;
-    render();
-  }
+  });
 
   function button(label, run, disabled = false) {
     const element = document.createElement('button');
@@ -309,15 +302,15 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
 
   function cardNode(card, label, empty, ref) {
     const face = boardView.cardName(card);
-    const element = boardView.card(card, ref ? button('', event => choose(ref, event)) : undefined);
+    const element = boardView.card(card, ref ? button('', null) : undefined);
     if (ref) {
-      const active = Boolean(selected && refKey(selected) === refKey(ref));
       element.dataset.card = refKey(ref);
       element.setAttribute('aria-label', label + ' · ' + (face || empty));
-      element.setAttribute('aria-pressed', active);
-      element.classList.toggle('selected', active);
       const legal = planTo(ref).length > 0;
-      element.classList.toggle('legal', legal);
+      stack.bind(element, {
+        ref, selected, legal, value: card, count: ref.count ?? 1,
+        movable: card !== undefined && !lost() && !engine.won(state) && (!state.drawn.length || ref.group === 'drawn')
+      });
       if (state.drawn.length && ref.group !== 'drawn') element.disabled = !legal;
     }
     return element;
@@ -671,7 +664,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       session = nextSession;
       state = nextState;
       initialState = nextInitial;
-      lastCollectTap = undefined;
+      stack.reset();
       rewarded = false;
       history = [];
       future = [];
@@ -686,7 +679,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   }
   function stepHistory(from, to) {
     if (lost() || !prefs.showUndo || !from.length) return;
-    lastCollectTap = undefined;
+    stack.reset();
     to.push(state);
     const activeKingsOnly = state.kingsOnly;
     const previous = from.pop();
@@ -796,7 +789,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     preferenceMessage = ['success', ...(imported.skipped ? [imported.skipped] : [])];
     Object.assign(prefs, nextPrefs);
     selected = undefined;
-    lastCollectTap = undefined;
+    stack.reset();
     saved = true;
     for (const name of ['language', 'large', 'sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']) {
       const control = byId(name);

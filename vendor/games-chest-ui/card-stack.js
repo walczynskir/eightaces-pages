@@ -1,0 +1,169 @@
+// A controlled stack. The game owns the selection and validates every move.
+globalThis.GamesChestCardStack = (() => {
+  function mount(root, { key, onSelect, onMove, onDoubleTap, doubleTapMs = 400 }) {
+    const bindings = new WeakMap();
+    const events = new AbortController();
+    const doc = root.ownerDocument;
+    const win = doc.defaultView;
+    let gesture, lastTap, suppressClick = false;
+
+    function bind(button, { ref, value, selected, movable, count = 1, legal = false, showTargets = true }) {
+      const active = selected != null && key(selected) === key(ref);
+      bindings.set(button, { ref, value, selected, movable, count, legal });
+      button.dataset.gcStackCard = '';
+      button.toggleAttribute('data-gc-stack-source', !!movable);
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('selected', active);
+      button.classList.toggle('legal', legal && showTargets);
+      return button;
+    }
+
+    function control(node) {
+      const button = node?.closest('[data-gc-stack-card]');
+      return bindings.has(button) && !button.disabled && root.contains(button) ? button : null;
+    }
+
+    function activate(event) {
+      if (suppressClick && event.detail) {
+        suppressClick = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      const button = control(event.target);
+      if (!button || gesture?.preview) return;
+      const { ref, value, selected, movable, count, legal } = bindings.get(button);
+      const previous = lastTap;
+      lastTap = undefined;
+      if (event.detail && movable && count === 1 && onDoubleTap) {
+        const time = performance.now();
+        if (previous?.id === key(ref) && previous.value === value && time - previous.time <= doubleTapMs) {
+          if (onDoubleTap(ref)) return;
+        } else {
+          lastTap = { id: key(ref), value, time };
+        }
+      }
+      if (selected != null && legal) {
+        lastTap = undefined;
+        onMove(selected, ref);
+      } else {
+        const same = selected != null && key(selected) === key(ref);
+        onSelect(movable && !same ? ref : undefined, ref);
+      }
+    }
+
+    function start(event) {
+      if (gesture) {
+        if (event.pointerId !== gesture.id) cancel();
+        return;
+      }
+      suppressClick = false;
+      if (!event.isPrimary || event.button !== 0) return;
+      const button = control(event.target);
+      const entry = bindings.get(button);
+      if (!entry?.movable) return;
+      gesture = { button, entry, id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+
+    function lift(g) {
+      const layer = doc.createElement('div');
+      layer.className = 'gc-stack-preview';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.inert = true;
+      g.cards = [];
+      let card = g.button;
+      for (let i = 0; i < g.entry.count; i++) {
+        const face = card?.querySelector('.gc-playing-card');
+        if (!face) return false;
+        const rect = card.getBoundingClientRect();
+        const copy = face.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.style.left = rect.left - g.x + 'px';
+        copy.style.top = rect.top - g.y + 'px';
+        copy.style.width = rect.width + 'px';
+        copy.style.height = rect.height + 'px';
+        const mark = face.querySelector('.gc-pc-mark')?.getBoundingClientRect();
+        if (mark) {
+          const exposed = face.dataset.gcEdge === 'top' ? mark.height : mark.width;
+          copy.style.setProperty('--gc-card-exposed', exposed + 'px');
+        }
+        layer.append(copy);
+        g.cards.push(card);
+        card = card.nextElementSibling;
+      }
+      // A fingertip and a card can otherwise hide the entire destination.
+      const bounds = g.button.getBoundingClientRect();
+      g.offsetY = Math.min(64, bounds.height * .8);
+      g.preview = layer;
+      lastTap = undefined;
+      for (const source of g.cards) source.setAttribute('data-gc-stack-lifted', '');
+      (doc.fullscreenElement || doc.body).append(layer);
+      return true;
+    }
+
+    function targetAt(event) {
+      const hit = doc.elementFromPoint(event.clientX, event.clientY);
+      const pile = hit?.closest('[data-gc-stack-pile]');
+      return control(pile ? pile.lastElementChild : hit);
+    }
+
+    function move(event) {
+      const g = gesture;
+      if (!g || g.id !== event.pointerId) return;
+      if (!root.contains(g.button)) return cancel();
+      if (!g.preview) {
+        if (Math.hypot(event.clientX - g.x, event.clientY - g.y) < 6) return;
+        if (!lift(g)) return cancel();
+        root.setPointerCapture(g.id);
+      }
+      event.preventDefault();
+      const y = event.clientY - Math.min(g.offsetY, event.clientY / 2);
+      g.preview.style.transform = 'translate3d(' + event.clientX + 'px,' + y + 'px,0)';
+      const target = targetAt(event);
+      if (target !== g.target) {
+        g.target?.removeAttribute('data-gc-stack-over');
+        g.target = target;
+        if (target && !g.cards.includes(target)) target.setAttribute('data-gc-stack-over', '');
+      }
+    }
+
+    function cancel() {
+      const g = gesture;
+      gesture = undefined;
+      if (!g?.preview) return;
+      suppressClick = true;
+      g.preview.remove();
+      g.target?.removeAttribute('data-gc-stack-over');
+      for (const card of g.cards) card.removeAttribute('data-gc-stack-lifted');
+      if (root.hasPointerCapture(g.id)) root.releasePointerCapture(g.id);
+    }
+
+    function end(event) {
+      const g = gesture;
+      if (!g || g.id !== event.pointerId) return;
+      const target = g.preview && targetAt(event);
+      cancel();
+      if (target && control(g.button) && !g.cards.includes(target)) {
+        onMove(g.entry.ref, bindings.get(target).ref);
+      }
+    }
+
+    const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: events.signal, capture: true });
+    listen(root, 'click', activate);
+    listen(root, 'pointerdown', start);
+    listen(win, 'pointermove', move);
+    listen(win, 'pointerup', end);
+    listen(win, 'pointercancel', cancel);
+    listen(root, 'lostpointercapture', event => { if (event.target === root) cancel(); });
+    listen(win, 'blur', event => { if (event.target === win) cancel(); });
+    listen(win, 'resize', cancel);
+    listen(doc, 'visibilitychange', cancel);
+    listen(doc, 'keydown', event => { if (event.key === 'Escape') cancel(); });
+    return {
+      bind, cancel,
+      reset() { cancel(); lastTap = undefined; },
+      destroy() { cancel(); events.abort(); }
+    };
+  }
+  return { mount };
+})();

@@ -37,6 +37,7 @@
     const halfway = rows.length / 2;
     rows.forEach((pile, index) => {
       const row = node('div', 'card-row');
+      row.dataset.gcStackPile = '';
       const coveredCount = index === incomingRow ? pile.length : pile.length - 1;
       row.style.setProperty('--covered-count', Math.max(1, coveredCount));
       for (let position = 0; position < coveredCount; position++) {

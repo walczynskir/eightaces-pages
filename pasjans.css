@@ -63,11 +63,6 @@
 
 .solitaire-board button.playing-card:disabled { opacity: 1; }
 button.playing-card.empty { background: transparent; border-style: dashed; }
-button.playing-card.selected, button.playing-card.legal {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-button.playing-card.selected { background: var(--wash); }
 button.playing-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 .table-surface button:is(.playing-card.empty, .stock-card:not(.has-stock)):not(.tile) {
   color: var(--gc-theme-panel-ink);
@@ -213,11 +208,8 @@ body.table-only main.solitaire.gc-game-page__main {
   background-color: var(--paper);
   border-color: var(--line);
 }
-.solitaire .playing-card:not(.empty):not(.stock-card):not(.selected) {
+.solitaire .playing-card:not(.empty):where(:not(.stock-card):not(.selected)) {
   background-color: color-mix(in srgb, var(--paper) 88%, var(--wash));
-}
-.solitaire .playing-card.selected {
-  background-color: color-mix(in srgb, var(--wash) 82%, var(--accent));
 }
 @media (orientation: portrait) {
   .table-only .solitaire > .game.game-won {
@@ -225,7 +217,7 @@ body.table-only main.solitaire.gc-game-page__main {
   }
 }
 
-.card-row button.playing-card, .supply button.playing-card { touch-action: manipulation; }
+
 
 :root[data-theme="beach"] {
   --control-radius: var(--palette-control-radius);

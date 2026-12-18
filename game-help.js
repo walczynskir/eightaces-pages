@@ -76,16 +76,16 @@
   };
 
   const shortcuts = {
-    pl: 'Kliknij dwukrotnie kartę na końcu rzędu lub stuknij ją szybko dwa razy. Gra zbierze z tego rzędu kolejne pasujące karty na jeden środkowy stos.',
-    en: 'Double-click or quickly double-tap the end card to collect consecutive fitting cards from that row onto one foundation.',
-    es: 'Haz doble clic o toca dos veces la última carta para llevar las cartas consecutivas compatibles de esa fila a una base.',
-    de: 'Klicke oder tippe zweimal schnell auf die Endkarte, um passende aufeinanderfolgende Karten dieser Reihe auf einen Zielstapel zu legen.',
-    'zh-Hans': '双击或快速点按两次末端牌，可将该列连续符合条件的牌移到同一个目标堆。',
-    hi: 'पंक्ति के आखिरी पत्ते पर दो बार जल्दी क्लिक या टैप करें। लगातार मेल खाने वाले पत्ते एक ही लक्ष्य ढेर में चले जाएँगे।',
-    fr: 'Double-cliquez ou touchez rapidement deux fois la dernière carte pour envoyer les cartes consécutives compatibles sur une même fondation.',
-    ar: 'انقر أو المس بطاقة نهاية الصف مرتين بسرعة لنقل البطاقات المتتالية المطابقة من الصف إلى كومة هدف واحدة.',
-    it: 'Fai doppio clic o tocca rapidamente due volte l’ultima carta per raccogliere su una sola base le carte consecutive compatibili della fila.',
-    uk: 'Двічі швидко натисніть крайню карту, щоб зібрати послідовні відповідні карти ряду на одну цільову стопку.'
+    pl: 'Przeciągnij kartę lub chwyć sekwencję za pierwszą kartę. Kliknij dwukrotnie kartę na końcu rzędu lub stuknij ją szybko dwa razy. Gra zbierze z tego rzędu kolejne pasujące karty na jeden środkowy stos.',
+    en: 'Drag a single card or drag a sequence by its first card. Double-click or quickly double-tap the end card to collect consecutive fitting cards from that row onto one foundation.',
+    es: 'Arrastra una carta o una secuencia desde su primera carta. Haz doble clic o toca dos veces la última carta para llevar las cartas consecutivas compatibles de esa fila a una base.',
+    de: 'Ziehe eine einzelne Karte oder eine Folge an ihrer ersten Karte. Klicke oder tippe zweimal schnell auf die Endkarte, um passende aufeinanderfolgende Karten dieser Reihe auf einen Zielstapel zu legen.',
+    'zh-Hans': '可拖动单张牌，或按住序列的第一张牌拖动整组。双击或快速点按两次末端牌，可将该列连续符合条件的牌移到同一个目标堆。',
+    hi: 'एक पत्ता खींचें या पहले पत्ते को पकड़कर पूरा क्रम खींचें। पंक्ति के आखिरी पत्ते पर दो बार जल्दी क्लिक या टैप करें। लगातार मेल खाने वाले पत्ते एक ही लक्ष्य ढेर में चले जाएँगे।',
+    fr: 'Faites glisser une carte ou saisissez une suite par sa première carte. Double-cliquez ou touchez rapidement deux fois la dernière carte pour envoyer les cartes consécutives compatibles sur une même fondation.',
+    ar: 'اسحب ورقة واحدة أو اسحب التسلسل من ورقته الأولى. انقر أو المس بطاقة نهاية الصف مرتين بسرعة لنقل البطاقات المتتالية المطابقة من الصف إلى كومة هدف واحدة.',
+    it: 'Trascina una carta o una sequenza prendendola dalla prima carta. Fai doppio clic o tocca rapidamente due volte l’ultima carta per raccogliere su una sola base le carte consecutive compatibili della fila.',
+    uk: 'Перетягніть одну карту або послідовність за її першу карту. Двічі швидко натисніть крайню карту, щоб зібрати послідовні відповідні карти ряду на одну цільову стопку.'
   };
 
   window.SolitaireHelp = (container, language, kingsOnly) => {
