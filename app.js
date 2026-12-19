@@ -18,6 +18,10 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const featuredThemes = ['classic', 'porcelain', 'ink', 'ukraine'];
   const prefs = { language: 'pl', theme: 'classic', contrast: false, large: false, sameSuit: false, recycle: false, kingsOnly: true, showCounts: false, showUndo: false };
+  const ruleNames = ['sameSuit', 'recycle', 'kingsOnly'];
+  const settingsNames = ['language', 'large', 'showCounts', 'showUndo'];
+  const rulesOf = value => Object.fromEntries(ruleNames.map(name =>
+    [name, typeof value[name] === 'boolean' ? value[name] : prefs[name]]));
   const rewardIds = progressBackup.rewardIds;
   const paletteFor = id => ({ garden: 'sage', 'orange-grove': 'tangerine', 'starry-sky': 'night-sky' })[id] ?? id;
   const gallery = byId('theme-gallery');
@@ -91,7 +95,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       future = stored.future ?? [];
     }
   } catch { /* Start with a fresh deal if storage cannot be read. */ }
-  state ??= engine.deal(prefs);
+  state ??= engine.deal(rulesOf(prefs));
+  Object.assign(state, rulesOf(state));
   function newSession() {
     const id = crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
       byte => byte.toString(16).padStart(2, '0')).join('');
@@ -106,7 +111,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     wins = scoring.winCount(results);
     rewarded = true;
   }
-  state.kingsOnly ??= prefs.kingsOnly;
   if (loadedSave && !loadedSave.scenicRewards) {
     unlockedThemes.push('garden', 'tropics', 'beach');
     for (const [id, goal] of Object.entries({ 'orange-grove': 3, copper: legacyCopper ? 3 : 5, 'starry-sky': 10 })) {
@@ -407,8 +411,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     updateRouteSearch();
     const activeCard = document.activeElement?.dataset.card;
     const activeAction = document.activeElement?.dataset.action;
-    const [undo, draw, , stock, drawn, waste, row, goal, empty, victory, instructions,
-      , sameSuit, recycle] = solitaireStrings[prefs.language] ?? solitaireStrings.pl;
+    const [undo, draw, , stock, drawn, waste, row, goal, empty, victory, instructions] =
+      solitaireStrings[prefs.language] ?? solitaireStrings.pl;
     const garden = prefs.theme === 'garden' && !prefs.contrast;
     const grove = prefs.theme === 'orange-grove' && !prefs.contrast;
     const root = document.documentElement;
@@ -443,15 +447,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     byId('undo').title = undo;
     byId('undo').hidden = !prefs.showUndo;
     byId('undo').disabled = lost() || history.length === 0;
-    byId('same-label').textContent = sameSuit;
-    byId('recycle-label').textContent = recycle;
-    const [kingLabel, kingNote] = solitaireKingOption[prefs.language] ?? solitaireKingOption.pl;
     SolitaireHelp(byId('rules'), prefs.language, state.kingsOnly);
-    byId('kingsOnly-label').textContent = kingLabel;
-    byId('kingsOnly-note').textContent = kingNote;
-    const [sameNote, recycleNote] = solitaireOptionNotes[prefs.language] ?? solitaireOptionNotes.pl;
-    byId('sameSuit-note').textContent = sameNote;
-    byId('recycle-note').textContent = recycleNote;
     byId('save-note').textContent = saved ? '' : tr('Could not save the game. Browser storage may be blocked.');
     const [countsLabel, countsNote, undoLabel, undoNote, redo] = solitaireDisplayOptions[prefs.language] ?? solitaireDisplayOptions.pl;
     byId('showCounts-label').textContent = countsLabel;
@@ -533,7 +529,6 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const labels = settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en;
     renderPreferencesTransfer();
     byId('settings-title').textContent = tr('Settings');
-    byId('settings-rules-heading').textContent = labels.rules;
     byId('settings-display-heading').textContent = labels.display;
     byId('next-rules').textContent = labels.autosave;
     const close = tr('Close');
@@ -559,15 +554,11 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   i18n.addLanguages(byId('language'));
   byId('language').value = prefs.language;
   const updateThemeTrigger = GamesChestThemeGallery.mountTrigger(byId('theme'), { dialog: byId('theme-gallery'), open: openGallery });
-  for (const name of ['language', 'large', 'sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']) {
+  for (const name of settingsNames) {
     const control = byId(name);
     if (control.type === 'checkbox') control.checked = prefs[name];
     control.onchange = () => {
       prefs[name] = control.type === 'checkbox' ? control.checked : control.value;
-      if (name === 'kingsOnly') {
-        state.kingsOnly = prefs.kingsOnly;
-        selected = undefined;
-      }
       save();
       render();
     };
@@ -600,46 +591,73 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     onOptions: opener => openNewGame(opener, true)
   });
   const repeatDealCopy = {
-    pl: ['Powtórz', 'Powtórz rozdanie', 'Powtórzenie przywróci początkowy układ kart.'],
-    en: ['Replay', 'Replay deal', 'Replaying restores the starting layout of this deal.'],
-    de: ['Wiederholen', 'Wiederholen (Spiel)', 'Beim Wiederholen wird die ursprüngliche Anordnung der Karten wiederhergestellt.'],
-    es: ['Repetir', 'Repetir reparto', 'Al repetir el reparto se restaura la disposición inicial de las cartas.'],
-    fr: ['Rejouer', 'Rejouer la donne', 'Rejouer la donne rétablit la disposition initiale des cartes.'],
-    it: ['Rigioca', 'Rigioca la mano', 'Rigiocare la mano ripristina la disposizione iniziale delle carte.'],
-    uk: ['Повторити', 'Повторити роздачу', 'Повторення відновить початкове розташування карт.'],
-    ar: ['إعادة', 'إعادة التوزيعة', 'تُعيد هذه العملية ترتيب البطاقات إلى وضعها في بداية التوزيعة.'],
-    hi: ['दोहराएँ', 'दोहराएँ (वही बाँट)', 'दोहराने पर पत्ते फिर से अपनी शुरुआती जगह पर आ जाएँगे।'],
-    'zh-Hans': ['重玩', '重玩本局', '重玩会恢复本局牌的初始布局。']
+    pl: ['Powtórz', 'Powtórz rozdanie', 'Powtórzenie przywraca początkowy układ i kolejność talii z regułami tej partii.'],
+    en: ['Replay', 'Replay deal', 'Replay restores the starting layout and stock order with this game’s rules.'],
+    de: ['Wiederholen', 'Wiederholen (Spiel)', 'Die Wiederholung stellt den Startaufbau und die Talonreihenfolge mit den Regeln dieser Partie wieder her.'],
+    es: ['Repetir', 'Repetir reparto', 'Repetir restaura la disposición inicial y el orden del mazo con las reglas de esta partida.'],
+    fr: ['Rejouer', 'Rejouer la donne', 'Rejouer rétablit la disposition initiale et l’ordre de la pioche avec les règles de cette partie.'],
+    it: ['Rigioca', 'Rigioca la mano', 'Rigioca ripristina la disposizione iniziale e l’ordine del mazzo con le regole di questa partita.'],
+    uk: ['Повторити', 'Повторити роздачу', 'Повторення відновлює початкове розташування і порядок колоди за правилами цієї партії.'],
+    ar: ['إعادة', 'إعادة التوزيعة', 'تستعيد الإعادة ترتيب البطاقات وترتيب الرزمة في البداية مع قواعد هذه المباراة.'],
+    hi: ['दोहराएँ', 'दोहराएँ (वही बाँट)', 'दोहराने पर शुरुआती जमावट और गड्डी का क्रम इसी बाज़ी के नियमों के साथ लौट आते हैं।'],
+    'zh-Hans': ['重玩', '重玩本局', '重玩会恢复初始布局和牌库顺序，并沿用本局规则。']
   };
   const repeatDealText = () => repeatDealCopy[prefs.language] ?? repeatDealCopy.en;
-  function openNewGame(opener, showRestart = false) {
-    if (!showRestart && Object.hasOwn(results.records, session.id)) {
+  function openNewGame(opener, showOptions = false) {
+    if (!showOptions && Object.hasOwn(results.records, session.id)) {
       startNewGame();
       return;
     }
-    pendingNewGame = session.id;
+    pendingNewGame = { id: session.id, showOptions };
+    byId('new-game-save-error').hidden = true;
+    byId('new-game-rules').hidden = !showOptions;
+    if (showOptions) {
+      const [sameSuit, recycle] = (solitaireStrings[prefs.language] ?? solitaireStrings.pl).slice(12, 14);
+      const [kingLabel, kingNote] = solitaireKingOption[prefs.language] ?? solitaireKingOption.pl;
+      const [sameNote, recycleNote] = solitaireOptionNotes[prefs.language] ?? solitaireOptionNotes.pl;
+      byId('new-game-rules-heading').textContent = (settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en).rules;
+      byId('same-label').textContent = sameSuit;
+      byId('recycle-label').textContent = recycle;
+      byId('kingsOnly-label').textContent = kingLabel;
+      byId('sameSuit-note').textContent = sameNote;
+      byId('recycle-note').textContent = recycleNote;
+      byId('kingsOnly-note').textContent = kingNote;
+      for (const name of ruleNames) byId(name).checked = prefs[name];
+    }
     byId('confirm-new-title').textContent = tr('Start a new game?');
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
     byId('confirm-new-description').textContent = replacementCopy[prefs.language] ?? replacementCopy.en;
     const [shortRepeatLabel, repeatLabel, repeatDescription] = repeatDealText();
-    byId('confirm-repeat-description').hidden = !showRestart;
+    byId('confirm-repeat-description').hidden = !showOptions;
     byId('confirm-repeat-description').textContent = repeatDescription;
     const restart = byId('restart-deal');
-    restart.hidden = !showRestart;
+    restart.hidden = !showOptions;
     restart.setAttribute('aria-label', repeatLabel);
     byId('restart-deal-label').textContent = shortRepeatLabel;
     const accept = byId('accept-new');
     accept.querySelector('[data-gc-action-label]').textContent = byId('new-game').getAttribute('aria-label');
     accept.querySelector('[data-gc-action-compact]').textContent = prefs.language === 'pl' ? 'Nowa gra' : tr('New game');
     showNewGameDialog({ opener });
+    newGameDialog.querySelector('.gc-new-game-dialog__body').scrollTop = 0;
   }
   newGameDialog.querySelector('form').onsubmit = event => {
     event.preventDefault();
-    const choice = pendingNewGame === session.id ? event.submitter?.value : 'cancel';
-    pendingNewGame = undefined;
-    newGameDialog.close(choice);
-    if (choice === 'start' || choice === 'restart') startNewGame(choice === 'restart');
+    if (pendingNewGame?.id !== session.id) return;
+    const choice = event.submitter?.value;
+    if (choice !== 'start' && choice !== 'restart') return;
+    const rules = choice === 'start' && pendingNewGame.showOptions
+      ? Object.fromEntries(ruleNames.map(name => [name, byId(name).checked]))
+      : rulesOf(prefs);
+    if (startNewGame(choice === 'restart', rules)) {
+      pendingNewGame = undefined;
+      newGameDialog.close(choice);
+    } else {
+      const error = byId('new-game-save-error');
+      error.textContent = tr('Could not save the game. Browser storage may be blocked.');
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest' });
+    }
   };
   newGameDialog.oncancel = () => { pendingNewGame = undefined; };
   newGameDialog.onclose = () => {
@@ -647,19 +665,21 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (!newGameDialog.open) pendingNewGame = undefined;
   };
 
-  function startNewGame(restart = false) {
-    if (transitioning) return;
+  function startNewGame(restart = false, rules = rulesOf(prefs)) {
+    if (transitioning) return false;
     transitioning = true;
     try {
       const nextResults = structuredClone(results);
       if (!restart) scoring.finish(nextResults, session, 'loss', 'replaced', Date.now());
-      const nextState = restart ? { ...structuredClone(initialState), kingsOnly: state.kingsOnly } : engine.deal(prefs);
+      const nextPrefs = restart ? prefs : { ...prefs, ...rules };
+      const nextState = restart ? { ...structuredClone(initialState), ...rulesOf(state) } : engine.deal(rules);
       const nextSession = restart && !Object.hasOwn(results.records, session.id) ? session : newSession();
       const nextInitial = structuredClone(nextState);
-      const nextSave = { ...saveValue(), results: nextResults, session: nextSession,
+      const nextSave = { ...saveValue(), prefs: nextPrefs, results: nextResults, session: nextSession,
         state: nextState, initialState: nextInitial, history: [], future: [], rewarded: false };
       // Persist the result and replacement together before changing the visible game.
       localStorage.setItem(key, JSON.stringify(nextSave));
+      Object.assign(prefs, nextPrefs);
       results = nextResults;
       session = nextSession;
       state = nextState;
@@ -676,16 +696,17 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       transitioning = false;
     }
     render();
+    return saved;
   }
   function stepHistory(from, to) {
     if (lost() || !prefs.showUndo || !from.length) return;
     stack.reset();
     to.push(state);
-    const activeKingsOnly = state.kingsOnly;
+    const activeRules = rulesOf(state);
     const previous = from.pop();
     state = from === history && !state.drawn.length && previous.drawn.length && from.at(-1)?.drawn.length === 0
       ? from.pop() : previous;
-    state.kingsOnly = activeKingsOnly;
+    Object.assign(state, activeRules);
     selected = undefined;
     save();
     render();
@@ -721,7 +742,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   });
   const preferenceFiles = GamesChestBackup;
   const preferenceSchema = { game: 'eight-aces', languages: i18n.languages,
-    options: Object.fromEntries(['sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']
+    options: Object.fromEntries([...ruleNames, 'showCounts', 'showUndo']
       .map(name => [name, value => typeof value === 'boolean'])) };
   preferenceSchema.validProgress = progressBackup.validProgress;
   preferenceSchema.readLegacy = value => progressBackup.readLegacy(value, prefs, i18n.languages);
@@ -791,7 +812,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     selected = undefined;
     stack.reset();
     saved = true;
-    for (const name of ['language', 'large', 'sameSuit', 'recycle', 'kingsOnly', 'showCounts', 'showUndo']) {
+    for (const name of settingsNames) {
       const control = byId(name);
       if (control.type === 'checkbox') control.checked = prefs[name]; else control.value = prefs[name];
     }

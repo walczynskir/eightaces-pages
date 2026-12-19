@@ -51,16 +51,16 @@ const solitaireTableLabels = {
 };
 
 const solitaireKingOption = {
-  pl: ['Tylko król w pustym rzędzie', 'Po wyłączeniu pusty rząd przyjmuje dowolną kartę poza asem. Zmiana działa od razu.', 'Pusty rząd przyjmuje tylko króla.', 'Pusty rząd przyjmuje dowolną kartę.'],
-  en: ['Only kings in empty rows', 'Turn off to allow any card except aces in empty rows. Takes effect immediately.', 'Only kings can fill empty rows.', 'Any card can fill an empty row.'],
-  es: ['Solo reyes en filas vacías', 'Desactiva para admitir cualquier carta excepto ases. Se aplica de inmediato.', 'Solo un rey puede llenar una fila vacía.', 'Una fila vacía admite cualquier carta.'],
-  de: ['Nur Könige in leeren Reihen', 'Deaktiviere die Option, um jede Karte außer Assen zu erlauben. Gilt sofort.', 'In leere Reihen dürfen nur Könige.', 'In leere Reihen passt jede Karte.'],
-  'zh-Hans': ['空列仅限 K', '关闭后空列可放除 A 以外的任意牌，立即生效。', '空列只能放 K。', '空列可放任意牌。'],
-  hi: ['खाली पंक्तियों में सिर्फ़ बादशाह', 'बंद करने पर इक्के को छोड़कर कोई भी पत्ता रख सकते हैं। तुरंत लागू होता है।', 'खाली पंक्ति में सिर्फ़ बादशाह रख सकते हैं।', 'खाली पंक्ति में कोई भी पत्ता रख सकते हैं।'],
-  fr: ['Rois seuls dans les rangées vides', 'Désactivez pour autoriser toute carte sauf les as. Effet immédiat.', 'Seul un roi peut remplir une rangée vide.', 'Une rangée vide accepte toute carte.'],
-  ar: ['الملوك فقط في الصفوف الفارغة', 'أوقف الخيار للسماح بأي بطاقة عدا الآس. يسري فورًا.', 'لا يقبل الصف الفارغ إلا ملكًا.', 'يقبل الصف الفارغ أي بطاقة.'],
-  it: ['Solo re nelle file vuote', 'Disattiva per consentire qualsiasi carta tranne gli assi. Ha effetto immediato.', 'Solo un re può riempire una fila vuota.', 'Una fila vuota accetta qualsiasi carta.'],
-  uk: ['Лише король у порожньому ряду', 'Вимкніть, щоб дозволити будь-яку карту, крім тузів. Діє одразу.', 'Порожній ряд приймає лише короля.', 'Порожній ряд приймає будь-яку карту.']
+  pl: ['Tylko król w pustym rzędzie', 'Po wyłączeniu pusty rząd przyjmuje dowolną kartę poza asem.', 'Pusty rząd przyjmuje tylko króla.', 'Pusty rząd przyjmuje dowolną kartę.'],
+  en: ['Only kings in empty rows', 'Turn off to allow any card except aces in empty rows.', 'Only kings can fill empty rows.', 'Any card can fill an empty row.'],
+  es: ['Solo reyes en filas vacías', 'Desactiva para admitir cualquier carta excepto ases.', 'Solo un rey puede llenar una fila vacía.', 'Una fila vacía admite cualquier carta.'],
+  de: ['Nur Könige in leeren Reihen', 'Deaktiviere die Option, um jede Karte außer Assen zu erlauben.', 'In leere Reihen dürfen nur Könige.', 'In leere Reihen passt jede Karte.'],
+  'zh-Hans': ['空列仅限 K', '关闭后空列可放除 A 以外的任意牌。', '空列只能放 K。', '空列可放任意牌。'],
+  hi: ['खाली पंक्तियों में सिर्फ़ बादशाह', 'बंद करने पर इक्के को छोड़कर कोई भी पत्ता रख सकते हैं।', 'खाली पंक्ति में सिर्फ़ बादशाह रख सकते हैं।', 'खाली पंक्ति में कोई भी पत्ता रख सकते हैं।'],
+  fr: ['Rois seuls dans les rangées vides', 'Désactivez pour autoriser toute carte sauf les as.', 'Seul un roi peut remplir une rangée vide.', 'Une rangée vide accepte toute carte.'],
+  ar: ['الملوك فقط في الصفوف الفارغة', 'أوقف الخيار للسماح بأي بطاقة عدا الآس.', 'لا يقبل الصف الفارغ إلا ملكًا.', 'يقبل الصف الفارغ أي بطاقة.'],
+  it: ['Solo re nelle file vuote', 'Disattiva per consentire qualsiasi carta tranne gli assi.', 'Solo un re può riempire una fila vuota.', 'Una fila vuota accetta qualsiasi carta.'],
+  uk: ['Лише король у порожньому ряду', 'Вимкніть, щоб дозволити будь-яку карту, крім тузів.', 'Порожній ряд приймає лише короля.', 'Порожній ряд приймає будь-яку карту.']
 };
 
 const solitaireWinRateStrings = {

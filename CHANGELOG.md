@@ -1,3 +1,7 @@
+## 1.25.0
+
+- Strzałka „Nowa gra” otwiera trzy reguły następnego pasjansa. Udany start zapisuje wybór, a „Powtórz” przywraca rozdanie z jego zapisanymi regułami.
+
 ## 1.24.0
 
 - Przeciągaj pojedyncze karty i sekwencje. Gra sprawdza, czy da się przełożyć sekwencję zgodnie z zasadami. Nadal możesz też wskazać kartę, a potem miejsce docelowe.
