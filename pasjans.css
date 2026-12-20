@@ -184,7 +184,7 @@ body.table-only main.solitaire.gc-game-page__main {
   .table-only .supply { margin-block-start: 2px; }
   .table-only #status {
     margin-block-start: 3px;
-    padding-block: 4px;
+    padding-block: clamp(2px, 100dvh - 298px, 4px);
   }
   .table-only .supply-slot:has(.supply-count) {
     position: relative;

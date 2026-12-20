@@ -1,3 +1,7 @@
+## 1.28.0
+
+- Na obsługiwanych urządzeniach gra uruchomiona z ikony wykorzystuje cały ekran. Przyciskiem ⛶ przełączasz się między planszą a pełną stroną z motywami i stopką bez przerywania partii.
+
 ## 1.27.0
 
 - W „Nowej grze” dotknij ⓘ obok reguły, by przeczytać jej opis. Dotknij ponownie, by go zwinąć. Opisy są zwinięte po każdym otwarciu okna.

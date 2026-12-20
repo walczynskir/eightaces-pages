@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.97.0",
-  "revision": "cbbe76a4f5f2bef33e00031967f027b35c148c10",
+  "version": "0.98.0",
+  "revision": "eeee2b1d2d942e1cdce0e9018f8f964174570a8b",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -106,8 +106,8 @@
     "new-game-dialog.css": "e07f5bfa88bf746557f56aa221109e81f0ea1afba5bb8eb5606082ec014d9ff7",
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "664ea13680bf2cee35327d862855db61cbbcbe5b6a18af9533d238e35cbe9368",
-    "game-page.js": "d5a8f0eb57fa63750a7dc5c5aff4f283fae5b3dc384fb49db78357e3871a546e",
-    "game-page.css": "838e8abdf75c65f91ec18fd71468c4aa56247a0f02ad58dfee423aa50e4a4a4d",
+    "game-page.js": "3a7037830d94c5a613f1eef10706054e82fbad53ed2c9e28f80486c14e3595e6",
+    "game-page.css": "9648dc299f3f016728dc4c392671be29685640de456f7aeb8e815c6d474ae1eb",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
     "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"

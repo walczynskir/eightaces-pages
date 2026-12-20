@@ -1,3 +1,4 @@
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.98.0';
 import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.97.0';
 (() => {
   const boardView = GamesChestSolitaireBoard;
@@ -944,40 +945,21 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   };
   const fullscreenButton = byId('fullscreen');
   const expandOnly = byId('expand-table-only');
-  const standalone = matchMedia('(display-mode: standalone)');
-  const isInstalled = () => standalone.matches || navigator.standalone === true;
-  const updateFullscreenSetting = () => {
-    expandOnly.closest('.setting-item').hidden = isInstalled();
-  };
-  standalone.addEventListener('change', updateFullscreenSetting);
-  updateFullscreenSetting();
   const fullscreenPreferenceKey = 'pasjans.expand-table-only';
   try { expandOnly.checked = localStorage.getItem(fullscreenPreferenceKey) === 'true'; } catch {}
   expandOnly.onchange = () => {
     try { localStorage.setItem(fullscreenPreferenceKey, String(expandOnly.checked)); } catch {}
   };
-  const tableOnly = open => {
-    document.body.classList.toggle('table-only', open);
-    document.body.toggleAttribute('data-gc-page-fullscreen', open);
-    fullscreenButton.setAttribute('aria-pressed', String(open));
-    render();
-  };
-  fullscreenButton.onclick = async () => {
-    if (document.body.classList.contains('table-only')) {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else tableOnly(false);
-      return;
-    }
-    tableOnly(true);
-    if (expandOnly.checked || isInstalled()) return;
-    try {
-      await document.documentElement.requestFullscreen();
-      await screen.orientation?.lock?.('landscape');
-    } catch { /* The expanded table works without native fullscreen or orientation lock. */ }
-  };
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement && document.body.classList.contains('table-only')) tableOnly(false);
+  const display = bindGamePageFullscreen(document.body, {
+    button: fullscreenButton,
+    useNative: () => !expandOnly.checked,
+    lockLandscape: (_, native) => native,
+    onChange(open) {
+      document.body.classList.toggle('table-only', open);
+      render();
+    },
   });
+  expandOnly.closest('.setting-item').hidden = display.installed;
   const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
   save();
   render();

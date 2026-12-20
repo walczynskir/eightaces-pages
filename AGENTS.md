@@ -83,3 +83,7 @@
 - Od Games Chest UI 0.92.0 obsługę wyboru i przeciągania kart w pasjansach podłączaj przez `card-stack`. Kontroler montuj raz na planszy, a przyciski rejestruj przez `stack.bind`. Gra określa długość sekwencji, sprawdza legalność ruchu, zapisuje go i obsługuje cofanie. Sprawdź dotyk, klawiaturę, anulowanie, odrzucenie nielegalnego ruchu, A+ i RTL po obrocie. Przykład i test w bibliotece to `examples/playing-card/` i `npm run test:card-stack`.
 
 - Od wersji 1.26.0 używaj wspólnego modułu `card-motion` z UI 0.96.1 lub nowszej. Rozpoznawaj karty obu talii po identyfikatorze. Zapisuj całą zmianę, łącznie z planem zakończenia i wynikiem, przed uruchomieniem animacji. Sprawdzaj `npm run test:motion -- chromium` oraz `npm run test:motion -- webkit`, w tym przerwany finał, obrót z A+ i RTL oraz ograniczenie ruchu.
+
+## Pełny ekran PWA
+
+- Zachowaj `display: fullscreen` w manifeście oraz stałe id, start_url i scope. W `app.js` używaj `bindGamePageFullscreen` z modułu `game-page` od Games Chest UI 0.98.0. Zainstalowana gra otwiera pełną stronę. Przycisk ⛶ przełącza widok planszy bez wywoływania Fullscreen API. Sprawdź obrót z A+ i RTL, dostęp do nagłówka i „Autorów i licencji”, wznowienie partii, aktualizację i pracę offline.
