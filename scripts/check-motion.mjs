@@ -39,13 +39,17 @@ async function check(language) {
         const slot = layer.querySelector('.gc-card-motion-slot');
         const ace = document.querySelector('.goals [data-motion-id="91"]');
         const bounds = node => ['left', 'top', 'width', 'height'].map(k => node.getBoundingClientRect()[k]);
+        const flights = layer.getAnimations({ subtree: true })
+          .filter(a => a.effect.target.classList.contains('gc-card-flight'));
         window.flights.push({
           slot: slot && ace && {
             text: slot.textContent, border: getComputedStyle(slot).borderStyle,
             aligned: bounds(slot).every((v, i) => Math.abs(v - bounds(ace)[i]) < 1)
           },
-          mode: layer.dataset.motion, count: layer.getAnimations({ subtree: true })
-            .filter(a => a.effect.target.classList.contains('gc-card-flight')).length,
+          mode: layer.dataset.motion, count: flights.length,
+          dealTops: layer.dataset.motion === 'deal' && flights
+            .sort((a, b) => a.effect.getTiming().delay - b.effect.getTiming().delay)
+            .map(a => parseFloat(a.effect.target.style.top)),
           back: !!layer.querySelector('.gc-pc-back'), wins: save.wins,
           covered: [...document.querySelectorAll('[data-gc-motion-pending]')].every(face =>
             getComputedStyle(face.parentElement).opacity === '0')
@@ -130,7 +134,12 @@ async function check(language) {
   await flight('redo', 3);
   await el('.gc-new-game__options').tap();
   await el('#accept-new').tap();
-  assert.ok((await flight('deal', 40)).back);
+  const deal = await flight('deal', 40);
+  assert.ok(deal.back);
+  // Ten cards per horizontal row, including both sides of the ace slots.
+  const tops = [...new Set(deal.dealTops)].sort((a, b) => a - b);
+  assert.equal(tops.length, 4);
+  assert.deepEqual(deal.dealTops, tops.flatMap(top => Array(10).fill(top)));
   await el('[data-action="draw"]').tap();
   await flight('flip', 1);
   await settled();

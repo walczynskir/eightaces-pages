@@ -206,12 +206,15 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   function showDeal() {
     if (reduceMotion.matches || !stockNode()) return;
     const from = motion.capture(stockNode());
-    const rows = board.querySelectorAll('.card-row');
+    const left = board.querySelectorAll('.left-rows .card-row');
+    const right = board.querySelectorAll('.right-rows .card-row');
     const moves = [];
-    for (let i = 0; i < Math.max(...state.rows.map(row => row.length)); i++) {
-      for (const row of rows) {
-        const to = row.children[i];
-        if (to && !to.classList.contains('empty')) moves.push({ from, to, flip: true });
+    // The two stacks beside the ace slots form one visual row.
+    for (const [i, row] of left.entries()) {
+      for (const stack of [row, right[i]]) {
+        for (const to of stack.children) {
+          if (!to.classList.contains('empty')) moves.push({ from, to, flip: true });
+        }
       }
     }
     motion.play(moves, 'deal');

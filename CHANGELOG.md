@@ -1,3 +1,7 @@
+## 1.28.3
+
+- Karty wypełniają planszę wiersz po wierszu, od góry do dołu. Tempo rozdania pozostaje takie samo.
+
 ## 1.28.2
 
 - Rozdanie trwa niecałe dwie sekundy. Karty płynnie odsłaniają się w locie. Dotknięcie planszy nadal pozwala od razu zacząć grę.
