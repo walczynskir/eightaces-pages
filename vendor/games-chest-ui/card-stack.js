@@ -5,7 +5,13 @@ globalThis.GamesChestCardStack = (() => {
     const events = new AbortController();
     const doc = root.ownerDocument;
     const win = doc.defaultView;
-    let gesture, lastTap, suppressClick = false;
+    let gesture, lastTap, hintTimer, suppressClick = false;
+
+    function clearTap() {
+      lastTap = undefined;
+      win.clearTimeout(hintTimer);
+      root.removeAttribute('data-gc-stack-tapping');
+    }
 
     function bind(button, { ref, value, selected, movable, count = 1, legal = false, showTargets = true }) {
       const active = selected != null && key(selected) === key(ref);
@@ -34,17 +40,20 @@ globalThis.GamesChestCardStack = (() => {
       if (!button || gesture?.preview) return;
       const { ref, value, selected, movable, count, legal } = bindings.get(button);
       const previous = lastTap;
-      lastTap = undefined;
+      clearTap();
       if (event.detail && movable && count === 1 && onDoubleTap) {
         const time = performance.now();
         if (previous?.id === key(ref) && previous.value === value && time - previous.time <= doubleTapMs) {
           if (onDoubleTap(ref)) return;
-        } else {
+        } else if (selected == null || !legal) {
           lastTap = { id: key(ref), value, time };
+          // Keep the first tap actionable, but don't flash a whole grid of
+          // empty targets while a double tap can still collect this card.
+          root.setAttribute('data-gc-stack-tapping', '');
+          hintTimer = win.setTimeout(clearTap, doubleTapMs);
         }
       }
       if (selected != null && legal) {
-        lastTap = undefined;
         onMove(selected, ref);
       } else {
         const same = selected != null && key(selected) === key(ref);
@@ -95,7 +104,7 @@ globalThis.GamesChestCardStack = (() => {
       const bounds = g.button.getBoundingClientRect();
       g.offsetY = Math.min(64, bounds.height * .8);
       g.preview = layer;
-      lastTap = undefined;
+      clearTap();
       for (const source of g.cards) source.setAttribute('data-gc-stack-lifted', '');
       (doc.fullscreenElement || doc.body).append(layer);
       return true;
@@ -165,8 +174,8 @@ globalThis.GamesChestCardStack = (() => {
     listen(doc, 'keydown', event => { if (event.key === 'Escape') cancel(); });
     return {
       bind, cancel,
-      reset() { cancel(); lastTap = undefined; },
-      destroy() { cancel(); events.abort(); }
+      reset() { cancel(); clearTap(); },
+      destroy() { cancel(); clearTap(); events.abort(); }
     };
   }
   return { mount };

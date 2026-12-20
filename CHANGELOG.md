@@ -1,3 +1,7 @@
+## 1.26.1
+
+- Po dwukrotnym dotknięciu asa środkowe pola już nie migają. Obrys pustego miejsca pozostaje widoczny, aż karta do niego doleci.
+
 ## 1.26.0
 
 - Karty płynnie przechodzą z talii na stół i między stosami. Animacje obejmują też całe sekwencje, cofanie, przywracanie i automatyczne zakończenie pasjansa.

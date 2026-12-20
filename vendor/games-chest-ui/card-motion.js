@@ -11,6 +11,19 @@ globalThis.GamesChestCardMotion = (() => {
     if (!face && node.matches('.stock-card.has-stock')) {
       return { rect, copy: GamesChestPlayingCard.face({}, 'back') };
     }
+    if (!face && node.matches('.playing-card.empty, .gc-solitaire-empty')) {
+      // Re-rendering replaces the empty slot before the card arrives. Keep its
+      // themed surface in the inert layer, without copying controls or focus.
+      const style = node.ownerDocument.defaultView.getComputedStyle(node);
+      const copy = node.ownerDocument.createElement('span');
+      copy.className = 'gc-card-motion-slot';
+      copy.textContent = node.textContent;
+      for (const prop of ['backgroundColor', 'border', 'borderRadius', 'boxShadow', 'color', 'font', 'opacity']) {
+        copy.style[prop] = style[prop];
+      }
+      // Only "under" uses this surface. It must never fly as a card.
+      return { rect, slot: copy };
+    }
     const copy = face?.cloneNode(true);
     if (copy) {
       copy.removeAttribute('id');
@@ -75,9 +88,10 @@ globalThis.GamesChestCardMotion = (() => {
           if (!start || !end || !(start.copy || end.copy)) continue;
           const a = start.rect, b = end.rect;
           if (!a.width || !a.height || !b.width || !b.height) continue;
-          if (under?.copy) {
+          const surface = under?.copy ?? under?.slot;
+          if (surface) {
             const base = position(b);
-            base.append(under.copy.cloneNode(true));
+            base.append(surface.cloneNode(true));
             layer.prepend(base);
           }
           const flight = position(b);

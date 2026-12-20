@@ -36,7 +36,14 @@ async function check(language) {
       for (const record of records) for (const layer of record.addedNodes) {
         if (!layer.classList?.contains('gc-card-motion')) continue;
         const save = JSON.parse(localStorage.getItem('pasjans.v1'));
+        const slot = layer.querySelector('.gc-card-motion-slot');
+        const ace = document.querySelector('.goals [data-motion-id="91"]');
+        const bounds = node => ['left', 'top', 'width', 'height'].map(k => node.getBoundingClientRect()[k]);
         window.flights.push({
+          slot: slot && ace && {
+            text: slot.textContent, border: getComputedStyle(slot).borderStyle,
+            aligned: bounds(slot).every((v, i) => Math.abs(v - bounds(ace)[i]) < 1)
+          },
           mode: layer.dataset.motion, count: layer.getAnimations({ subtree: true })
             .filter(a => a.effect.target.classList.contains('gc-card-flight')).length,
           back: !!layer.querySelector('.gc-pc-back'), wins: save.wins,
@@ -137,9 +144,21 @@ async function check(language) {
   assert.deepEqual((await saved()).state.rows[1], [77, 11, 23, 9]);
   await settled();
   await el('[data-card="rows5"]').tap();
+  assert.ok(await el('.goals .empty.legal').evaluateAll(nodes =>
+    nodes.length === 8 && nodes.every(n => getComputedStyle(n).outlineStyle === 'none')));
   await el('[data-card="rows5"]').tap();
-  await flight('move', 1);
+  assert.deepEqual((await flight('move', 1)).slot, { text: '·', border: 'dashed', aligned: true });
   assert.ok((await saved()).state.goals.flat().includes(91));
+  await settled();
+  assert.equal(await el('.gc-card-motion-slot').count(), 0);
+  await load();
+  await el('[data-card="rows5"]').tap();
+  await page.waitForFunction(() => {
+    const targets = document.querySelectorAll('.goals .empty.legal');
+    return targets.length === 8 && [...targets].every(n => getComputedStyle(n).outlineStyle === 'solid');
+  });
+  await el('[data-card="goals0"]').tap();
+  assert.deepEqual((await saved()).state.goals[0], [91]);
   await load('recycle');
   const before = (await saved()).state;
   await el('[data-action="draw"]').tap();

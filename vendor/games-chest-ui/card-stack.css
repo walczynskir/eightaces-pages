@@ -9,6 +9,9 @@
   outline: 2px solid var(--palette-accent);
   outline-offset: -2px;
 }
+[data-gc-stack-tapping] [data-gc-stack-card].legal:is(.empty, .gc-solitaire-empty):not(:focus-visible):not([data-gc-stack-over]) {
+  outline: none;
+}
 button[data-gc-stack-card].selected,
 [data-gc-stack-pile] > [data-gc-stack-card].selected ~ [data-gc-stack-card] {
   background-color: color-mix(in srgb, var(--palette-paper) 78%, var(--palette-accent));
