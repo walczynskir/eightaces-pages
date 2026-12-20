@@ -1,0 +1,183 @@
+import assert from 'node:assert/strict';
+import { resolve, sep } from 'node:path';
+import { chromium, webkit } from 'playwright';
+
+const engine = process.argv[2] || 'chromium';
+const browser = await ({ chromium, webkit })[engine].launch(
+  engine === 'chromium' ? { channel: process.env.GC_BROWSER_CHANNEL || undefined } : {}
+);
+const url = process.env.GAMES_CHEST_TEST_URL || 'http://127.0.0.1/';
+const portrait = { width: 320, height: 640 };
+const landscape = { width: 568, height: 300 };
+
+async function check(language) {
+  const page = await browser.newPage({ viewport: portrait, isMobile: true, hasTouch: true,
+    reducedMotion: 'no-preference', serviceWorkers: 'block' });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.route('**/*', route => {
+    const u = new URL(route.request().url());
+    if (u.origin === 'https://games-chest.com' && /^\/[a-z0-9.-]+$/.test(u.pathname)) {
+      return route.fulfill({ path: resolve('vendor/games-chest-ui/games-chest' + u.pathname),
+        headers: { 'Access-Control-Allow-Origin': '*' } });
+    }
+    if (u.origin !== new URL(url).origin) return route.abort();
+    if (process.env.GAMES_CHEST_TEST_URL) return route.continue();
+    const file = resolve('.' + (u.pathname === '/' ? '/index.html' : u.pathname));
+    return file.startsWith(resolve('.') + sep) ? route.fulfill({ path: file }) : route.abort();
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('games-chest-eight-aces-hide-welcome', 'true');
+    localStorage.setItem('pasjans.expand-table-only', 'true');
+    window.flights = [];
+    // Read the save at the first animation frame, before any flight can end.
+    new MutationObserver(records => {
+      for (const record of records) for (const layer of record.addedNodes) {
+        if (!layer.classList?.contains('gc-card-motion')) continue;
+        const save = JSON.parse(localStorage.getItem('pasjans.v1'));
+        window.flights.push({
+          mode: layer.dataset.motion, count: layer.getAnimations({ subtree: true })
+            .filter(a => a.effect.target.classList.contains('gc-card-flight')).length,
+          back: !!layer.querySelector('.gc-pc-back'), wins: save.wins,
+          covered: [...document.querySelectorAll('[data-gc-motion-pending]')].every(face =>
+            getComputedStyle(face.parentElement).opacity === '0')
+        });
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const el = selector => page.locator(selector);
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('pasjans.v1')));
+  const settled = () => page.waitForFunction(() => !document.querySelector('.gc-card-motion,[data-gc-motion-pending]'));
+  async function flight(mode, count) {
+    const result = await page.evaluate(() => window.flights.shift());
+    assert.ok(result, 'Missing ' + mode + ' flight. ' + errors.join(', '));
+    assert.equal(result.mode, mode);
+    assert.equal(result.count, count);
+    assert.ok(result.covered);
+    return result;
+  }
+  async function drag(from, to) {
+    const point = selector => el(selector).evaluate(node => {
+      const r = (node.querySelector('.gc-pc-mark') || node).getBoundingClientRect();
+      return [r.left + r.width / 2, r.top + r.height / 2];
+    });
+    await el('#tableau').evaluate(node => node.scrollIntoView({ block: 'center' }));
+    await page.mouse.move(...await point(from));
+    await page.mouse.down();
+    await page.mouse.move(...await point(to), { steps: 5 });
+    await el('.gc-stack-preview').waitFor({ state: 'attached' });
+    await page.mouse.up();
+  }
+  async function load(scene = 'rows') {
+    await page.evaluate(({ language, scene }) => {
+      const rows = [[11, 23, 9], [77], [], [], [101], [91], [59], [61]];
+      const goals = Array.from({ length: 8 }, () => []);
+      const stock = Array.from({ length: 104 }, (_, i) => i).filter(i => !rows.flat().includes(i));
+      if (scene === 'finish') {
+        for (let i = 0; i < 8; i++) {
+          goals[i] = Array.from({ length: 12 }, (_, j) => i * 13 + j);
+          rows[i] = [i * 13 + 12];
+        }
+        stock.length = 0;
+      }
+      const state = { rows, goals, stock, waste: [], drawn: [], kingsOnly: false, sameSuit: false, recycle: false };
+      if (scene === 'recycle') {
+        state.recycle = true;
+        state.waste = stock.splice(0);
+      }
+      const prefs = { language, showUndo: true, large: true, theme: language === 'ar' ? 'night-sky' : 'classic' };
+      localStorage.setItem('pasjans.v1', JSON.stringify({ state, prefs }));
+    }, { language, scene });
+    await page.reload();
+    await el('[data-card="rows0"]').waitFor();
+    assert.equal(await el('html').getAttribute('dir'), language === 'ar' ? 'rtl' : 'ltr');
+    assert.ok(await el('body.large').count());
+  }
+  await page.goto(url);
+  await load();
+  await el('[data-action="draw"]').tap();
+  assert.ok((await flight('flip', 1)).back);
+  await el('[data-card="waste"]').tap();
+  await flight('move', 1);
+  assert.equal((await saved()).state.waste.length, 1);
+  await el('#undo').tap();
+  assert.ok((await flight('undo', 1)).back);
+  assert.equal((await saved()).state.waste.length, 0);
+  await el('#redo').tap();
+  await flight('redo', 1);
+  await page.setViewportSize(landscape);
+  await settled();
+  await el('#fullscreen').tap();
+  await el('body.table-only').waitFor();
+  await el('[data-card="rows0-3"]').press('Enter');
+  await el('[data-card="rows1"].legal').waitFor();
+  await el('[data-card="rows1"]').press('Enter');
+  await flight('move', 3);
+  assert.deepEqual((await saved()).state.rows[1], [77, 11, 23, 9]);
+  await page.setViewportSize(portrait);
+  await settled();
+  await el('#undo').tap();
+  await flight('undo', 3);
+  await el('#redo').tap();
+  await flight('redo', 3);
+  await el('.gc-new-game__options').tap();
+  await el('#accept-new').tap();
+  assert.ok((await flight('deal', 40)).back);
+  await el('[data-action="draw"]').tap();
+  await flight('flip', 1);
+  await settled();
+  assert.equal((await saved()).state.drawn.length, 1);
+  await load();
+  await drag('[data-card="rows0-3"]', '[data-card="rows7"]');
+  await flight('return', 3);
+  assert.equal((await saved()).history.length, 0);
+  await drag('[data-card="rows0-3"]', '[data-card="rows1"]');
+  await flight('move', 3);
+  assert.deepEqual((await saved()).state.rows[1], [77, 11, 23, 9]);
+  await settled();
+  await el('[data-card="rows5"]').tap();
+  await el('[data-card="rows5"]').tap();
+  await flight('move', 1);
+  assert.ok((await saved()).state.goals.flat().includes(91));
+  await load('recycle');
+  const before = (await saved()).state;
+  await el('[data-action="draw"]').tap();
+  assert.ok((await flight('flip', 1)).back);
+  assert.deepEqual((await saved()).state.drawn, [before.waste[0]]);
+  await el('#undo').tap();
+  assert.ok((await flight('undo', 1)).back);
+  assert.deepEqual((await saved()).state, before);
+  await el('#redo').tap();
+  assert.ok((await flight('redo', 1)).back);
+  await load('finish');
+  await el('[data-card="rows0"]').tap();
+  await el('[data-card="goals0"]').tap();
+  assert.equal((await flight('finish', 8)).wins, 1);
+  await page.reload();
+  await el('.game-won').waitFor();
+  assert.equal((await saved()).wins, 1);
+  await load('finish');
+  await el('[data-card="rows0"]').tap();
+  await el('[data-card="goals0"]').tap();
+  await flight('finish', 8);
+  await settled();
+  await el('.shared-victory').waitFor();
+  assert.equal((await saved()).wins, 1);
+  await load('finish');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await el('[data-card="rows0"]').tap();
+  await el('[data-card="goals0"]').tap();
+  await el('.game-won').waitFor();
+  assert.equal((await saved()).wins, 1);
+  assert.deepEqual(await page.evaluate(() => window.flights), []);
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(engine, language, 'A+ draw, move, sequence, undo, redo, rotation, deal, finish, reload, reduced motion OK');
+}
+
+try {
+  for (const language of ['pl', 'ar']) await check(language);
+} finally {
+  await browser.close();
+}

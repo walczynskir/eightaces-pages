@@ -1,3 +1,8 @@
+## 1.26.0
+
+- Karty płynnie przechodzą z talii na stół i między stosami. Animacje obejmują też całe sekwencje, cofanie, przywracanie i automatyczne zakończenie pasjansa.
+- Gra zapisuje ruch i wynik przed animacją. Możesz od razu wykonać kolejny ruch. Przy włączonym systemowym ograniczeniu ruchu karty od razu pojawiają się w miejscu docelowym.
+
 ## 1.25.0
 
 - Strzałka „Nowa gra” otwiera trzy reguły następnego pasjansa. Udany start zapisuje wybór, a „Powtórz” przywraca rozdanie z jego zapisanymi regułami.

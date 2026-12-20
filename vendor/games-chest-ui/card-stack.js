@@ -1,6 +1,6 @@
 // A controlled stack. The game owns the selection and validates every move.
 globalThis.GamesChestCardStack = (() => {
-  function mount(root, { key, onSelect, onMove, onDoubleTap, doubleTapMs = 400 }) {
+  function mount(root, { key, onSelect, onMove, onDoubleTap, motion, doubleTapMs = 400 }) {
     const bindings = new WeakMap();
     const events = new AbortController();
     const doc = root.ownerDocument;
@@ -142,10 +142,14 @@ globalThis.GamesChestCardStack = (() => {
       const g = gesture;
       if (!g || g.id !== event.pointerId) return;
       const target = g.preview && targetAt(event);
+      const origins = motion && g.preview ? Array.from(g.preview.children, motion.capture) : null;
       cancel();
       if (target && control(g.button) && !g.cards.includes(target)) {
-        onMove(g.entry.ref, bindings.get(target).ref);
+        const to = bindings.get(target).ref;
+        if (!origins) return onMove(g.entry.ref, to);
+        if (onMove(g.entry.ref, to, origins) !== false) return;
       }
+      if (origins) motion.play(origins.map((from, i) => ({ from, to: g.cards[i] })), 'return');
     }
 
     const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: events.signal, capture: true });

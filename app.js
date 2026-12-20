@@ -138,30 +138,82 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     } catch { saved = false; }
   }
 
-  async function animateFinish(plan) {
-    const table = byId('tableau').closest('main');
-    const skipAnimation = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    table.inert = true;
-    try {
-      for (const { from, to } of plan) {
-        const source = document.querySelector('[data-card="' + refKey(from) + '"]');
-        const target = document.querySelector('[data-card="' + refKey(to) + '"]');
-        if (!skipAnimation && source && target && typeof source.animate === 'function') {
-          const start = source.getBoundingClientRect();
-          const end = target.getBoundingClientRect();
-          source.style.zIndex = '10';
-          const flight = source.animate([
-            { transform: 'translate(0, 0)' },
-            { transform: 'translate(' + (end.left - start.left) + 'px, ' + (end.top - start.top) + 'px)' }
-          ], { duration: 165, easing: 'ease-in-out', fill: 'forwards' });
-          await flight.finished.catch(() => {});
-        }
-        engine.move(state, from, to);
-        if (!skipAnimation) render();
-      }
-    } finally {
-      table.inert = false;
+  const board = byId('tableau').closest('.game');
+  const motion = GamesChestCardMotion.mount(board);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stockNode = () => board.querySelector('[data-action="draw"]');
+  const pileNode = key => board.querySelector('[data-card="' + key + '"]');
+  const visibleCard = id => board.querySelector('[data-motion-id="' + id + '"]');
+
+  // Use the physical card IDs from both decks. Undo can combine drawing and
+  // placing a card, and a sequence can use temporary piles in the engine.
+  function pilesOf(game) {
+    const piles = { drawn: game.drawn, waste: game.waste, stock: game.stock };
+    for (const group of ['rows', 'goals']) {
+      game[group].forEach((cards, index) => { piles[group + index] = cards; });
     }
+    return piles;
+  }
+
+  function showMove(previous, mode, origins, finishOrder = []) {
+    if (reduceMotion.matches) return render();
+    motion.cancel();
+    const before = pilesOf(previous);
+    const moves = [];
+    // An empty stock can be replenished from the waste. The only visible
+    // transfer is the first draw (or its reversal), not the entire pack.
+    const recycling = mode !== 'undo' && !previous.stock.length && state.stock.length > 0;
+    const restoringWaste = mode === 'undo' && !state.stock.length && previous.stock.length > 0;
+    for (const [target, cards] of Object.entries(pilesOf(state))) {
+      if (target === 'stock' && recycling) continue;
+      if (target === 'waste' && restoringWaste) {
+        const id = cards[0];
+        moves.push({ id, from: motion.capture(visibleCard(id)), target: 'stock', flip: true });
+        continue;
+      }
+      if (cards.length <= before[target].length) continue;
+      let under = target.startsWith('goals') || target === 'waste' ? motion.capture(pileNode(target)) : null;
+      for (const id of cards.slice(before[target].length)) {
+        const source = Object.keys(before).find(key => before[key].includes(id));
+        const drawing = source === 'stock' || (source === 'waste' && (recycling || target === 'drawn'));
+        const start = drawing ? stockNode() : visibleCard(id) ?? pileNode(source);
+        const from = origins?.get(id) ?? motion.capture(start);
+        moves.push({ id, from, target, under, flip: drawing || target === 'stock' });
+        under = null;
+      }
+    }
+    const won = engine.won(state);
+    if (won) {
+      // The player's move comes first, then the automatic moves in engine order.
+      moves.sort((a, b) => finishOrder.indexOf(a.id) - finishOrder.indexOf(b.id));
+      mode = 'finish';
+    } else if (moves.length > 1 && moves[0].target.startsWith('goals')) {
+      mode = 'finish';
+    }
+    render(won);
+    const played = state;
+    motion.play(moves.map(({ id, target, ...move }) => ({
+      ...move, to: target === 'stock' ? stockNode() : visibleCard(id) ?? pileNode(target)
+    })), mode).then(() => {
+      if (won && state === played) {
+        const victory = (solitaireStrings[prefs.language] ?? solitaireStrings.pl)[9];
+        GameVictory(true, victory, byId('tableau'));
+      }
+    });
+  }
+
+  function showDeal() {
+    if (reduceMotion.matches || !stockNode()) return;
+    const from = motion.capture(stockNode());
+    const rows = board.querySelectorAll('.card-row');
+    const moves = [];
+    for (let i = 0; i < Math.max(...state.rows.map(row => row.length)); i++) {
+      for (const row of rows) {
+        const to = row.children[i];
+        if (to && !to.classList.contains('empty')) moves.push({ from, to, flip: true });
+      }
+    }
+    motion.play(moves, 'deal');
   }
 
   let routeSearch;
@@ -248,22 +300,18 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     return engine.selectionPlan(state, selected, ref);
   }
 
-  async function action(apply, nextSelection) {
-    if (lost()) return;
+  function action(apply, nextSelection, origins) {
+    if (lost()) return false;
     stack.reset();
     const previous = structuredClone(state);
-    if (!apply()) {
-      render();
-      return;
-    }
+    if (!apply()) return false;
     history.push(previous);
     future = [];
     selected = nextSelection;
-    const plan = engine.finishPlan(state);
-    if (plan.length) {
-      save();
-      render();
-      await animateFinish(plan);
+    const finishOrder = [];
+    for (const { from, to } of engine.finishPlan(state)) {
+      finishOrder.push(engine.top(engine.pile(state, from)));
+      engine.move(state, from, to);
     }
     if (engine.won(state)) {
       scoring.finish(results, session, 'win', 'completed', Date.now());
@@ -271,11 +319,12 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       rewarded = true;
     }
     save();
-    render();
+    showMove(previous, nextSelection === drawnRef ? 'flip' : 'move', origins, finishOrder);
+    return true;
   }
 
-  const stack = GamesChestCardStack.mount(byId('tableau').closest('.game'), {
-    key: refKey,
+  const stack = GamesChestCardStack.mount(board, {
+    key: refKey, motion,
     onSelect(next) {
       if (lost() || engine.won(state) || state.drawn.length) return;
       selected = next;
@@ -283,15 +332,18 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     },
     onDoubleTap(ref) {
       if (lost() || engine.won(state) || ref.group === 'goals') return false;
-      action(() => engine.collectToFoundation(state, ref, document.documentElement.dir === 'rtl'));
+      if (!action(() => engine.collectToFoundation(state, ref, document.documentElement.dir === 'rtl'))) render();
       return true;
     },
-    onMove(from, to) {
-      if (lost() || engine.won(state) || to.count) return;
+    onMove(from, to, origins) {
+      if (lost() || engine.won(state) || to.count) return false;
       // A quick drag can finish before the worker has found a route.
       const plan = (from === selected && to.group === 'rows' && routeSearch?.plans[to.index])
         || engine.selectionPlan(state, from, to);
-      if (plan.length) action(() => engine.applySelectionPlan(state, plan));
+      if (!plan.length) return false;
+      const cards = engine.pile(state, from).slice(-(from.count ?? 1));
+      const starts = origins && new Map(cards.map((id, i) => [id, origins[i]]));
+      return action(() => engine.applySelectionPlan(state, plan), undefined, starts);
     }
   });
 
@@ -307,6 +359,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   function cardNode(card, label, empty, ref) {
     const face = boardView.cardName(card);
     const element = boardView.card(card, ref ? button('', null) : undefined);
+    if (card !== undefined) element.dataset.motionId = card;
     if (ref) {
       element.dataset.card = refKey(ref);
       element.setAttribute('aria-label', label + ' · ' + (face || empty));
@@ -406,7 +459,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     if (progressDialog.open) renderWinRate();
   }
 
-  function render() {
+  function render(deferVictory = false) {
+    motion.cancel();
     if (state.drawn.length) selected = drawnRef;
     updateRouteSearch();
     const activeCard = document.activeElement?.dataset.card;
@@ -465,7 +519,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     const pileLabel = (label, count) => prefs.showCounts ? label + ' · ' + count : label;
     const count = state.goals.reduce((total, pile) => total + pile.length, 0);
     byId("tableau").closest(".game").classList.toggle("game-won", finished);
-    GameVictory(finished, victory, byId('tableau'));
+    if (!deferVictory) GameVictory(finished, victory, byId('tableau'));
     const blocked = isBlocked(finished);
     const gameStatus = lost() ? tr('Game lost.') : finished ? victory : blocked ? tr('No available moves.') : instructions;
     byId('status').textContent = gameStatus + ' · ' + count + '/104';
@@ -696,12 +750,14 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
       transitioning = false;
     }
     render();
+    if (saved) showDeal();
     return saved;
   }
   function stepHistory(from, to) {
     if (lost() || !prefs.showUndo || !from.length) return;
     stack.reset();
-    to.push(state);
+    const current = state;
+    to.push(current);
     const activeRules = rulesOf(state);
     const previous = from.pop();
     state = from === history && !state.drawn.length && previous.drawn.length && from.at(-1)?.drawn.length === 0
@@ -709,7 +765,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     Object.assign(state, activeRules);
     selected = undefined;
     save();
-    render();
+    showMove(current, from === history ? 'undo' : 'redo');
   }
   byId('undo').onclick = () => stepHistory(history, future);
   byId('redo').onclick = () => stepHistory(future, history);
@@ -917,4 +973,7 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   const refreshToolbar = GamesChestToolbar.mount(document.querySelector('.game-toolbar'));
   save();
   render();
+  if (!loadedSave) document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('dialog[open]')) showDeal();
+  }, { once: true });
 })();

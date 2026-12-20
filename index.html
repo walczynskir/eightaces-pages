@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="themes.css?v=1.22.21">
 <link rel="stylesheet" href="shared-game.css?v=1.6.4">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.7.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=0.91.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=0.96.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/solitaire-board.css?v=0.91.0">
 <link rel="stylesheet" href="pasjans.css?v=1.25.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.69.4">
 <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=0.15.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=0.15.2">
-<link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
+<link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.96.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=0.13.10">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css?v=0.15.3">
@@ -51,6 +51,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
 <script src="vendor/games-chest-ui/dialog-window.js?v=0.67.2"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
+<link rel="stylesheet" href="vendor/games-chest-ui/card-motion.css?v=0.96.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/card-stack.css?v=0.92.0">
 </head>
 <body class="gc-game-page" data-gc-page-scroll="main" data-gc-page-theme>
@@ -89,7 +90,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.25.0</span>
+    <span id="footer-version" translate="no">v1.26.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -241,8 +242,9 @@
 <script src="vendor/games-chest-ui/solitaire-board.js?v=0.92.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js?v=0.9.0"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.22.4"></script>
-<script src="vendor/games-chest-ui/card-stack.js?v=0.92.0"></script>
-<script type="module" src="app.js?v=1.25.0"></script>
+<script src="vendor/games-chest-ui/card-motion.js?v=0.96.1"></script>
+<script src="vendor/games-chest-ui/card-stack.js?v=0.96.1"></script>
+<script type="module" src="app.js?v=1.26.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

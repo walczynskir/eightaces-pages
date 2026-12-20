@@ -1,0 +1,24 @@
+/* Hide the paper and border of an incoming solitaire card, keeping its hit area. */
+.playing-card:has(> .gc-pc-solitaire[data-gc-motion-pending]),
+[data-gc-motion-pending] { opacity: 0 !important; }
+.gc-card-motion {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  z-index: 2147483645;
+  pointer-events: none;
+}
+.gc-card-motion * { pointer-events: none; }
+.gc-card-flight {
+  position: absolute;
+  perspective: 700px;
+}
+.gc-card-flight > .gc-playing-card {
+  position: absolute;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.gc-card-flight > .gc-playing-card + .gc-playing-card { transform: rotateY(180deg); }
