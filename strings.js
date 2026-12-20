@@ -1,3 +1,8 @@
+const foundationLabels = {
+  pl: 'Na stosach', en: 'Foundations', es: 'En las bases', de: 'Zielstapel',
+  'zh-Hans': '已收集', hi: 'लक्ष्य पर', fr: 'Fondations', ar: 'على الأكوام', it: 'Basi', uk: 'У стосах'
+};
+
 const solitaireStrings = {
   pl: ['Cofnij','Dobierz','Odrzuć','Talia','Odkryta karta','Odrzucone','Rząd','Stos docelowy','Puste','Wygrywasz!','Wybierz kartę, a potem miejsce, na które chcesz ją położyć.','Ten sam kolor i ponowne użycie odrzuconych ustawiasz od nowej partii.','W rzędach tylko ten sam kolor','Ponowne użycie kart odrzuconych','Ułóż osiem stosów od asa do króla w jednym kolorze. Przenoś po jednej dostępnej karcie. W rzędach układaj malejąco. Dobieraj po jednej karcie, a z odrzuconych korzystaj od góry. Wierzch stosu docelowego możesz przenieść do rzędu.'],
   en: ['Undo','Draw','Discard','Stock','Drawn card','Waste','Row','Foundation','Empty','You win!','Select a card, then select its destination.','Same-suit building and recycling apply to the next game.','Same suit in rows','Recycle the waste','Build eight foundations from ace to king in suit. Move one available card at a time. Build rows downward. Draw one card at a time and play from the top of the waste. You may move a foundation’s top card back to a row.'],

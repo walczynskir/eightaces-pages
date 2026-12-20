@@ -97,7 +97,7 @@ async function check(language) {
         state.recycle = true;
         state.waste = stock.splice(0);
       }
-      const prefs = { language, showUndo: true, large: true, theme: language === 'ar' ? 'night-sky' : 'classic' };
+      const prefs = { language, showCounts: true, showUndo: true, large: true, theme: language === 'ar' ? 'night-sky' : 'classic' };
       localStorage.setItem('pasjans.v1', JSON.stringify({ state, prefs }));
     }, { language, scene });
     await page.reload();
@@ -105,8 +105,19 @@ async function check(language) {
     assert.equal(await el('html').getAttribute('dir'), language === 'ar' ? 'rtl' : 'ltr');
     assert.ok(await el('body.large').count());
   }
+  async function checkPanel(count) {
+    assert.equal(await el('#foundation-count').textContent(), count + ' / 104');
+    assert.equal(await el('#foundation-progress').evaluate(n => n.value), count);
+    assert.ok(await el('#foundation-label').textContent());
+    assert.ok(!(await el('#turn-status').textContent()).includes('104'));
+    const felt = await el('.gc-solitaire-panel__felt').boundingBox();
+    const status = await el('#turn-status').boundingBox();
+    assert.ok(felt.y + felt.height < status.y);
+  }
   await page.goto(url);
   await load();
+  await checkPanel(0);
+  const portraitCard = await el('.goals .playing-card').first().boundingBox();
   await el('[data-action="draw"]').tap();
   assert.ok((await flight('flip', 1)).back);
   await el('[data-card="waste"]').tap();
@@ -121,6 +132,10 @@ async function check(language) {
   await settled();
   await el('#fullscreen').tap();
   await el('body.table-only').waitFor();
+  await checkPanel(0);
+  const side = await el('#supply').boundingBox();
+  const field = await el('#tableau').boundingBox();
+  assert.ok(side.x >= field.x + field.width || side.x + side.width <= field.x);
   await el('[data-card="rows0-3"]').press('Enter');
   await el('[data-card="rows1"].legal').waitFor();
   await el('[data-card="rows1"]').press('Enter');
@@ -128,6 +143,10 @@ async function check(language) {
   assert.deepEqual((await saved()).state.rows[1], [77, 11, 23, 9]);
   await page.setViewportSize(portrait);
   await settled();
+  await checkPanel(0);
+  const expandedCard = await el('.goals .playing-card').first().boundingBox();
+  assert.equal(expandedCard.height, portraitCard.height);
+  assert.equal(expandedCard.width, portraitCard.width);
   await el('#undo').tap();
   await flight('undo', 3);
   await el('#redo').tap();
@@ -160,6 +179,16 @@ async function check(language) {
   assert.ok((await saved()).state.goals.flat().includes(91));
   await settled();
   assert.equal(await el('.gc-card-motion-slot').count(), 0);
+  await checkPanel(1);
+  await el('#undo').tap();
+  await flight('undo', 1);
+  await checkPanel(0);
+  await el('#redo').tap();
+  await flight('redo', 1);
+  await checkPanel(1);
+  await page.reload();
+  await el('.card-row').first().waitFor();
+  await checkPanel(1);
   await load();
   await el('[data-card="rows5"]').tap();
   await page.waitForFunction(() => {
@@ -184,6 +213,7 @@ async function check(language) {
   assert.equal((await flight('finish', 8)).wins, 1);
   await page.reload();
   await el('.game-won').waitFor();
+  await checkPanel(104);
   assert.equal((await saved()).wins, 1);
   await load('finish');
   await el('[data-card="rows0"]').tap();
@@ -197,6 +227,7 @@ async function check(language) {
   await el('[data-card="rows0"]').tap();
   await el('[data-card="goals0"]').tap();
   await el('.game-won').waitFor();
+  await checkPanel(104);
   assert.equal((await saved()).wins, 1);
   assert.deepEqual(await page.evaluate(() => window.flights), []);
   assert.deepEqual(errors, []);

@@ -139,7 +139,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     } catch { saved = false; }
   }
 
-  const board = byId('tableau').closest('.game');
+  const board = byId('tableau').closest('.gc-solitaire-panel');
   const motion = GamesChestCardMotion.mount(board);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stockNode = () => board.querySelector('[data-action="draw"]');
@@ -522,11 +522,17 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     byId('redo').disabled = lost() || future.length === 0;
     const pileLabel = (label, count) => prefs.showCounts ? label + ' · ' + count : label;
     const count = state.goals.reduce((total, pile) => total + pile.length, 0);
-    byId("tableau").closest(".game").classList.toggle("game-won", finished);
+    board.classList.toggle("game-won", finished);
     if (!deferVictory) GameVictory(finished, victory, byId('tableau'));
     const blocked = isBlocked(finished);
     const gameStatus = lost() ? tr('Game lost.') : finished ? victory : blocked ? tr('No available moves.') : instructions;
-    byId('status').textContent = gameStatus + ' · ' + count + '/104';
+    const progress = byId('foundation-progress');
+    byId('foundation-label').textContent = foundationLabels[prefs.language] ?? foundationLabels.pl;
+    progress.value = count;
+    const tally = count + ' / ' + progress.max;
+    progress.setAttribute('aria-valuetext', tally);
+    byId('foundation-count').textContent = tally;
+    byId('turn-status').textContent = gameStatus;
     const endGame = byId('end-blocked-game');
     endGame.hidden = !blocked;
     endGame.querySelector('[data-gc-toolbar-label]').textContent = tr('End game');
@@ -794,7 +800,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       saved = false;
     }
     render();
-    if (saved) byId('status').focus();
+    if (saved) byId('turn-status').focus();
   };
   const renderHelp = GamesChestHelpDialog.mount(byId('help'), {
     opener: byId('help-button'),

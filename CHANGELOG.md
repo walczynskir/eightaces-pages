@@ -1,3 +1,8 @@
+## 1.29.0
+
+- Nad kartami widać liczbę kart na stosach docelowych i postęp do 104. Wskazówka ma stałe miejsce u dołu panelu.
+- W niskim widoku poziomym talia i stos odrzuconych kart są obok rzędów. W pionie pozostają pod nimi.
+
 ## 1.28.3
 
 - Karty wypełniają planszę wiersz po wierszu, od góry do dołu. Tempo rozdania pozostaje takie samo.
