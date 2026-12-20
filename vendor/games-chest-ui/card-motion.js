@@ -1,6 +1,6 @@
 // The caller commits the new state immediately. Only the flight layer is transient.
 globalThis.GamesChestCardMotion = (() => {
-  const duration = { move: 220, flip: 300, deal: 250, return: 170, undo: 210, redo: 210, finish: 230 };
+  const duration = { move: 220, flip: 300, deal: 280, return: 170, undo: 210, redo: 210, finish: 230 };
 
   // A newly exposed reserve card has no separate DOM node before the move.
   function captureBack(node, { secondary = false } = {}) {
@@ -90,8 +90,8 @@ globalThis.GamesChestCardMotion = (() => {
           start: from?.rect ? from : capture(from), end: capture(to), flip, under,
           target: to?.matches('.gc-playing-card') ? to : to?.querySelector('.gc-playing-card')
         }));
-        // Keep large opening deals under a second, even with multiple decks.
-        const dealStep = Math.min(44, 700 / Math.max(1, flights.length - 1));
+        // Seven cards in flight for a 40-card deal. Bound the wait for larger packs.
+        const dealStep = Math.min(40, 1600 / Math.max(1, flights.length - 1));
         let delay = 0;
         for (const [i, { start, end, flip, target, under }] of flights.entries()) {
           if (!start || !end || !(start.copy || end.copy)) continue;
@@ -132,8 +132,26 @@ globalThis.GamesChestCardMotion = (() => {
             transform: transform(t, t === .5 ? Math.max(0, lift) : 0), zIndex, visibility: 'visible'
           }));
           const timing = { duration: durationMs, delay, easing: 'cubic-bezier(.25,.55,.3,1)', fill: 'forwards' };
-          animations.push(flight.animate(frames, timing));
-          if (turn) {
+          const travel = flight.animate(frames, timing);
+          animations.push(travel);
+          if (mode === 'deal' && target) {
+            // Hand each card back as it lands, avoiding a whole-board repaint at the end.
+            travel.finished.then(() => {
+              if (current !== batch) return;
+              target.removeAttribute('data-gc-motion-pending');
+              hidden.delete(target);
+              flight.remove();
+            }, () => {});
+          }
+          if (turn && mode === 'deal') {
+            // Keep the paper opaque. Repeated edge-on flips expose the table in flashes.
+            const [back, face] = flight.children;
+            face.style.transform = 'none';
+            animations.push(
+              back.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0, offset: .94 }, { opacity: 0 }], timing),
+              face.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .8 }, { opacity: 1 }], timing)
+            );
+          } else if (turn) {
             for (const [k, side] of Array.from(flight.children).entries()) {
               const angle = k ? -180 : 0;
               // Explicitly switch sides at 90° for WebKit's separately composited indices.

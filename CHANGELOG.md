@@ -1,3 +1,7 @@
+## 1.28.2
+
+- Rozdanie trwa niecałe dwie sekundy. Karty płynnie odsłaniają się w locie. Dotknięcie planszy nadal pozwala od razu zacząć grę.
+
 ## 1.28.1
 
 - W pionie karty zachowują rozmiar po włączeniu pełnego ekranu. Na telefonie ⛶ wybiera poziom, jeśli urządzenie pozwala zablokować orientację. Wyjście zwalnia blokadę.

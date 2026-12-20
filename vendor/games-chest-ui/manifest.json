@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.98.0",
-  "revision": "eeee2b1d2d942e1cdce0e9018f8f964174570a8b",
+  "version": "0.99.2",
+  "revision": "f88e576b3df78affedbb881968c68c969097543a",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -92,7 +92,7 @@
     "statistics-reset.js": "f84d086506400336d59c16519ddab610a94b15e71a9763ce69bb74453deb9fd5",
     "tropics.webp": "ab7eb54cb48351db5cd60eb44213585beacb22bb9ca61daca11e06f8f843389b",
     "card-motion.css": "fe069e25b9d1c1b6c703bb0e4f98c9adb48329c49fde55a06d85abcd2ba29ff9",
-    "card-motion.js": "fc76d221ae53eff423bf90af4dcc393a6a0c8fda4dcfcbbb399e7fb3fa17b868",
+    "card-motion.js": "1aa8e8b8204050e8282b2a53b929bcdd4071c6e3d794064db021f61d0701832a",
     "card-stack.js": "7b23fd7d03982d5a42c8cc759ced3734857886b3e5fe032aeb1c09b6ec4369d4",
     "card-stack.css": "51b16055bddc7592169f950ee3873242f3e4f098e32f0755ce54657f5dce8e43",
     "solitaire-board.css": "4339dd1809aa9b1353ac6ff7ea74db188f5bdea718f5ded0c46bf59b635cd783",
@@ -107,7 +107,7 @@
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "664ea13680bf2cee35327d862855db61cbbcbe5b6a18af9533d238e35cbe9368",
     "game-page.js": "3a7037830d94c5a613f1eef10706054e82fbad53ed2c9e28f80486c14e3595e6",
-    "game-page.css": "9648dc299f3f016728dc4c392671be29685640de456f7aeb8e815c6d474ae1eb",
+    "game-page.css": "cefa645af6f93b0b2bf24f0ca0d569d2ffa6b513be110d45940febc6b4b839e0",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
     "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"
