@@ -140,12 +140,14 @@ button.stock-card:not(:disabled):focus-visible {
   transform: translate(6px, 6px);
 }
 
-body.table-only main.solitaire.gc-game-page__main {
-  /* Four card rows and the supply need five card heights. */
-  --fullscreen-non-card-height: 300px;
-  --card-space: calc(100dvh - var(--fullscreen-non-card-height)
-    - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
-  --card-width: min(var(--normal-card-width), max(23px, calc(var(--card-space) / 7)));
+@media (orientation: landscape) {
+  body.table-only main.solitaire.gc-game-page__main {
+    /* Four card rows and the supply need five card heights. */
+    --fullscreen-non-card-height: 300px;
+    --card-space: calc(100dvh - var(--fullscreen-non-card-height)
+      - max(4px, env(safe-area-inset-top)) - max(4px, env(safe-area-inset-bottom)));
+    --card-width: min(var(--normal-card-width), max(23px, calc(var(--card-space) / 7)));
+  }
 }
 .table-only .solitaire > .game {
   max-width: 760px;
@@ -227,17 +229,17 @@ body.table-only main.solitaire.gc-game-page__main {
   border-color: transparent;
   box-shadow: none;
 }
-/* Keep the full portrait board visible. */
+/* Use the same card size and index spacing in both portrait views. */
 @media (max-width: 600px) and (orientation: portrait) {
-  body:not(.table-only) .solitaire {
-    --card-width: clamp(27px, 5vw, 64px);
+  .solitaire {
+    --normal-card-width: clamp(27px, 5vw, 64px);
     --card-min-height: 44px;
     --portrait-card-spacing: 24px;
   }
-  body.large:not(.table-only) .solitaire {
+  body.large .solitaire {
     --portrait-card-spacing: 26px;
   }
-  body:not(.table-only) .solitaire-board {
+  .solitaire-board {
     --card-spacing: var(--portrait-card-spacing);
   }
 }

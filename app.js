@@ -953,7 +953,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   const display = bindGamePageFullscreen(document.body, {
     button: fullscreenButton,
     useNative: () => !expandOnly.checked,
-    lockLandscape: (_, native) => native,
+    lockLandscape: () => matchMedia('(any-pointer: coarse)').matches,
     onChange(open) {
       document.body.classList.toggle('table-only', open);
       render();

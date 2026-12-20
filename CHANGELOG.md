@@ -1,3 +1,7 @@
+## 1.28.1
+
+- W pionie karty zachowują rozmiar po włączeniu pełnego ekranu. Na telefonie ⛶ wybiera poziom, jeśli urządzenie pozwala zablokować orientację. Wyjście zwalnia blokadę.
+
 ## 1.28.0
 
 - Na obsługiwanych urządzeniach gra uruchomiona z ikony wykorzystuje cały ekran. Przyciskiem ⛶ przełączasz się między planszą a pełną stroną z motywami i stopką bez przerywania partii.

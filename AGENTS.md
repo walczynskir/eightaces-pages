@@ -87,3 +87,4 @@
 ## Pełny ekran PWA
 
 - Zachowaj `display: fullscreen` w manifeście oraz stałe id, start_url i scope. W `app.js` używaj `bindGamePageFullscreen` z modułu `game-page` od Games Chest UI 0.98.0. Zainstalowana gra otwiera pełną stronę. Przycisk ⛶ przełącza widok planszy bez wywoływania Fullscreen API. Sprawdź obrót z A+ i RTL, dostęp do nagłówka i „Autorów i licencji”, wznowienie partii, aktualizację i pracę offline.
+- Na urządzeniu dotykowym żądaj poziomu przez `lockLandscape`. Biblioteka zwalnia blokadę po wyjściu. Przy braku blokady używaj wspólnych wymiarów kart dla obu widoków pionowych. Ograniczenie rozmiaru według wysokości stosuj w poziomym pełnym ekranie.
