@@ -9,6 +9,12 @@
   pointer-events: none;
 }
 .gc-card-motion * { pointer-events: none; }
+.gc-card-motion [data-gc-secondary-back] {
+  --card-back-color: var(--card-back-other);
+}
+[data-theme="contrast"] .gc-card-motion [data-gc-secondary-back] {
+  --card-back-pattern: repeating-linear-gradient(-45deg, transparent 0 3px, #fff 3px 4px, transparent 4px 6px);
+}
 .gc-card-motion-slot {
   display: grid;
   place-items: center;

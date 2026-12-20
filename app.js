@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.97.0';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -636,6 +636,8 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
   };
   const newGameDialog = byId('confirm-new-game');
   const newGameControls = byId('new-game-controls');
+  const newGameRules = byId('new-game-rules');
+  const collapseNewGameRuleDescriptions = bindSettingsInfo(newGameRules);
   const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog, { sharedWindow: true });
   const updateNewGame = GamesChestNewGame.mount(newGameControls, {
     startId: 'new-game',
@@ -664,18 +666,24 @@ import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?
     }
     pendingNewGame = { id: session.id, showOptions };
     byId('new-game-save-error').hidden = true;
-    byId('new-game-rules').hidden = !showOptions;
+    newGameRules.hidden = !showOptions;
     if (showOptions) {
       const [sameSuit, recycle] = (solitaireStrings[prefs.language] ?? solitaireStrings.pl).slice(12, 14);
       const [kingLabel, kingNote] = solitaireKingOption[prefs.language] ?? solitaireKingOption.pl;
       const [sameNote, recycleNote] = solitaireOptionNotes[prefs.language] ?? solitaireOptionNotes.pl;
-      byId('new-game-rules-heading').textContent = (settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en).rules;
+      const labels = settingsDialogStrings[prefs.language] ?? settingsDialogStrings.en;
+      byId('new-game-rules-heading').textContent = labels.rules;
       byId('same-label').textContent = sameSuit;
       byId('recycle-label').textContent = recycle;
       byId('kingsOnly-label').textContent = kingLabel;
       byId('sameSuit-note').textContent = sameNote;
       byId('recycle-note').textContent = recycleNote;
       byId('kingsOnly-note').textContent = kingNote;
+      for (const button of newGameRules.querySelectorAll('.setting-info')) {
+        const label = button.closest('.setting-row').querySelector('.setting-name').textContent;
+        button.setAttribute('aria-label', labels.about + label);
+      }
+      collapseNewGameRuleDescriptions();
       for (const name of ruleNames) byId(name).checked = prefs[name];
     }
     byId('confirm-new-title').textContent = tr('Start a new game?');

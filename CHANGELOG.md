@@ -1,3 +1,7 @@
+## 1.27.0
+
+- W „Nowej grze” dotknij ⓘ obok reguły, by przeczytać jej opis. Dotknij ponownie, by go zwinąć. Opisy są zwinięte po każdym otwarciu okna.
+
 ## 1.26.1
 
 - Po dwukrotnym dotknięciu asa środkowe pola już nie migają. Obrys pustego miejsca pozostaje widoczny, aż karta do niego doleci.

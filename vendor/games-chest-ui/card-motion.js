@@ -2,6 +2,14 @@
 globalThis.GamesChestCardMotion = (() => {
   const duration = { move: 220, flip: 300, deal: 250, return: 170, undo: 210, redo: 210, finish: 230 };
 
+  // A newly exposed reserve card has no separate DOM node before the move.
+  function captureBack(node, { secondary = false } = {}) {
+    if (!node) return null;
+    const copy = GamesChestPlayingCard.face({}, 'back');
+    copy.toggleAttribute('data-gc-secondary-back', secondary);
+    return { rect: node.getBoundingClientRect(), copy };
+  }
+
   function capture(node) {
     if (!node) return null;
     const face = node.matches('.gc-playing-card') ? node : node.querySelector('.gc-playing-card');
@@ -9,7 +17,7 @@ globalThis.GamesChestCardMotion = (() => {
     const shell = face?.classList.contains('gc-pc-solitaire') && face.parentElement?.closest('.playing-card');
     const rect = (shell || face || node).getBoundingClientRect();
     if (!face && node.matches('.stock-card.has-stock')) {
-      return { rect, copy: GamesChestPlayingCard.face({}, 'back') };
+      return captureBack(node, { secondary: node.classList.contains('second-deck-back') });
     }
     if (!face && node.matches('.playing-card.empty, .gc-solitaire-empty')) {
       // Re-rendering replaces the empty slot before the card arrives. Keep its
@@ -64,10 +72,11 @@ globalThis.GamesChestCardMotion = (() => {
       return el;
     }
 
-    async function play(moves, mode = 'move') {
+    async function play(moves, mode = 'move', { durationMs = duration[mode] } = {}) {
       cancel();
       if (!active() || !moves.length) return;
       if (!Object.hasOwn(duration, mode)) throw new TypeError('Unknown card motion');
+      if (!Number.isFinite(durationMs) || durationMs < 0) throw new RangeError('Invalid flight duration');
       const layer = doc.createElement('div');
       layer.className = 'gc-card-motion';
       layer.dataset.motion = mode;
@@ -122,7 +131,7 @@ globalThis.GamesChestCardMotion = (() => {
           const frames = [0, .5, 1].map(t => ({
             transform: transform(t, t === .5 ? Math.max(0, lift) : 0), zIndex, visibility: 'visible'
           }));
-          const timing = { duration: duration[mode], delay, easing: 'cubic-bezier(.25,.55,.3,1)', fill: 'forwards' };
+          const timing = { duration: durationMs, delay, easing: 'cubic-bezier(.25,.55,.3,1)', fill: 'forwards' };
           animations.push(flight.animate(frames, timing));
           if (turn) {
             for (const [k, side] of Array.from(flight.children).entries()) {
@@ -154,7 +163,7 @@ globalThis.GamesChestCardMotion = (() => {
     listen(root, 'pointerdown');
     listen(root, 'keydown');
     return {
-      capture, play, cancel,
+      capture, captureBack, play, cancel,
       setEnabled(value) { enabled = !!value; if (!enabled) cancel(); },
       destroy() { cancel(); events.abort(); }
     };

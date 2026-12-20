@@ -324,27 +324,6 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
 #confirm-new-title { margin: 0; }
 #cancel-new { flex: none; min-inline-size: 44px; min-block-size: 44px; }
 
-.new-game-rules {
-  min-inline-size: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.new-game-rules legend { padding: 0; font-weight: 700; }
-.new-game-rules .gc-new-game-dialog__option {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: .55em;
-  box-sizing: border-box;
-  min-block-size: 44px;
-  margin-block-start: .45em;
-  padding: .5em .65em;
-  overflow-wrap: anywhere;
-}
-.new-game-rules input { margin: .2em 0 0; accent-color: var(--gc-dialog-button-primary); }
-.new-game-rules small { display: block; margin-block-start: .2em; }
-
 .win-rate {
   border-block-start: 1px solid var(--control-line);
   padding-block-start: .8em;

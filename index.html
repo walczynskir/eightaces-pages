@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.7.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=0.96.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/solitaire-board.css?v=0.91.0">
-<link rel="stylesheet" href="pasjans.css?v=1.25.0">
+<link rel="stylesheet" href="pasjans.css?v=1.27.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -90,7 +90,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.26.1</span>
+    <span id="footer-version" translate="no">v1.27.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -127,21 +127,41 @@
       <p id="confirm-repeat-description" data-gc-dialog-description translate="no" hidden></p>
       <p id="confirm-new-description" data-gc-dialog-warning translate="no" hidden></p>
       <p id="new-game-save-error" role="alert" translate="no" hidden></p>
-      <fieldset id="new-game-rules" class="new-game-rules" translate="no" hidden>
-        <legend id="new-game-rules-heading"></legend>
-        <label class="gc-new-game-dialog__option">
-          <input type="checkbox" id="sameSuit" aria-labelledby="same-label" aria-describedby="sameSuit-note">
-          <span><span id="same-label"></span><small id="sameSuit-note"></small></span>
-        </label>
-        <label class="gc-new-game-dialog__option">
-          <input type="checkbox" id="recycle" aria-labelledby="recycle-label" aria-describedby="recycle-note">
-          <span><span id="recycle-label"></span><small id="recycle-note"></small></span>
-        </label>
-        <label class="gc-new-game-dialog__option">
-          <input type="checkbox" id="kingsOnly" aria-labelledby="kingsOnly-label" aria-describedby="kingsOnly-note">
-          <span><span id="kingsOnly-label"></span><small id="kingsOnly-note"></small></span>
-        </label>
-      </fieldset>
+      <div id="new-game-rules" class="shared-settings" translate="no" hidden>
+        <fieldset class="settings-section">
+          <legend id="new-game-rules-heading"></legend>
+          <div class="setting-item">
+            <div class="setting-row">
+              <label>
+                <input type="checkbox" id="sameSuit">
+                <span class="setting-caption setting-name" id="same-label"></span>
+              </label>
+              <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="sameSuit-note">ⓘ</button>
+            </div>
+            <p class="setting-description" id="sameSuit-note" hidden></p>
+          </div>
+          <div class="setting-item">
+            <div class="setting-row">
+              <label>
+                <input type="checkbox" id="recycle">
+                <span class="setting-caption setting-name" id="recycle-label"></span>
+              </label>
+              <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="recycle-note">ⓘ</button>
+            </div>
+            <p class="setting-description" id="recycle-note" hidden></p>
+          </div>
+          <div class="setting-item">
+            <div class="setting-row">
+              <label>
+                <input type="checkbox" id="kingsOnly">
+                <span class="setting-caption setting-name" id="kingsOnly-label"></span>
+              </label>
+              <button class="setting-info gc-dialog-button" type="button" aria-expanded="false" aria-controls="kingsOnly-note">ⓘ</button>
+            </div>
+            <p class="setting-description" id="kingsOnly-note" hidden></p>
+          </div>
+        </fieldset>
+      </div>
     </div>
     <div class="gc-new-game-dialog__footer">
       <div class="gc-new-game-dialog__actions">
@@ -244,7 +264,7 @@
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.22.4"></script>
 <script src="vendor/games-chest-ui/card-motion.js?v=0.96.2"></script>
 <script src="vendor/games-chest-ui/card-stack.js?v=0.96.2"></script>
-<script type="module" src="app.js?v=1.26.0"></script>
+<script type="module" src="app.js?v=1.27.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));
