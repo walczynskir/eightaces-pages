@@ -52,6 +52,7 @@
   gap: clamp(4px, 1.3vmin, 12px);
 }
 .gc-solitaire-panel__felt {
+  --gc-solitaire-gap: clamp(3px, 2.7cqh, 15px);
   grid-row: 2;
   min-inline-size: 0;
   min-block-size: 0;
@@ -62,12 +63,27 @@
   padding: clamp(11px, 3vmin, 22px);
   border-radius: clamp(16px, 5vmin, 38px);
 }
-/* Resolve the card width before entering the smaller query containers of
-   individual rows. Four rows share the space left by the two reserve piles. */
+/* Resolve the same length against the felt for both siblings, before
+   entering the smaller query containers of the board and its rows. */
 @property --gc-solitaire-width {
   syntax: "<length>";
   inherits: true;
   initial-value: 32px;
+}
+/* Four rows at 7/5. A deck below them adds one card height plus
+   the divider, the stock's 6px offset and the deck padding. */
+.gc-solitaire-panel__felt:has(> .gc-solitaire-panel__deck:not([hidden])) {
+  --gc-deck-space: clamp(6px, 2cqh, 14px);
+  --gc-solitaire-gap: clamp(3px, 4.5cqh, 26px);
+  --gc-deck-extra: calc(2 * var(--gc-deck-space) + 10px);
+  --gc-solitaire-rows: 5;
+}
+.gc-solitaire-panel .solitaire-board,
+.gc-solitaire-panel__deck {
+  --gc-solitaire-width: min(var(--gc-solitaire-card-max, 76px), 14.5cqw,
+    (100cqh - var(--gc-deck-extra, 0px) - 3 * var(--gc-solitaire-gap) - 2px)
+    / (1.4 * var(--gc-solitaire-rows, 4)));
+  --card-width: var(--gc-solitaire-width);
 }
 .gc-solitaire-panel .solitaire-board {
   container-type: size;
@@ -77,23 +93,20 @@
   align-items: center;
 }
 .gc-solitaire-panel .solitaire-board > :is(.card-rows, .goals) {
-  --gap: clamp(3px, 2.7cqh, 15px);
-  --gc-solitaire-width: min(var(--gc-solitaire-card-max, 76px), 14.5cqw, (100cqh - 3 * var(--gap) - 2px) / 5.6);
-  --card-width: var(--gc-solitaire-width);
   --card-spacing: var(--gc-solitaire-spacing, calc(.62 * var(--card-width)));
   display: grid;
-  row-gap: var(--gap);
+  row-gap: var(--gc-solitaire-gap);
 }
 .gc-solitaire-panel .solitaire-board > .goals {
   grid-template-columns: repeat(2, var(--card-width));
   column-gap: clamp(3px, 1.3cqw, 10px);
 }
-.gc-solitaire-panel__felt:has(.gc-solitaire-panel__deck:not([hidden])) .solitaire-board > :is(.card-rows, .goals) {
-  --gap: clamp(3px, 4.5cqh, 26px);
-}
 @media (orientation: portrait) {
+  .gc-solitaire-panel__felt:has(> .gc-solitaire-panel__deck:not([hidden])) {
+    --gc-solitaire-gap: 4px;
+  }
   .gc-solitaire-panel__felt:has(.gc-solitaire-panel__deck:not([hidden])) .solitaire-board > :is(.card-rows, .goals) {
-    --gap: clamp(4px, (100cqh - 5.6 * var(--gc-solitaire-card-max, 76px)) / 5, 68px);
+    --gc-solitaire-gap: clamp(4px, (100cqh - 5.6 * var(--gc-solitaire-card-max, 76px)) / 5, 68px);
   }
 }
 .gc-solitaire-panel__seat {
@@ -163,15 +176,29 @@
   box-shadow: 0 1px 3px #0005;
 }
 .gc-solitaire-panel__deck {
-  --card-width: min(15cqw, 10cqh, var(--gc-solitaire-card-max, 64px));
+  --gc-draw-width: min(15cqw, 10cqh, var(--gc-solitaire-card-max, 64px));
   display: flex;
   justify-content: center;
   gap: clamp(10px, 5cqw, 2rem);
-  padding-block: clamp(6px, 2cqh, 14px) 3px;
+  padding-block: var(--gc-deck-space) 3px;
   border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-  margin-block-start: clamp(6px, 2cqh, 14px);
+  margin-block-start: var(--gc-deck-space);
 }
 .gc-solitaire-panel__deck .supply-slot { display: flex; align-items: center; gap: 6px; }
+/* Keep the original draw target (at least 44 px) outside the card box.
+   The box itself is also the origin of card-motion flights. */
+.gc-solitaire-panel__deck button.stock-card {
+  position: relative;
+  overflow: visible;
+}
+.gc-solitaire-panel__deck button.stock-card:enabled::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: max(44px, var(--gc-draw-width));
+  height: max(44px, 1.4 * var(--gc-draw-width));
+}
 .gc-solitaire-panel__deck .supply-count { min-inline-size: 2em; text-align: center; }
 @media (max-width: 355px) {
   .gc-solitaire-panel__seat div > .caption { padding-inline: 2px; font-size: .72em; }
@@ -198,14 +225,18 @@
   .gc-solitaire-panel__seat .count { font-size: .68em; }
 
   .gc-solitaire-panel__seat div > .caption { font-size: .73em; padding: 0 2px; }
-  .gc-solitaire-panel__felt:has(.gc-solitaire-panel__deck:not([hidden])) {
+  .gc-solitaire-panel__felt:has(> .gc-solitaire-panel__deck:not([hidden])) {
     grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+    --gc-solitaire-gap: clamp(2px, (100cqh - 140px) / 6, 12px);
+    --gc-deck-extra: 0px;
+    --gc-solitaire-rows: 4;
   }
-  .gc-solitaire-panel__felt:has(.gc-solitaire-panel__deck:not([hidden])) .solitaire-board > :is(.card-rows, .goals) {
-    --gap: clamp(2px, (100cqh - 140px) / 6, 12px);
+  /* Reserve the touch area so it cannot reach the waste pile. */
+  .gc-solitaire-panel__deck .supply-slot {
+    min-block-size: max(44px, 1.4 * var(--gc-draw-width));
   }
   .gc-solitaire-panel__deck {
-    --card-width: min(11cqw, 22cqh, var(--gc-solitaire-card-max, 60px));
+    --gc-draw-width: min(11cqw, 22cqh, var(--gc-solitaire-card-max, 60px));
     flex-direction: column;
     padding: 0;
     padding-inline-start: 12px;

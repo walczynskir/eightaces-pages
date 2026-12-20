@@ -81,6 +81,8 @@ async function check(language) {
     await page.mouse.up();
   }
   async function load(scene = 'rows') {
+    // Don't abort the catalog icon requests in WebKit when replacing a fixture.
+    await page.waitForLoadState('networkidle');
     await page.evaluate(({ language, scene }) => {
       const rows = [[11, 23, 9], [77], [], [], [101], [91], [59], [61]];
       const goals = Array.from({ length: 8 }, () => []);
@@ -102,8 +104,17 @@ async function check(language) {
     }, { language, scene });
     await page.reload();
     await el('[data-card="rows0"]').waitFor();
+    if (scene === 'finish') await page.waitForLoadState('networkidle');
     assert.equal(await el('html').getAttribute('dir'), language === 'ar' ? 'rtl' : 'ltr');
     assert.ok(await el('body.large').count());
+  }
+  async function drawFromEdge() {
+    const draw = el('[data-action="draw"]');
+    await draw.scrollIntoViewIfNeeded();
+    const box = await draw.boundingBox();
+    assert.ok(box.width < 40);
+    // Tap just outside the painted card but inside the shared hit area.
+    await page.touchscreen.tap(box.x + box.width / 2 - 20, box.y + box.height / 2);
   }
   async function checkPanel(count) {
     assert.equal(await el('#foundation-count').textContent(), count + ' / 104');
@@ -118,7 +129,7 @@ async function check(language) {
   await load();
   await checkPanel(0);
   const portraitCard = await el('.goals .playing-card').first().boundingBox();
-  await el('[data-action="draw"]').tap();
+  await drawFromEdge();
   assert.ok((await flight('flip', 1)).back);
   await el('[data-card="waste"]').tap();
   await flight('move', 1);
@@ -136,6 +147,13 @@ async function check(language) {
   const side = await el('#supply').boundingBox();
   const field = await el('#tableau').boundingBox();
   assert.ok(side.x >= field.x + field.width || side.x + side.width <= field.x);
+  await drawFromEdge();
+  await flight('flip', 1);
+  assert.equal((await saved()).state.drawn.length, 1);
+  await el('#undo').tap();
+  await flight('undo', 1);
+  await settled();
+  assert.equal((await saved()).state.drawn.length, 0);
   await el('[data-card="rows0-3"]').press('Enter');
   await el('[data-card="rows1"].legal').waitFor();
   await el('[data-card="rows1"]').press('Enter');

@@ -1,3 +1,7 @@
+## 1.29.1
+
+- Karty w talii i na stosie odrzuconych mają taki sam rozmiar jak karty w rzędach. Dobieranie działa także tuż obok krawędzi talii.
+
 ## 1.29.0
 
 - Nad kartami widać liczbę kart na stosach docelowych i postęp do 104. Wskazówka ma stałe miejsce u dołu panelu.
