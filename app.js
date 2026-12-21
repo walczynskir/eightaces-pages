@@ -1,5 +1,5 @@
 import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=0.98.0';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.105.0';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.109.1';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -62,7 +62,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.22.18`, label),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.31.1`, label),
       choose: applyTheme
     });
   }

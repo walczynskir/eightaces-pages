@@ -1,3 +1,8 @@
+## 1.31.1
+
+- Duże odkryte karty mają indeksy w rogach, oczka i ilustracje figur. Małe i częściowo przykryte karty zachowują czytelne oznaczenia.
+- Na szerokim, niskim ekranie talia i stos odrzuconych mogą przejść na bok, zgodnie ze stroną wybraną w Ustawieniach.
+
 ## 1.31.0
 
 - W Ustawieniach widać od razu, po której stronie stołu w poziomie znajdą się talia i stos odrzuconych.

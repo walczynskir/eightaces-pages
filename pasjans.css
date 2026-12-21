@@ -6,12 +6,19 @@
   --gc-page-fullscreen-rows: auto minmax(0, 1fr);
 }
 .solitaire > .gc-solitaire-panel {
-  --gc-solitaire-card-max: clamp(27px, 5vw, 64px);
-  --gc-solitaire-spacing: 23px;
   inline-size: 100%;
+}
+@media (width < 760px), (height < 640px) {
+  .solitaire > .gc-solitaire-panel {
+    --gc-solitaire-card-max: clamp(27px, 5vw, 64px);
+    --gc-solitaire-spacing: 23px;
+  }
 }
 body:not(.table-only) .solitaire > .gc-solitaire-panel {
   block-size: clamp(430px, 62vw, 710px);
+}
+@media (min-width: 760px) and (min-height: 640px) {
+  body:not(.table-only) .solitaire > .gc-solitaire-panel { block-size: clamp(710px, 90dvh, 850px); }
 }
 @media (orientation: portrait) and (max-width: 600px) {
   .solitaire > .gc-solitaire-panel {
@@ -147,7 +154,7 @@ button.stock-card:not(:disabled):focus-visible {
   flex-wrap: wrap;
   margin-inline-start: 0;
 }
-@media (min-width: 850px) and (min-height: 560px) and (pointer: fine) {
+@media (min-width: 850px) and (min-height: 560px) and (pointer: fine), (min-width: 1024px) and (min-height: 640px) {
   .table-only .solitaire > .gc-solitaire-panel { max-width: 1032px; }
   .solitaire > .gc-solitaire-panel { --gc-solitaire-spacing: 36px; }
 }
@@ -215,7 +222,7 @@ body.table-only main.solitaire.gc-game-page__main > .game-toolbar { margin-block
     padding-block: 0;
   }
 }
-@media (min-width: 850px) and (min-height: 560px) and (pointer: fine) {
+@media (min-width: 850px) and (min-height: 560px) and (pointer: fine), (min-width: 1024px) and (min-height: 640px) {
   .table-only .solitaire > .game-toolbar { max-width: 1032px; }
 }
 

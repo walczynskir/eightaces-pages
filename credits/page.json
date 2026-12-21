@@ -3,5 +3,7 @@
   "preferences": {
     "source": "pasjans.v1 prefs"
   },
-  "sharedResources": []
+  "sharedResources": [
+    "court-cards"
+  ]
 }

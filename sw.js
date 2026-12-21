@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.31.0';
+const cacheName = cachePrefix + '1.31.1';
 const scope = self.registration.scope;
 const assetNames = [
 
@@ -24,6 +24,18 @@ const assetNames = [
   "vendor/games-chest-ui/contrast-control.css",
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/court/jack-clubs.svg",
+  "vendor/games-chest-ui/court/jack-diamonds.svg",
+  "vendor/games-chest-ui/court/jack-hearts.svg",
+  "vendor/games-chest-ui/court/jack-spades.svg",
+  "vendor/games-chest-ui/court/king-clubs.svg",
+  "vendor/games-chest-ui/court/king-diamonds.svg",
+  "vendor/games-chest-ui/court/king-hearts.svg",
+  "vendor/games-chest-ui/court/king-spades.svg",
+  "vendor/games-chest-ui/court/queen-clubs.svg",
+  "vendor/games-chest-ui/court/queen-diamonds.svg",
+  "vendor/games-chest-ui/court/queen-hearts.svg",
+  "vendor/games-chest-ui/court/queen-spades.svg",
   "vendor/games-chest-ui/credits-notices.js",
   "vendor/games-chest-ui/credits-page.css",
   "vendor/games-chest-ui/credits-page.js",
