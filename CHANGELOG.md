@@ -1,3 +1,8 @@
+## 1.31.0
+
+- W Ustawieniach widać od razu, po której stronie stołu w poziomie znajdą się talia i stos odrzuconych.
+- Wybór „Po lewej” lub „Po prawej” zastępuje listę z opcją „Domyślnie”. Wybrana strona pozostaje bez zmian po przełączeniu języka.
+
 ## 1.30.0
 
 - W Ustawieniach możesz wybrać, po której stronie w poziomie wyświetlą się talia i stos odrzuconych.
