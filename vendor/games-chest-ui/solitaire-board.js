@@ -86,10 +86,18 @@
   function playerPiles(container, name, piles) {
     const heading = node('h2');
     heading.append(node('span', 'gc-player-name', name));
-    container.replaceChildren(heading, ...piles.map(({ element, caption, covered }) => {
+    container.replaceChildren(heading, ...piles.map(({ element, caption, covered, count }) => {
       const wrapper = node('div');
-      wrapper.append(element, node('span', '', caption));
-      if (covered) wrapper.append(covered);
+      wrapper.append(element, node('span', 'caption', caption));
+      if (count != null) {
+        const badge = node('span', 'count', count);
+        badge.setAttribute('aria-hidden', 'true');
+        wrapper.append(badge);
+      }
+      if (covered) {
+        covered.classList.add('gc-pile-preview');
+        wrapper.append(covered);
+      }
       return wrapper;
     }));
   }

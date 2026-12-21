@@ -89,3 +89,5 @@
 
 - Zachowaj `display: fullscreen` w manifeście oraz stałe id, start_url i scope. W `app.js` używaj `bindGamePageFullscreen` z modułu `game-page` od Games Chest UI 0.98.0. Zainstalowana gra otwiera pełną stronę. Przycisk ⛶ przełącza widok planszy bez wywoływania Fullscreen API. Sprawdź obrót z A+ i RTL, dostęp do nagłówka i „Autorów i licencji”, wznowienie partii, aktualizację i pracę offline.
 - Na urządzeniu dotykowym żądaj poziomu przez `lockLandscape`. Biblioteka zwalnia blokadę po wyjściu. Przy braku blokady używaj wspólnych wymiarów kart dla obu widoków pionowych. Ograniczenie rozmiaru według wysokości stosuj w poziomym pełnym ekranie.
+
+- Od Games Chest UI 0.104.0 pole „Sterowanie w poziomie” montuj przez `<div data-gc-settings-side></div>` w Ustawieniach. Po lewej i po prawej oznaczają fizyczną stronę obsługi także w RTL. Domyślnie zachowaj dotychczasowe rozmieszczenie. Ustawienie pozostaje na urządzeniu w obrębie gry. Sprawdź zmianę stron i obrót z A+ przez `npm run check:ui`. W poziomym układzie bocznym `solitaire-panel` przenosi razem talię i stos odrzuconych.
