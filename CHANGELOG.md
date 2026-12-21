@@ -1,3 +1,7 @@
+## 1.30.0
+
+- W Ustawieniach możesz wybrać, po której stronie w poziomie wyświetlą się talia i stos odrzuconych.
+
 ## 1.29.1
 
 - Karty w talii i na stosie odrzuconych mają taki sam rozmiar jak karty w rzędach. Dobieranie działa także tuż obok krawędzi talii.
