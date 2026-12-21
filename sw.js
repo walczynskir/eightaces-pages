@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.31.1';
+const cacheName = cachePrefix + '1.31.2';
 const scope = self.registration.scope;
 const assetNames = [
 
@@ -83,6 +83,7 @@ const assetNames = [
   "vendor/games-chest-ui/progress-overview.css",
   "vendor/games-chest-ui/progress-overview.js",
   "vendor/games-chest-ui/progress-summary.css",
+  "vendor/games-chest-ui/pwa-manifest.js",
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",
   "vendor/games-chest-ui/shared-palettes.css",
@@ -150,7 +151,11 @@ self.addEventListener('message', event => {
   if (event.data === 'game-update-version') event.ports[0]?.postMessage(cacheName.slice(cachePrefix.length));
 });
 
+importScripts('./vendor/games-chest-ui/pwa-manifest.js');
+const handleManifest = self.createGameManifestHandler(cacheName, assetNames);
+
 self.addEventListener('fetch', event => {
+  if (handleManifest(event)) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.href === new URL('version.json?check-update=1', scope).href) return;

@@ -357,8 +357,17 @@
     .gc-solitaire-panel__seat div > .caption { font-size: .9em; padding: 0 2px; }
   }
 }
-/* Let the deck share the width on short laptop screens as well. */
-@container gc-solitaire-play (max-height: 480px) or ((min-width: 900px) and (max-height: 680px)) {
+/* Only the four-row board can switch its deck to the side on laptops.
+   Custom layouts share that placement only in short landscape viewports. */
+.gc-solitaire-panel__play:has(.solitaire-board) {
+  container-name: gc-solitaire-play gc-solitaire-deck;
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .gc-solitaire-panel__play {
+    container-name: gc-solitaire-play gc-solitaire-deck;
+  }
+}
+@container gc-solitaire-deck (max-height: 480px) or ((min-width: 900px) and (max-height: 680px)) {
   :where(body:not([data-gc-page-orientation="portrait"])) {
     .gc-solitaire-panel__felt:has(> .gc-solitaire-panel__deck:not([hidden])) {
       grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
@@ -598,7 +607,7 @@
   & > .gc-solitaire-panel__actions,
   & > .gc-solitaire-panel__aux { grid-column: 1; }
 }
-@container gc-solitaire-play (max-height: 480px) or ((min-width: 900px) and (max-height: 680px)) {
+@container gc-solitaire-deck (max-height: 480px) or ((min-width: 900px) and (max-height: 680px)) {
   :root:is([data-gc-landscape-controls="left"]:dir(ltr), [data-gc-landscape-controls="right"]:dir(rtl)) :where(body:not([data-gc-page-orientation="portrait"]))
     .gc-solitaire-panel__felt:has(> .gc-solitaire-panel__deck:not([hidden])) {
     grid-template-columns: auto minmax(0, 1fr);

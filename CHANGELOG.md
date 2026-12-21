@@ -1,3 +1,7 @@
+## 1.31.2
+
+- Gra sprawdza manifest instalacji w sieci. Bez dostępu do sieci korzysta z ostatniej poprawnej kopii.
+
 ## 1.31.1
 
 - Duże odkryte karty mają indeksy w rogach, oczka i ilustracje figur. Małe i częściowo przykryte karty zachowują czytelne oznaczenia.
