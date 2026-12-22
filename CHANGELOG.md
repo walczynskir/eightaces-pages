@@ -1,3 +1,7 @@
+## 1.34.2
+
+- Podczas przeciągania palcem pierwszeństwo ma dozwolone miejsce, które najmocniej przykrywasz kartą. Przy przenoszeniu ciągu liczy się pierwsza karta. Złota ramka wskazuje miejsce odłożenia.
+
 ## 1.34.1
 
 - Wynik wszystkich rozliczonych partii ma podpis „Łączny odsetek wygranych”.

@@ -335,7 +335,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   }
 
   const stack = GamesChestCardStack.mount(board, {
-    key: refKey, motion,
+    key: refKey, motion, touchTarget: 'card',
     canDrop: (from, to) => dropPlan(from, to).length > 0,
     onSelect(next) {
       if (lost() || engine.won(state) || state.drawn.length) return;

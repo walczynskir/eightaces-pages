@@ -2,7 +2,8 @@
 globalThis.GamesChestCardStack = (() => {
   const dragThreshold = 6;
 
-  function mount(root, { key, onSelect, onMove, canDrop, onDoubleTap, motion, doubleTapMs = 400 }) {
+  function mount(root, { key, onSelect, onMove, canDrop, onDoubleTap, motion, doubleTapMs = 400,
+    touchTarget = 'pointer' }) {
     const bindings = new WeakMap();
     const events = new AbortController();
     const doc = root.ownerDocument;
@@ -120,6 +121,8 @@ globalThis.GamesChestCardStack = (() => {
       }
       // A fingertip and a card can otherwise hide the entire destination.
       const bounds = g.button.getBoundingClientRect();
+      g.width = bounds.width;
+      g.height = bounds.height;
       g.maxLift = g.touch ? Math.min(44, bounds.height * .65) : 0;
       g.centerX = bounds.left + bounds.width / 2 - g.x;
       g.centerY = bounds.top + bounds.height / 2 - g.y;
@@ -142,10 +145,15 @@ globalThis.GamesChestCardStack = (() => {
       return true;
     }
 
+    // Only a marked pile shares one destination. Adjacent foundations and
+    // player piles followed by a caption are independent controls.
+    function destination(node) {
+      const pile = node?.closest('[data-gc-stack-pile]');
+      return control(pile ? pile.lastElementChild : node);
+    }
+
     function targetAt(x, y) {
-      const hit = doc.elementFromPoint(x, y);
-      const pile = hit?.closest('[data-gc-stack-pile]');
-      return control(pile ? pile.lastElementChild : hit);
+      return destination(doc.elementFromPoint(x, y));
     }
 
     // Ease away from the grip with distance, never moving on a stationary finger.
@@ -155,6 +163,26 @@ globalThis.GamesChestCardStack = (() => {
       const distance = Math.hypot(event.clientX - g.x, event.clientY - g.y);
       const t = Math.min(1, Math.max(0, distance - dragThreshold) / (2 * g.maxLift));
       return g.maxLift * t * t * (3 - 2 * t);
+    }
+
+    // On stacked rows the fingertip can already be in the next pile, even
+    // while the lifted card still covers the playable face in the first row.
+    function coveredTarget(g, cx, cy, accepts) {
+      const left = cx - g.width / 2, top = cy - g.height / 2;
+      let best = null;
+      // Ignore incidental contact at a corner or a narrow sliver of an edge.
+      let area = g.width * g.height / 4;
+      for (const button of root.querySelectorAll('[data-gc-stack-card]')) {
+        if (destination(button) !== button || g.cards.includes(button)) continue;
+        const r = button.getBoundingClientRect();
+        const w = Math.min(left + g.width, r.right) - Math.max(left, r.left);
+        const h = Math.min(top + g.height, r.bottom) - Math.max(top, r.top);
+        if (w > 0 && h > 0 && w * h > area && accepts(button)) {
+          best = button;
+          area = w * h;
+        }
+      }
+      return best;
     }
 
     // Resolve the final pointerup coordinates too, even without a last pointermove.
@@ -174,12 +202,17 @@ globalThis.GamesChestCardStack = (() => {
         if (!checks.has(entry)) checks.set(entry, canDrop(g.entry.ref, entry.ref));
         return checks.get(entry);
       };
-      if (accepts(direct)) return direct;
+      const cx = x + g.centerX, cy = y + g.centerY;
+      const preferCard = canDrop && g.touch && touchTarget === 'card';
+      if (preferCard) {
+        const covered = coveredTarget(g, cx, cy, accepts);
+        if (covered) return covered;
+      } else if (accepts(direct)) return direct;
       if (canDrop) {
-        const visible = targetAt(x + g.centerX, y + g.centerY);
+        const visible = targetAt(cx, cy);
         if (accepts(visible)) return visible;
       }
-      return null;
+      return preferCard && accepts(direct) ? direct : null;
     }
 
     function move(event) {
