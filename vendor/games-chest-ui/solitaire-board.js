@@ -54,7 +54,10 @@
       row.append(draw(pile.at(-1), { group: 'rows', index }, false));
       (index < halfway ? left : right).append(row);
     });
-    goals.forEach((pile, index) => center.append(draw(pile.at(-1), { group: 'goals', index }, false)));
+    goals.forEach((pile, index) => {
+      const top = draw(pile.at(-1), { group: 'goals', index }, false);
+      center.append(GamesChestPlayingCard.setPileSize(top, pile.length));
+    });
     container.style.setProperty('--max-covered-count', Math.max(1, ...rows.map(pile => pile.length - 1)));
     container.replaceChildren(left, center, right);
   }
@@ -68,7 +71,7 @@
 
   function stockPile(element, { count, revealed }) {
     const pile = node('div', 'stock-pile');
-    pile.classList.toggle('single-stock-card', count === 1);
+    GamesChestPlayingCard.setPileSize(revealed ? pile : element, count);
     pile.classList.toggle('revealed-on-stock', revealed && count > 0);
     pile.append(element);
     return pile;
@@ -77,9 +80,10 @@
   function supply(container, piles, showCounts) {
     container.replaceChildren(...piles.map(({ element, count }) => {
       const slot = node('div', 'supply-slot');
+      if (!element.classList.contains('stock-pile')) GamesChestPlayingCard.setPileSize(element, count);
       slot.append(element);
       if (showCounts) {
-        const badge = node('span', 'supply-count', count);
+        const badge = node('span', 'supply-count gc-pile-count', count);
         badge.setAttribute('aria-hidden', 'true');
         slot.append(badge);
       }
@@ -90,11 +94,12 @@
   function playerPiles(container, name, piles) {
     const heading = node('h2');
     heading.append(node('span', 'gc-player-name', name));
-    container.replaceChildren(heading, ...piles.map(({ element, caption, covered, count, stockBelow }) => {
+    container.replaceChildren(heading, ...piles.map(({ element, caption, covered, count, size = count, stockBelow }) => {
       const wrapper = node('div');
+      GamesChestPlayingCard.setPileSize(element, size);
       wrapper.append(element, node('span', 'caption', caption));
       if (count != null) {
-        const badge = node('span', 'count', count);
+        const badge = node('span', 'count gc-pile-count', count);
         badge.setAttribute('aria-hidden', 'true');
         wrapper.append(badge);
       }
@@ -106,7 +111,7 @@
       if (stockBelow?.count > 0) {
         const back = stockFace(node('span'), { available: true, secondary: stockBelow.secondary });
         back.classList.add('gc-stock-under');
-        back.classList.toggle('single-stock-card', stockBelow.count === 1);
+        GamesChestPlayingCard.setPileSize(back, stockBelow.count);
         back.setAttribute('aria-hidden', 'true');
         wrapper.append(back);
       }

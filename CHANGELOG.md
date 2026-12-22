@@ -1,3 +1,7 @@
+## 1.33.0
+
+- Stosy pokazują grubość zależną od liczby kart. Puste pola mają wspólną przerywaną krawędź. Liczniki talii i stosu odrzuconych mają wspólny styl. Ukrycie liczb zachowuje grubość stosów.
+
 ## 1.32.0
 
 - Wybrane karty wyróżnia wspólna ramka i cień. Przerywana ramka oznacza możliwe miejsce odłożenia, a mocna ciągła ramka wskazuje cel przeciągania. Oznaczenia działają też w wysokim kontraście.

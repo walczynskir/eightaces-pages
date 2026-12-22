@@ -71,7 +71,7 @@ body:not(.table-only) .solitaire > .gc-solitaire-panel {
   min-height: 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--gc-card-radius);
   background: var(--paper);
   color: var(--ink);
   font-weight: 700;
@@ -80,12 +80,7 @@ body:not(.table-only) .solitaire > .gc-solitaire-panel {
 }
 
 .solitaire-board button.playing-card:disabled { opacity: 1; }
-button.playing-card.empty { background: transparent; border-style: dashed; }
 button.playing-card:where(:not([data-gc-stack-card])):focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
-.table-surface button:is(.playing-card.empty, .stock-card:not(.has-stock)):not(.tile) {
-  color: var(--gc-theme-panel-ink);
-  border-color: color-mix(in srgb, var(--gc-theme-panel-line) 60%, white);
-}
 .gc-solitaire-panel .table-surface button.playing-card:where(:not([data-gc-stack-card])):focus-visible {
   outline-color: #fff4bd;
   outline-offset: 2px;
@@ -96,38 +91,9 @@ button.playing-card:where(:not([data-gc-stack-card])):focus-visible { outline: 3
 }
 body.large .playing-card { font-size: 1.05rem; }
 .brand-logo { width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; border-radius: 8px; }
-button.stock-card:not(.tile) {
-  position: relative;
-  border: 1px dashed var(--line);
-  background: transparent;
-}
-button.stock-card.has-stock:not(.tile),
-.stock-pile.revealed-on-stock::before {
-  border: 2px solid var(--paper);
-  outline: 1px solid var(--card-back-edge);
-  background: var(--card-back-pattern) var(--card-back-color);
-  box-shadow: 2px 2px var(--paper), 3px 3px var(--card-back-edge), 4px 4px var(--paper), 5px 5px var(--card-back-edge);
-}
 button.stock-card:not(:disabled):focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
-}
-
-.stock-pile {
-  position: relative;
-  display: grid;
-  padding: 0 6px 6px 0;
-}
-.stock-pile.revealed-on-stock::before {
-  content: "";
-  position: absolute;
-  inset: 0 6px 6px 0;
-  border-radius: 5px;
-  pointer-events: none;
-}
-.stock-pile.revealed-on-stock > button {
-  position: relative;
-  transform: translate(6px, 6px);
 }
 
 .table-only .solitaire > .gc-solitaire-panel {
@@ -167,11 +133,6 @@ button.stock-card:not(:disabled):focus-visible {
 .solitaire .playing-card:not(.empty):where(:not(.stock-card):not(.selected)) {
   background-color: color-mix(in srgb, var(--paper) 88%, var(--wash));
 }
-.solitaire .stock-pile.single-stock-card button.stock-card.has-stock:not(.tile),
-.solitaire .stock-pile.single-stock-card.revealed-on-stock::before {
-  box-shadow: none;
-}
-
 /* One row, with history actions next to the other secondary controls. */
 .solitaire > .game-toolbar {
   flex-wrap: nowrap;

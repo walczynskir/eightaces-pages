@@ -34,3 +34,31 @@
 .reserve-faces .gc-pc-mark { flex-direction: row; }
 .reserve-faces .gc-pc-mark b { font-size: min(44cqw, 88cqh); }
 .reserve-faces .gc-pc-mark svg { width: min(43cqw, 88cqh); }
+
+:is(button, span).stock-card.has-stock:not(.tile),
+.stock-pile.revealed-on-stock::before {
+  border: 2px solid var(--paper, var(--palette-paper));
+  outline: 1px solid var(--card-back-edge);
+  background: var(--card-back-pattern) var(--card-back-color);
+}
+.stock-pile {
+  position: relative;
+  display: grid;
+  padding: 0 6px 6px 0;
+}
+.stock-pile.revealed-on-stock::before {
+  content: "";
+  position: absolute;
+  inset: 0 6px 6px 0;
+  border-radius: var(--gc-card-radius);
+  pointer-events: none;
+}
+.stock-pile.revealed-on-stock > button {
+  position: relative;
+  transform: translate(6px, 6px);
+}
+
+/* Personal piles may sit on a photograph outside the felt. */
+.gc-solitaire-panel__seat .playing-card:is(.empty, .stock-card:not(.has-stock)) {
+  background: var(--gc-theme-panel);
+}
