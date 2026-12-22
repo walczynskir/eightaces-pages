@@ -327,8 +327,16 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     return true;
   }
 
+  function dropPlan(from, to) {
+    if (lost() || engine.won(state) || to.count) return [];
+    // A quick drag can finish before the worker has found a route.
+    return (routeSearch?.state === state && routeSearch.from === from && to.group === 'rows'
+      && routeSearch.plans[to.index]) || engine.selectionPlan(state, from, to);
+  }
+
   const stack = GamesChestCardStack.mount(board, {
     key: refKey, motion,
+    canDrop: (from, to) => dropPlan(from, to).length > 0,
     onSelect(next) {
       if (lost() || engine.won(state) || state.drawn.length) return;
       selected = next;
@@ -340,10 +348,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       return true;
     },
     onMove(from, to, origins) {
-      if (lost() || engine.won(state) || to.count) return false;
-      // A quick drag can finish before the worker has found a route.
-      const plan = (from === selected && to.group === 'rows' && routeSearch?.plans[to.index])
-        || engine.selectionPlan(state, from, to);
+      const plan = dropPlan(from, to);
       if (!plan.length) return false;
       const cards = engine.pile(state, from).slice(-(from.count ?? 1));
       const starts = origins && new Map(cards.map((id, i) => [id, origins[i]]));

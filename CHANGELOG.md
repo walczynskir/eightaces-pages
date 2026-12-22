@@ -1,3 +1,7 @@
+## 1.31.4
+
+- Podczas przeciągania złota ramka wskazuje dozwolone miejsce. Jeśli palec je minie, gra sprawdzi również miejsce pod środkiem pierwszej przenoszonej karty.
+
 ## 1.31.3
 
 - Wspólna obsługa objaśnień opcji pod ⓘ i zwijanie ich przy zamykaniu okna.
