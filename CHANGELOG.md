@@ -1,3 +1,7 @@
+## 1.35.2
+
+- Opisy pod ⓘ rozwijają się po kliknięciu lub dotknięciu i zachowują wysokość okna.
+
 ## 1.35.1
 
 - Pod odsetkiem wygranych widać krótszy zapis, np. „111 z 197 partii”.

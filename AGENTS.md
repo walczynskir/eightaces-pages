@@ -105,3 +105,5 @@
 - W pasjansach wygląd wyboru karty lub sekwencji, podpowiedzi i celu przeciągania określa moduł `card-stack` od Games Chest UI 1.6.0. Przekazuj `selected`, `legal`, opcjonalne `showTargets` i walidator `canDrop`. Zachowaj kolejność kart od spodu do wierzchu w `[data-gc-stack-pile]`. Nie nadpisuj lokalnie stylów tych stanów. Sprawdź dotyk, klawiaturę, dwuklik, A+, RTL i wysoki kontrast po obrocie.
 
 - Od Games Chest UI 1.7.0 grubość stosów, liczniki i puste miejsca w pasjansach rysuje biblioteka. W `solitaire-layout` przekaż liczbę kart przez `count`, a widoczność licznika przez `showCount`. W `solitaire-board.playerPiles` przekaż `size` także przy ukrytym liczniku (`count: null`). Gra dostarcza symbole wymagane przez zasady. Przy zmianach sprawdź `test:solitaire-piles` z A+, RTL i wysokim kontrastem w obu orientacjach.
+
+Od Games Chest UI 1.11.1 opisy pod ⓘ w Ustawieniach i Nowej grze otwierają się i zwijają po kliknięciu, dotknięciu, Enter lub spacji. Najechanie i sam fokus zachowują stan. Używaj `bindSettingsInfo` oraz `help` i `helpLabel` suwaka. Wysokość okna i przewijanie obsługuje wspólna biblioteka. Sprawdź `npm run check:ui`.
