@@ -1,3 +1,7 @@
+## 1.35.1
+
+- Pod odsetkiem wygranych widać krótszy zapis, np. „111 z 197 partii”.
+
 ## 1.35.0
 
 - Wykres pokazuje, jak zmieniał się łączny odsetek wygranych po każdej rozliczonej partii. Oś pokazuje numery partii. Ostatni punkt odpowiada wynikowi u góry.
