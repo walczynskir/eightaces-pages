@@ -373,8 +373,12 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       element.dataset.card = refKey(ref);
       element.setAttribute('aria-label', label + ' · ' + (face || empty));
       const legal = planTo(ref).length > 0;
+      const pile = ref.group === 'goals' ? state.goals[ref.index] : ref.group === 'waste' ? state.waste : null;
+      const stockBelow = pile?.length > 1
+        ? { count: pile.length - 1, card: boardView.cardData(pile.at(-2)) }
+        : undefined;
       stack.bind(element, {
-        ref, selected, legal, value: card, count: ref.count ?? 1,
+        ref, selected, legal, stockBelow, value: card, count: ref.count ?? 1,
         movable: card !== undefined && !lost() && !engine.won(state) && (!state.drawn.length || ref.group === 'drawn')
       });
       if (state.drawn.length && ref.group !== 'drawn') element.disabled = !legal;

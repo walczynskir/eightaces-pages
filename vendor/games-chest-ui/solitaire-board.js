@@ -15,6 +15,10 @@
     return card === undefined ? '' : rankOf(card) + suitOf(card);
   }
 
+  function cardData(card) {
+    return { rank: rankOf(card), suit: suitOf(card), label: cardName(card) };
+  }
+
   function card(card, element = node('span')) {
     element.className = 'playing-card';
     if (card === undefined) {
@@ -22,8 +26,7 @@
       element.textContent = '·';
       return element;
     }
-    const suit = suitOf(card);
-    const face = GamesChestPlayingCard.face({ rank: rankOf(card), suit, label: cardName(card) }, 'solitaire');
+    const face = GamesChestPlayingCard.face(cardData(card), 'solitaire');
     // Buttons already announce the pile, value and suit in the game's language.
     if (element.localName === 'button') face.setAttribute('aria-hidden', 'true');
     element.append(face);
@@ -86,7 +89,7 @@
   function playerPiles(container, name, piles) {
     const heading = node('h2');
     heading.append(node('span', 'gc-player-name', name));
-    container.replaceChildren(heading, ...piles.map(({ element, caption, covered, count }) => {
+    container.replaceChildren(heading, ...piles.map(({ element, caption, covered, count, stockBelow }) => {
       const wrapper = node('div');
       wrapper.append(element, node('span', 'caption', caption));
       if (count != null) {
@@ -97,6 +100,14 @@
       if (covered) {
         covered.classList.add('gc-pile-preview');
         wrapper.append(covered);
+      }
+      // The top card moves independently. Never clone a control or expose the next face.
+      if (stockBelow?.count > 0) {
+        const back = stockFace(node('span'), { available: true, secondary: stockBelow.secondary });
+        back.classList.add('gc-stock-under');
+        back.classList.toggle('single-stock-card', stockBelow.count === 1);
+        back.setAttribute('aria-hidden', 'true');
+        wrapper.append(back);
       }
       return wrapper;
     }));
@@ -113,5 +124,5 @@
     root.classList.toggle('tangerine-grove-theme', id === 'orange-grove');
   }
 
-  globalThis.GamesChestSolitaireBoard = { card, cardName, tableau, stockFace, stockPile, supply, playerPiles, previewTheme };
+  globalThis.GamesChestSolitaireBoard = { card, cardData, cardName, tableau, stockFace, stockPile, supply, playerPiles, previewTheme };
 })();

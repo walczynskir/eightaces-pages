@@ -1,3 +1,7 @@
+## 1.31.5
+
+- Podczas przeciągania karty ze stosu docelowego lub ze stosu odrzuconych widać kartę pod nią.
+
 ## 1.31.4
 
 - Podczas przeciągania złota ramka wskazuje dozwolone miejsce. Jeśli palec je minie, gra sprawdzi również miejsce pod środkiem pierwszej przenoszonej karty.
