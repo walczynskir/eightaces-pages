@@ -1,3 +1,7 @@
+## 1.32.0
+
+- Wybrane karty wyróżnia wspólna ramka i cień. Przerywana ramka oznacza możliwe miejsce odłożenia, a mocna ciągła ramka wskazuje cel przeciągania. Oznaczenia działają też w wysokim kontraście.
+
 ## 1.31.5
 
 - Podczas przeciągania karty ze stosu docelowego lub ze stosu odrzuconych widać kartę pod nią.

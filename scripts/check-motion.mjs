@@ -211,7 +211,10 @@ async function check(language) {
   await el('[data-card="rows5"]').tap();
   await page.waitForFunction(() => {
     const targets = document.querySelectorAll('.goals .empty.legal');
-    return targets.length === 8 && [...targets].every(n => getComputedStyle(n).outlineStyle === 'solid');
+    return targets.length === 8 && [...targets].every(n => {
+      const css = getComputedStyle(n);
+      return css.outlineStyle === 'dashed' && css.outlineWidth === '2px' && css.boxShadow !== 'none';
+    });
   });
   await el('[data-card="goals0"]').tap();
   assert.deepEqual((await saved()).state.goals[0], [91]);

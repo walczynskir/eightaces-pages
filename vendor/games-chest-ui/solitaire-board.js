@@ -36,6 +36,7 @@
   function tableau(container, { rows, goals, incomingRow = -1 }, draw = value => card(value)) {
     const left = node('div', 'card-rows left-rows');
     const center = node('div', 'goals');
+    center.dataset.gcPileKind = 'foundation';
     const right = node('div', 'card-rows right-rows');
     const halfway = rows.length / 2;
     rows.forEach((pile, index) => {

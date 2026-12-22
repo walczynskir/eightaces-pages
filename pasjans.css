@@ -81,16 +81,16 @@ body:not(.table-only) .solitaire > .gc-solitaire-panel {
 
 .solitaire-board button.playing-card:disabled { opacity: 1; }
 button.playing-card.empty { background: transparent; border-style: dashed; }
-button.playing-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+button.playing-card:where(:not([data-gc-stack-card])):focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
 .table-surface button:is(.playing-card.empty, .stock-card:not(.has-stock)):not(.tile) {
   color: var(--gc-theme-panel-ink);
   border-color: color-mix(in srgb, var(--gc-theme-panel-line) 60%, white);
 }
-.gc-solitaire-panel .table-surface button.playing-card:focus-visible {
+.gc-solitaire-panel .table-surface button.playing-card:where(:not([data-gc-stack-card])):focus-visible {
   outline-color: #fff4bd;
   outline-offset: 2px;
 }
-[data-theme="contrast"] .gc-solitaire-panel .table-surface button.playing-card:focus-visible { outline-color: white; }
+[data-theme="contrast"] .gc-solitaire-panel .table-surface button.playing-card:where(:not([data-gc-stack-card])):focus-visible { outline-color: white; }
 @media (max-width: 520px) {
   .playing-card, button.playing-card:not(.tile) { font-size: 12px; }
 }
