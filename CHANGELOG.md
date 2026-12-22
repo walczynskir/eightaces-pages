@@ -1,3 +1,7 @@
+## 1.34.1
+
+- Wynik wszystkich rozliczonych partii ma podpis „Łączny odsetek wygranych”.
+
 ## 1.34.0
 
 - Nad wykresem w „Moich postępach” widać aktualny odsetek wygranych w ostatnich 20 partiach, osobno od wyniku łącznego.

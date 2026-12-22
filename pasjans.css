@@ -201,7 +201,7 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
   border-block-start: 1px solid var(--control-line);
   padding-block-start: .8em;
 }
-.win-rate-heading, .win-trend-dates {
+.win-trend-dates {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -210,7 +210,7 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
 }
 .win-rate h3, .win-rate h4 { margin: 0; font-size: 1em; }
 .win-rate-heading strong, .win-trend-heading strong { font-size: 1.25em; }
-.win-trend-heading {
+.win-rate-heading, .win-trend-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
