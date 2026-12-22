@@ -1,3 +1,7 @@
+## 1.35.0
+
+- Wykres pokazuje, jak zmieniał się łączny odsetek wygranych po każdej rozliczonej partii. Oś pokazuje numery partii. Ostatni punkt odpowiada wynikowi u góry.
+
 ## 1.34.2
 
 - Podczas przeciągania palcem pierwszeństwo ma dozwolone miejsce, które najmocniej przykrywasz kartą. Przy przenoszeniu ciągu liczy się pierwsza karta. Złota ramka wskazuje miejsce odłożenia.

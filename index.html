@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=0.7.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=1.7.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/solitaire-board.css?v=1.7.0">
-<link rel="stylesheet" href="pasjans.css?v=1.34.1">
+<link rel="stylesheet" href="pasjans.css?v=1.35.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
@@ -99,7 +99,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.34.2</span>
+    <span id="footer-version" translate="no">v1.35.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -111,23 +111,22 @@
       <strong id="win-rate-value"></strong>
     </div>
     <p id="win-rate-sample"></p>
-    <div class="win-trend-heading">
+    <section id="win-trend" aria-labelledby="win-trend-title" hidden>
       <h4 id="win-trend-title"></h4>
-      <strong id="win-trend-value"></strong>
-    </div>
-    <p id="win-trend-description"></p>
-    <div id="win-trend-chart" class="win-trend-chart" hidden>
-      <div class="win-trend-axis" aria-hidden="true">
-        <span data-tick="1"></span><span data-tick="0.5"></span><span data-tick="0"></span>
+      <div class="win-trend-chart">
+        <div class="win-trend-axis" aria-hidden="true">
+          <span data-tick="1"></span><span data-tick="0.5"></span><span data-tick="0"></span>
+        </div>
+        <svg id="win-trend-plot" viewBox="0 0 240 100" preserveAspectRatio="none" role="img">
+          <path class="win-trend-grid" d="M2 2H238 M2 50H238 M2 98H238"></path>
+          <polyline id="win-trend-line" class="win-trend-line"></polyline>
+          <circle id="win-trend-dot" class="win-trend-dot" r="2"></circle>
+        </svg>
+        <div class="win-trend-games">
+          <bdi id="win-trend-start"></bdi><bdi id="win-trend-end"></bdi>
+        </div>
       </div>
-      <svg id="win-trend-plot" viewBox="0 0 240 100" preserveAspectRatio="none" role="img">
-        <path class="win-trend-grid" d="M2 2H238 M2 50H238 M2 98H238"></path>
-        <polyline id="win-trend-line" class="win-trend-line"></polyline>
-      </svg>
-    </div>
-    <p id="win-trend-dates" class="win-trend-dates" hidden>
-      <bdi id="win-trend-start"></bdi><bdi id="win-trend-end"></bdi>
-    </p>
+    </section>
   </section>
 </dialog>
 <dialog id="game-picker" translate="no"></dialog>
@@ -261,10 +260,10 @@
 <script src="locales.js?v=fullscreen-notice-1"></script>
 <script src="i18n.js"></script>
 <script src="engine.js?v=1.22.7"></script>
-<script src="strings.js?v=1.34.1"></script>
+<script src="strings.js?v=1.35.0"></script>
 <script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="game-help.js?v=1.24.0"></script>
-<script src="results.js?v=1.23.0"></script>
+<script src="results.js?v=1.35.0"></script>
 <script src="settings-strings.js?v=1.9.2"></script>
 <script src="vendor/games-chest-ui/shared-preferences.js"></script>
 <script src="vendor/games-chest-ui/shared-progress-backup.js"></script>
@@ -277,7 +276,7 @@
 <script src="vendor/games-chest-ui/game-toolbar.js?v=0.12.1"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.22.4"></script>
 <script src="vendor/games-chest-ui/card-motion.js?v=0.99.2"></script>
 <script src="vendor/games-chest-ui/card-stack.js?v=1.7.0"></script>
-<script type="module" src="app.js?v=1.34.0"></script>
+<script type="module" src="app.js?v=1.35.0"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

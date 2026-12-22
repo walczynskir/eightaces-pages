@@ -201,7 +201,8 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
   border-block-start: 1px solid var(--control-line);
   padding-block-start: .8em;
 }
-.win-trend-dates {
+.win-trend-games {
+  grid-column: 2;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -209,8 +210,8 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
   gap: .25em .6em;
 }
 .win-rate h3, .win-rate h4 { margin: 0; font-size: 1em; }
-.win-rate-heading strong, .win-trend-heading strong { font-size: 1.25em; }
-.win-rate-heading, .win-trend-heading {
+.win-rate-heading strong { font-size: 1.25em; }
+.win-rate-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
@@ -221,17 +222,18 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: .5em;
+  margin-block-start: .4em;
 }
-.win-trend-chart[hidden], .win-trend-dates[hidden] { display: none; }
 .win-trend-axis {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-align: end;
 }
-.win-trend-axis, .win-trend-dates { font-size: .85em; }
+.win-trend-axis, .win-trend-games { font-size: .85em; }
 .win-trend-chart svg { display: block; inline-size: 100%; block-size: 5em; }
 [dir="rtl"] .win-trend-chart svg { transform: scaleX(-1); }
 .win-trend-grid, .win-trend-line { fill: none; vector-effect: non-scaling-stroke; }
 .win-trend-grid { stroke: var(--control-line); }
 .win-trend-line { stroke: var(--control-ink); stroke-width: 2; stroke-linejoin: round; }
+.win-trend-dot { fill: var(--control-ink); }

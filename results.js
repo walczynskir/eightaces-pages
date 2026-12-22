@@ -16,21 +16,36 @@
 
   const winCount = results => results.baseWins
     + Object.values(results.records).filter(record => record.outcome === 'win' && record.counted).length;
-  const trendWindow = 20;
   const validDate = value => Number.isSafeInteger(value) && value >= 0 && value <= 8_640_000_000_000_000;
 
   function winStatistics(entries, shownWins, shownLosses) {
-    const wins = Math.min(shownWins, entries.filter(([, record]) => record.outcome === 'win').length);
-    const losses = Math.min(shownLosses, entries.filter(([, record]) => record.outcome === 'loss').length);
-    const dated = entries.filter(([, record]) => validDate(record.completedAt))
-      .sort(([idA, a], [idB, b]) => a.completedAt - b.completedAt || idA.localeCompare(idB, 'en'))
-      .map(([, record]) => record);
-    let recentWins = 0;
-    const trend = dated.map((record, index) => {
-      recentWins += Number(record.outcome === 'win');
-      if (index >= trendWindow) recentWins -= Number(dated[index - trendWindow].outcome === 'win');
-      return { completedAt: record.completedAt, rate: recentWins / Math.min(index + 1, trendWindow) };
-    });
+    const dated = [];
+    const undated = [];
+    let countedWins = 0;
+    for (const entry of entries) {
+      const [, record] = entry;
+      (validDate(record.completedAt) ? dated : undated).push(entry);
+      if (record.outcome === 'win' && record.counted) countedWins++;
+    }
+    dated.sort(([idA, a], [idB, b]) =>
+      a.completedAt - b.completedAt || idA.localeCompare(idB, 'en'));
+
+    // Plot undated results first, in save order. Old aggregate wins need a game result to count here.
+    let legacyWins = Math.max(0, shownWins - countedWins);
+    let wins = 0;
+    let losses = 0;
+    const trend = [];
+    for (const [, record] of [...undated, ...dated]) {
+      if (record.outcome === 'win') {
+        if (wins >= shownWins || (!record.counted && legacyWins <= 0)) continue;
+        if (!record.counted) legacyWins--;
+        wins++;
+      } else {
+        if (losses >= shownLosses) continue;
+        losses++;
+      }
+      trend.push(wins / (wins + losses));
+    }
     return { wins, total: wins + losses, trend };
   }
 
@@ -86,7 +101,7 @@
         && (!Object.hasOwn(record, 'completedAt') || validDate(record.completedAt))));
   }
 
-  const api = { read, finish, merge, importSave, valid, winCount, winStatistics, trendWindow };
+  const api = { read, finish, merge, importSave, valid, winCount, winStatistics };
   if (typeof module !== 'undefined') module.exports = api;
   root.PasjansResults = api;
 })(globalThis);
