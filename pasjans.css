@@ -209,7 +209,13 @@ header:where([data-gc-page-part="header"]) .text-size-control { min-block-size: 
   gap: .25em .6em;
 }
 .win-rate h3, .win-rate h4 { margin: 0; font-size: 1em; }
-.win-rate-heading strong { font-size: 1.25em; }
+.win-rate-heading strong, .win-trend-heading strong { font-size: 1.25em; }
+.win-trend-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: .6em;
+}
 .win-rate p { margin-block: .2em .7em; }
 .win-trend-chart {
   display: grid;

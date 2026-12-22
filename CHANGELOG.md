@@ -1,3 +1,7 @@
+## 1.34.0
+
+- Nad wykresem w „Moich postępach” widać aktualny odsetek wygranych w ostatnich 20 partiach, osobno od wyniku łącznego.
+
 ## 1.33.0
 
 - Stosy pokazują grubość zależną od liczby kart. Puste pola mają wspólną przerywaną krawędź. Liczniki talii i stosu odrzuconych mają wspólny styl. Ukrycie liczb zachowuje grubość stosów.
