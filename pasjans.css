@@ -125,8 +125,7 @@ button.stock-card:not(:disabled):focus-visible {
   .solitaire > .gc-solitaire-panel { --gc-solitaire-spacing: 36px; }
 }
 
-:root[data-theme="porcelain"] header:where([data-gc-page-part="header"]),
-:root:is([data-theme="energy"], [data-theme="ukraine"]) .preferences :is(select, button) {
+:root:is([data-theme="energy"], [data-theme="ukraine"]) .preferences :is(select, button):where(:not(.gc-game-header *)) {
   background-color: var(--paper);
   border-color: var(--line);
 }

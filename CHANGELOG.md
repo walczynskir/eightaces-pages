@@ -1,3 +1,7 @@
+## 1.37.5
+
+- Belka w pionowym pełnym ekranie i pola wspólnego nagłówka korzystają z palety biblioteki.
+
 ## 1.37.4
 
 - Poprawiono opis liczby wygranych i rozegranych partii w statystykach. Ujednolicono nazwy gier w menu „Inne gry” także przy pierwszym otwarciu offline.

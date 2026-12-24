@@ -31,14 +31,14 @@ button:not(.tile),select{border-radius:var(--control-radius)}
 :is([data-theme="studio"],[data-theme="forma"]) .card{border:0;border-bottom:1px solid var(--line);box-shadow:none;background:transparent}
 :is([data-theme="porcelain"],[data-theme="ukraine"]) .card{box-shadow:none}
 :is([data-theme="energy"],[data-theme="tangerine"],[data-theme="porcelain"],[data-theme="ukraine"]) header:where([data-gc-page-part="header"]){border-radius:0 0 26px 26px;padding-block:20px}
-[data-theme="porcelain"] header:where([data-gc-page-part="header"]){background:var(--paper);border-bottom:1px solid var(--line)}
-[data-theme="energy"] header:where([data-gc-page-part="header"]){background:linear-gradient(110deg,#7134cf 0%,#a42ba8 65%,#c7288b 100%);border:0}
-[data-theme="tangerine"] header:where([data-gc-page-part="header"]){background:#ffab00;border:0}
-[data-theme="ukraine"] header:where([data-gc-page-part="header"]){background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
-:is([data-theme="energy"],[data-theme="ukraine"]) header:where([data-gc-page-part="header"]) :is(.brand,.brand span,.preferences label,.accessibility-controls){color:#fff}
+[data-theme="porcelain"] header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]){background:var(--paper);border-bottom:1px solid var(--line)}
+[data-theme="energy"] header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]){background:linear-gradient(110deg,#7134cf 0%,#a42ba8 65%,#c7288b 100%);border:0}
+[data-theme="tangerine"] header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]){background:#ffab00;border:0}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]){background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
+:is([data-theme="energy"],[data-theme="ukraine"]) header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]) :is(.brand,.brand span,.preferences label,.accessibility-controls){color:#fff}
 :is([data-theme="energy"],[data-theme="ukraine"]) .accessibility-controls button{color:#fff;border-color:#ffffff88}
 :is([data-theme="energy"],[data-theme="ukraine"]) .preferences :is(select,button){background:#fff;color:var(--ink);border-color:#fff}
-:is([data-theme="energy"],[data-theme="ukraine"]) header:where([data-gc-page-part="header"]) :is(button,select,input):focus-visible{outline-color:#ffd43b}
+:is([data-theme="energy"],[data-theme="ukraine"]) header:where(:not([data-gc-game-header], .gc-game-header)):where([data-gc-page-part="header:where(:not([data-gc-game-header], .gc-game-header))"]) :is(button,select,input):focus-visible{outline-color:#ffd43b}
 [data-theme="ink"] :is(.brand,h1,h2){font-family:Georgia,'Times New Roman',serif;letter-spacing:-.5px}
 [data-theme="contrast"] body{font-family:Arial,sans-serif}
 [data-theme="contrast"] :is(h1,h2,.brand){font-family:Arial,sans-serif;font-weight:700;letter-spacing:0}
@@ -156,7 +156,7 @@ header:where([data-gc-page-part="header"]) .gc-preference-fields{grid-column:1/-
 #opponent-hand.revealed .tile{padding:2px}
 #opponent-hand.revealed .half{width:21px;height:21px;padding:2px;gap:1px}
 /* Native dropdown options should follow the active palette rather than the OS accent. */
-select{color-scheme:light;accent-color:var(--accent)}
+select:where(:not(.gc-game-header *, .shared-settings *)){color-scheme:light;accent-color:var(--accent)}
 select option{background:var(--paper);color:var(--ink)}
 select option:checked{background:var(--accent);color:#fff}
 :root[data-theme="contrast"] select option:checked{background:#111;color:#fff}
