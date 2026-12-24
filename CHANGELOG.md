@@ -1,3 +1,7 @@
+## 1.37.2
+
+- Przycisk ☰ korzysta ze wspólnego położenia przy krawędzi stołu. Zachowano wybrany tryb belki.
+
 ## 1.37.1
 
 - Przycisk ☰ jest w górnym rogu stołu. Gesty kart nie przechwytują otwierania belki.

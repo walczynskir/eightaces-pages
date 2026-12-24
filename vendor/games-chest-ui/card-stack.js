@@ -34,14 +34,17 @@ globalThis.GamesChestCardStack = (() => {
     }
 
     function activate(event) {
+      // Only a bound card can consume the click left by a drag. A toolbar
+      // or other control inside the same root must receive its own click.
+      const button = control(event.target);
+      if (!button) return;
       if (suppressClick && event.detail) {
         suppressClick = false;
         event.preventDefault();
         event.stopImmediatePropagation();
         return;
       }
-      const button = control(event.target);
-      if (!button || gesture?.preview) return;
+      if (gesture?.preview) return;
       const { ref, value, selected, movable, count, legal } = bindings.get(button);
       const previous = lastTap;
       clearTap();
