@@ -3,7 +3,7 @@ globalThis.GamesChestCardStack = (() => {
   const dragThreshold = 6;
 
   function mount(root, { key, onSelect, onMove, canDrop, onDoubleTap, motion, doubleTapMs = 400,
-    touchTarget = 'pointer' }) {
+    touchTarget = 'pointer', previewDivider }) {
     const bindings = new WeakMap();
     const events = new AbortController();
     const doc = root.ownerDocument;
@@ -99,6 +99,8 @@ globalThis.GamesChestCardStack = (() => {
       layer.setAttribute('aria-hidden', 'true');
       layer.inert = true;
       g.cards = [];
+      const divider = g.entry.count > 1 ? previewDivider?.(ref)?.getBoundingClientRect() : null;
+      if (divider) g.fan = { middle: divider.left + divider.width / 2, cards: [] };
       let card = g.button;
       for (let i = 0; i < g.entry.count; i++) {
         const face = card?.querySelector('.gc-playing-card');
@@ -106,7 +108,8 @@ globalThis.GamesChestCardStack = (() => {
         const rect = card.getBoundingClientRect();
         const copy = face.cloneNode(true);
         copy.removeAttribute('id');
-        copy.style.left = rect.left - g.x + 'px';
+        const left = rect.left - g.x;
+        copy.style.left = left + 'px';
         copy.style.top = rect.top - g.y + 'px';
         copy.style.width = rect.width + 'px';
         copy.style.height = rect.height + 'px';
@@ -116,6 +119,10 @@ globalThis.GamesChestCardStack = (() => {
           copy.style.setProperty('--gc-card-exposed', exposed + 'px');
         }
         layer.append(copy);
+        if (g.fan) {
+          g.fan.anchor ??= left;
+          g.fan.cards.push({ node: copy, distance: Math.abs(left - g.fan.anchor) });
+        }
         g.cards.push(card);
         card = card.nextElementSibling;
       }
@@ -185,10 +192,23 @@ globalThis.GamesChestCardStack = (() => {
       return best;
     }
 
+    function orientPreview(fan, x) {
+      const direction = x < fan.middle ? -1 : 1;
+      if (direction === fan.direction) return;
+      fan.direction = direction;
+      for (const { node, distance } of fan.cards) {
+        node.style.left = fan.anchor + direction * distance + 'px';
+        if (node.dataset.gcEdge === 'left' || node.dataset.gcEdge === 'right') {
+          node.dataset.gcEdge = direction < 0 ? 'right' : 'left';
+        }
+      }
+    }
+
     // Resolve the final pointerup coordinates too, even without a last pointermove.
     function position(g, event, final = false) {
       const x = event.clientX;
       const y = event.clientY - Math.min(touchLift(g, event), event.clientY / 2);
+      if (g.fan) orientPreview(g.fan, x);
       g.preview.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       const direct = targetAt(x, event.clientY);
       const accepts = button => {

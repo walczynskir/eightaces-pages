@@ -1,5 +1,5 @@
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.15.0-85c30b876e3b';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.15.0-85c30b876e3b';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.16.0-88f7b41f1f49';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.16.0-88f7b41f1f49';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -336,6 +336,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
 
   const stack = GamesChestCardStack.mount(board, {
     key: refKey, motion, touchTarget: 'card',
+    previewDivider: ref => ref.group === 'rows' ? byId('tableau').querySelector('.goals') : null,
     canDrop: (from, to) => dropPlan(from, to).length > 0,
     onSelect(next) {
       if (lost() || engine.won(state) || state.drawn.length) return;

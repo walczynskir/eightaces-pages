@@ -1,3 +1,7 @@
+## 1.36.0
+
+- Przeciągana sekwencja zmienia kierunek wachlarza po przekroczeniu środka stołu, tak jak rzędy po drugiej stronie.
+
 ## 1.35.3
 
 - Po aktualizacji gra wczytuje style i skrypty interfejsu z adresów przypisanych do wydania biblioteki UI.
