@@ -1,3 +1,7 @@
+## 1.37.1
+
+- Przycisk ☰ jest w górnym rogu stołu. Gesty kart nie przechwytują otwierania belki.
+
 ## 1.37.0
 
 - W pełnym ekranie belka domyślnie chowa się w poziomie. Przycisk ☰ przy liczniku „Na stosach” wysuwa ją nad stołem. Tryb belki można zmienić w Ustawieniach.

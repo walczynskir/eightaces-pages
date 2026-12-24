@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="vendor/games-chest-ui/card-backs.css?v=1.17.0-e93dc7a41a1b">
 <link rel="stylesheet" href="vendor/games-chest-ui/playing-card.css?v=1.17.0-e93dc7a41a1b">
 <link rel="stylesheet" href="vendor/games-chest-ui/solitaire-board.css?v=1.17.0-e93dc7a41a1b">
-<link rel="stylesheet" href="pasjans.css?v=1.37.0">
+<link rel="stylesheet" href="pasjans.css?v=1.37.1">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=1.17.0-e93dc7a41a1b">
 <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=1.17.0-e93dc7a41a1b">
 <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=1.17.0-e93dc7a41a1b">
@@ -73,7 +73,8 @@
     </div>
   </div>
   <section data-gc-page-part="board" class="gc-solitaire-panel gc-theme-table gc-theme-scene-table" data-gc-game-panel>
-    <div class="gc-solitaire-panel__progress" data-gc-toolbar-anchor>
+    <div class="solitaire-toolbar-anchor" data-gc-toolbar-anchor></div>
+    <div class="gc-solitaire-panel__progress">
       <label id="foundation-label" for="foundation-progress"></label>
       <progress id="foundation-progress" max="104" value="0"></progress>
       <bdi id="foundation-count" dir="ltr" aria-hidden="true"></bdi>
@@ -99,7 +100,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.37.0</span>
+    <span id="footer-version" translate="no">v1.37.1</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -277,7 +278,7 @@
 <script src="vendor/games-chest-ui/game-toolbar.js?v=1.17.0-e93dc7a41a1b"></script><script src="vendor/games-chest-ui/new-game-dialog.js?v=1.17.0-e93dc7a41a1b"></script>
 <script src="vendor/games-chest-ui/card-motion.js?v=1.17.0-e93dc7a41a1b"></script>
 <script src="vendor/games-chest-ui/card-stack.js?v=1.17.0-e93dc7a41a1b"></script>
-<script type="module" src="app.js?v=1.37.0"></script>
+<script type="module" src="app.js?v=1.37.1"></script>
 <script>
   if (window === window.top && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline setup failed", error));

@@ -58,6 +58,7 @@ async function check(language) {
     }).observe(document, { childList: true, subtree: true });
   });
   const el = selector => page.locator(selector);
+  const drawer = el('.gc-toolbar-toggle');
   const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('pasjans.v1')));
   const settled = () => page.waitForFunction(() => !document.querySelector('.gc-card-motion,[data-gc-motion-pending]'));
   async function flight(mode, count) {
@@ -68,7 +69,7 @@ async function check(language) {
     assert.ok(result.covered);
     return result;
   }
-  async function drag(from, to) {
+  async function drag(from, to, { openAfterCancel = false } = {}) {
     const point = selector => el(selector).evaluate(node => {
       const r = (node.querySelector('.gc-pc-mark') || node).getBoundingClientRect();
       return [r.left + r.width / 2, r.top + r.height / 2];
@@ -78,7 +79,30 @@ async function check(language) {
     await page.mouse.down();
     await page.mouse.move(...await point(to), { steps: 5 });
     await el('.gc-stack-preview').waitFor({ state: 'attached' });
+    if (openAfterCancel) {
+      await page.keyboard.press('Escape');
+      // The toolbar must receive activation even while the cancelled pointer is still down.
+      await drawer.dispatchEvent('click', { bubbles: true, cancelable: true, detail: 1 });
+      assert.equal(await drawer.getAttribute('aria-expanded'), 'true');
+    }
     await page.mouse.up();
+  }
+  async function tapDrawer() {
+    const point = await drawer.evaluate(button => {
+      const box = button.getBoundingClientRect();
+      const felt = document.querySelector('.gc-solitaire-panel__play').getBoundingClientRect();
+      const counter = document.querySelector('.gc-solitaire-panel__progress').getBoundingClientRect();
+      const rtl = button.matches(':dir(rtl)');
+      const offset = rtl ? felt.right - box.right : box.left - felt.left;
+      const gap = rtl ? box.left - counter.right : counter.left - box.right;
+      const x = rtl ? box.right - 4 : box.left + 4;
+      const y = box.top + box.height / 2;
+      return box.width >= 44 && box.height >= 44 && Math.abs(offset) < 1 && gap >= 4
+        && box.bottom <= felt.top && button.contains(document.elementFromPoint(x, y)) ? { x, y } : null;
+    });
+    assert.ok(point, 'The drawer button should sit on the edge of the table, clear of the counter and cards.');
+    await page.touchscreen.tap(point.x, point.y);
+    await el('body[data-gc-toolbar-open]').waitFor();
   }
   async function load(scene = 'rows') {
     // Don't abort the catalog icon requests in WebKit when replacing a fixture.
@@ -144,14 +168,16 @@ async function check(language) {
   await el('#fullscreen').tap();
   await el('body.table-only').waitFor();
   await checkPanel(0);
+  await drag('[data-card="rows0-3"]', '[data-card="rows1"]', { openAfterCancel: true });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement.matches('.gc-toolbar-toggle'));
   const side = await el('#supply').boundingBox();
   const field = await el('#tableau').boundingBox();
   assert.ok(side.x >= field.x + field.width || side.x + side.width <= field.x);
   await drawFromEdge();
   await flight('flip', 1);
   assert.equal((await saved()).state.drawn.length, 1);
-  const drawer = el('.gc-toolbar-toggle');
-  await drawer.tap();
+  await tapDrawer();
   await el('#undo').tap();
   await flight('undo', 1);
   await drawer.tap();
@@ -245,11 +271,20 @@ async function check(language) {
   await checkPanel(104);
   assert.equal((await saved()).wins, 1);
   await load('finish');
+  await page.setViewportSize(landscape);
+  await el('#fullscreen').tap();
+  await drawer.waitFor();
   await el('[data-card="rows0"]').tap();
   await el('[data-card="goals0"]').tap();
   await flight('finish', 8);
   await settled();
   await el('.shared-victory').waitFor();
+  await tapDrawer();
+  await el('.gc-toolbar-dismiss').tap();
+  await page.waitForFunction(() => document.activeElement.matches('.gc-toolbar-toggle'));
+  await tapDrawer();
+  await el('#fullscreen').tap();
+  await page.setViewportSize(portrait);
   assert.equal((await saved()).wins, 1);
   await load('finish');
   await page.emulateMedia({ reducedMotion: 'reduce' });

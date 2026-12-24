@@ -334,7 +334,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       && routeSearch.plans[to.index]) || engine.selectionPlan(state, from, to);
   }
 
-  const stack = GamesChestCardStack.mount(board, {
+  const stack = GamesChestCardStack.mount(board.querySelector('.gc-solitaire-panel__play'), {
     key: refKey, motion, touchTarget: 'card',
     previewDivider: ref => ref.group === 'rows' ? byId('tableau').querySelector('.goals') : null,
     canDrop: (from, to) => dropPlan(from, to).length > 0,

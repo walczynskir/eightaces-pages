@@ -8,6 +8,21 @@
 .solitaire > .gc-solitaire-panel {
   inline-size: 100%;
 }
+.solitaire-toolbar-anchor {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: start;
+}
+.gc-game-page:not([data-gc-toolbar-floating]) .solitaire-toolbar-anchor {
+  display: none;
+}
+.gc-game-page[data-gc-toolbar-floating] .gc-solitaire-panel__progress {
+  grid-column: 1;
+  inline-size: min(430px, calc(100% - 50px));
+  min-block-size: 44px;
+  /* Keep the counter centered when there is room on both sides. */
+  margin-inline-start: clamp(0px, 530px - 100%, 50px);
+}
 @media (width < 760px), (height < 640px) {
   .solitaire > .gc-solitaire-panel {
     --gc-solitaire-card-max: clamp(27px, 5vw, 64px);
