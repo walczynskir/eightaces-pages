@@ -113,4 +113,4 @@ Od Games Chest UI 1.11.1 opisy pod ⓘ w Ustawieniach i Nowej grze otwierają si
 
 - Od Games Chest UI 1.17.1 umieść pusty `<div data-gc-toolbar-anchor></div>` bezpośrednio w `.gc-solitaire-panel`. Ustawienie `data-gc-settings-toolbar` zachowuje identyfikator gry i `data-gc-toolbar-default="auto"`. Biblioteka obsługuje położenie ☰, ⓘ i zapis preferencji. Sprawdź pierwsze kliknięcie po anulowaniu przeciągania, obrót w pełnym ekranie z A+ i RTL, dostęp do kart i ponowne otwarcie offline.
 
-- Od Games Chest UI 1.18.2 przypięta belka w pionowym pełnym ekranie korzysta z tła, tekstu i narożników aktywnej palety. Pola motywu i języka używają powierzchni z biblioteki. Sprawdzaj `npm run check:ui` po zmianie motywu i obrocie z A+ oraz RTL.
+- Od Games Chest UI 1.18.3 przypięta belka w pionowym pełnym ekranie ma przezroczyste tło. Jej przyciski używają wypełnienia, obramowania i narożników aktywnej palety. Pola motywu i języka używają powierzchni z biblioteki. Sprawdzaj `npm run check:ui` po zmianie motywu i obrocie z A+ oraz RTL.
