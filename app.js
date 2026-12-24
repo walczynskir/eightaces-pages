@@ -1,5 +1,5 @@
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.16.0-88f7b41f1f49';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.16.0-88f7b41f1f49';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.17.0-e93dc7a41a1b';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.17.0-e93dc7a41a1b';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;

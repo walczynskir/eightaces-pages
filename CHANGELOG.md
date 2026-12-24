@@ -1,3 +1,7 @@
+## 1.37.0
+
+- W pełnym ekranie belka domyślnie chowa się w poziomie. Przycisk ☰ przy liczniku „Na stosach” wysuwa ją nad stołem. Tryb belki można zmienić w Ustawieniach.
+
 ## 1.36.0
 
 - Przeciągana sekwencja zmienia kierunek wachlarza po przekroczeniu środka stołu, tak jak rzędy po drugiej stronie.

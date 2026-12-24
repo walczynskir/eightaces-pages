@@ -100,7 +100,7 @@ button.stock-card:not(:disabled):focus-visible {
   max-width: 760px;
   margin-inline: auto;
 }
-.table-only .game-toolbar:has(#end-blocked-game:not([hidden])) {
+.table-only:where(:not([data-gc-toolbar-floating])) .game-toolbar:has(#end-blocked-game:not([hidden])) {
   position: sticky;
   inset-block-start: 0;
   z-index: 6;
@@ -176,9 +176,11 @@ html[dir="rtl"] .game-toolbar .history-icon { transform: scaleX(-1); }
   margin-inline: auto;
   padding: 8px 0;
 }
-body.table-only main.solitaire.gc-game-page__main > .game-toolbar { margin-block: 0 10px; }
+body.table-only:where(:not([data-gc-toolbar-floating])) main.solitaire.gc-game-page__main > .game-toolbar {
+  margin-block: 0 10px;
+}
 @media (orientation: landscape) and (max-height: 520px) {
-  body.table-only main.solitaire.gc-game-page__main > .game-toolbar {
+  body.table-only:where(:not([data-gc-toolbar-floating])) main.solitaire.gc-game-page__main > .game-toolbar {
     margin-block-end: 2px;
     padding-block: 0;
   }

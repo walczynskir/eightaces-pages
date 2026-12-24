@@ -150,6 +150,14 @@ async function check(language) {
   await drawFromEdge();
   await flight('flip', 1);
   assert.equal((await saved()).state.drawn.length, 1);
+  const drawer = el('.gc-toolbar-toggle');
+  await drawer.tap();
+  await el('#undo').tap();
+  await flight('undo', 1);
+  await drawer.tap();
+  await el('#redo').tap();
+  await flight('redo', 1);
+  await drawer.tap();
   await el('#undo').tap();
   await flight('undo', 1);
   await settled();
