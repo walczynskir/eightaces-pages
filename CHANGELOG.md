@@ -1,3 +1,7 @@
+## 1.37.3
+
+- Opis warunku następnej nagrody w Moich postępach jest dostępny we wszystkich dziesięciu językach.
+
 ## 1.37.2
 
 - Przycisk ☰ korzysta ze wspólnego położenia przy krawędzi stołu. Zachowano wybrany tryb belki.

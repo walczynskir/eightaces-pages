@@ -462,6 +462,7 @@
       "Ogni partita porta esperienza.",
       "Кожна партія дає новий досвід."
     ],
+    "Completed games": ["Ukończone partie", "Completed games", "Partidas completadas", "Abgeschlossene Partien", "已完成的对局", "पूरे हुए खेल", "Parties terminées", "المباريات المكتملة", "Partite completate", "Завершені партії"],
     "Games won": [
       "Wygrane partie",
       "Games won",
