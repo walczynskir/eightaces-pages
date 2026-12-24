@@ -1,3 +1,7 @@
+## 1.37.4
+
+- Poprawiono opis liczby wygranych i rozegranych partii w statystykach. Ujednolicono nazwy gier w menu „Inne gry” także przy pierwszym otwarciu offline.
+
 ## 1.37.3
 
 - Opis warunku następnej nagrody w Moich postępach jest dostępny we wszystkich dziesięciu językach.

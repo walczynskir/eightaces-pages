@@ -69,14 +69,14 @@ const solitaireKingOption = {
 };
 
 const solitaireWinRateStrings = {
-  pl: ['Łączny odsetek wygranych', '{wins} z {total} partii', 'Brak wyników do obliczenia odsetka.', 'Odsetek po każdej partii', 'Partia {game}', 'Pierwszy punkt {first}, ostatni {last}.'],
-  en: ['Overall win rate', '{wins} of {total} games', 'No results to calculate a win rate yet.', 'Win rate after each game', 'Game {game}', 'First point {first}, last point {last}.'],
-  es: ['Porcentaje global de victorias', '{wins} de {total} partidas', 'Aún no hay resultados para calcular el porcentaje.', 'Porcentaje de victorias tras cada partida', 'Partida {game}', 'Primer punto {first}, último punto {last}.'],
-  de: ['Gesamtgewinnquote', '{wins} von {total} Partien', 'Für die Berechnung liegen noch keine Ergebnisse vor.', 'Gewinnquote nach jeder Partie', 'Partie {game}', 'Erster Punkt {first}, letzter Punkt {last}.'],
-  'zh-Hans': ['总胜率', '{total} 局中获胜 {wins} 局', '暂无可用于计算胜率的结果。', '每局结束后的胜率', '第 {game} 局', '首个数据点 {first}，末个数据点 {last}。'],
-  hi: ['कुल जीत का प्रतिशत', '{total} बाज़ियों में {wins} बार जीत', 'जीत का प्रतिशत निकालने के लिए अभी नतीजे उपलब्ध नहीं हैं।', 'हर बाज़ी के बाद जीत का प्रतिशत', 'बाज़ी {game}', 'पहला बिंदु {first}, आखिरी बिंदु {last}।'],
-  fr: ['Taux de victoire global', '{wins} sur {total} parties', 'Aucun résultat pour calculer le taux de victoire.', 'Taux de victoire après chaque partie', 'Partie {game}', 'Premier point {first}, dernier point {last}.'],
-  ar: ['نسبة الفوز الإجمالية', '{wins} من أصل {total} مباراة', 'لا توجد نتائج لحساب نسبة الفوز بعد.', 'نسبة الفوز بعد كل مباراة', 'المباراة {game}', 'النقطة الأولى {first} والأخيرة {last}.'],
-  it: ['Percentuale complessiva di vittorie', '{wins} su {total} partite', 'Non ci sono ancora risultati per calcolare la percentuale.', 'Percentuale di vittorie dopo ogni partita', 'Partita {game}', 'Primo punto {first}, ultimo punto {last}.'],
-  uk: ['Загальна частка перемог', '{wins} із {total} партій', 'Поки що немає результатів для обчислення частки перемог.', 'Частка перемог після кожної партії', 'Партія {game}', 'Перша точка {first}, остання {last}.']
+  pl: ['Łączny odsetek wygranych', 'Wygrane · {wins} / {total}', 'Brak wyników do obliczenia odsetka.', 'Odsetek po każdej partii', 'Partia {game}', 'Pierwszy punkt {first}, ostatni {last}.'],
+  en: ['Overall win rate', 'Wins · {wins} / {total}', 'No results to calculate a win rate yet.', 'Win rate after each game', 'Game {game}', 'First point {first}, last point {last}.'],
+  es: ['Porcentaje global de victorias', 'Victorias · {wins} / {total}', 'Aún no hay resultados para calcular el porcentaje.', 'Porcentaje de victorias tras cada partida', 'Partida {game}', 'Primer punto {first}, último punto {last}.'],
+  de: ['Gesamtgewinnquote', 'Siege · {wins} / {total}', 'Für die Berechnung liegen noch keine Ergebnisse vor.', 'Gewinnquote nach jeder Partie', 'Partie {game}', 'Erster Punkt {first}, letzter Punkt {last}.'],
+  'zh-Hans': ['总胜率', '胜局 · {wins} / {total}', '暂无可用于计算胜率的结果。', '每局结束后的胜率', '第 {game} 局', '首个数据点 {first}，末个数据点 {last}。'],
+  hi: ['कुल जीत का प्रतिशत', 'जीत · {wins} / {total}', 'जीत का प्रतिशत निकालने के लिए अभी नतीजे उपलब्ध नहीं हैं।', 'हर बाज़ी के बाद जीत का प्रतिशत', 'बाज़ी {game}', 'पहला बिंदु {first}, आखिरी बिंदु {last}।'],
+  fr: ['Taux de victoire global', 'Victoires · {wins} / {total}', 'Aucun résultat pour calculer le taux de victoire.', 'Taux de victoire après chaque partie', 'Partie {game}', 'Premier point {first}, dernier point {last}.'],
+  ar: ['نسبة الفوز الإجمالية', 'الانتصارات · {wins} / {total}', 'لا توجد نتائج لحساب نسبة الفوز بعد.', 'نسبة الفوز بعد كل مباراة', 'المباراة {game}', 'النقطة الأولى {first} والأخيرة {last}.'],
+  it: ['Percentuale complessiva di vittorie', 'Vittorie · {wins} / {total}', 'Non ci sono ancora risultati per calcolare la percentuale.', 'Percentuale di vittorie dopo ogni partita', 'Partita {game}', 'Primo punto {first}, ultimo punto {last}.'],
+  uk: ['Загальна частка перемог', 'Перемоги · {wins} / {total}', 'Поки що немає результатів для обчислення частки перемог.', 'Частка перемог після кожної партії', 'Партія {game}', 'Перша точка {first}, остання {last}.']
 };
