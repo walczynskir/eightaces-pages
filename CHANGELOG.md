@@ -1,3 +1,7 @@
+## 1.38.0
+
+- Wspólny wykres odsetka wygranych wskazuje, kiedy starsze liczniki obejmują więcej partii niż zapisana historia.
+
 ## 1.37.6
 
 - Przypięta belka w pionowym pełnym ekranie pokazuje kolor każdego przycisku na tle motywu gry.

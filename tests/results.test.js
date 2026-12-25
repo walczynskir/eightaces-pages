@@ -12,23 +12,18 @@ test('only newly recorded outcomes receive dates, and duplicate finishes keep th
     legacy: { outcome: 'win', reason: 'completed', counted: true },
     new: { outcome: 'loss', reason: 'replaced', counted: false, completedAt: 1_000 }
   });
-  assert.deepEqual(scoring.winStatistics(Object.entries(results.records), scoring.winCount(results), 1), {
-    wins: 1, total: 2, trend: [1, 0.5]
-  });
-  assert.deepEqual(scoring.winStatistics(Object.entries(results.records), 0, 0).total, 0);
+  assert.deepEqual(scoring.recordedOutcomes(Object.entries(results.records), scoring.winCount(results), 1), ['win', 'loss']);
+  assert.deepEqual(scoring.recordedOutcomes(Object.entries(results.records), 0, 0).length, 0);
 });
 
-test('the trend orders dated results by time and uses every result up to each point', () => {
+test('the trend orders dated results by time and includes every recorded game', () => {
   const results = { baseWins: 0, records: {} };
   for (let time = 22; time >= 1; time--) {
     const outcome = time <= 2 ? 'win' : 'loss';
     scoring.finish(results, { id: 'game-' + time }, outcome, 'completed', time);
   }
-  const { wins, total, trend } = scoring.winStatistics(Object.entries(results.records), 2, 20);
-  assert.equal(trend.length, 22);
-  assert.deepEqual(trend.slice(0, 3), [1, 1, 2 / 3]);
-  assert.deepEqual(trend.slice(-3), [2 / 20, 2 / 21, 2 / 22]);
-  assert.equal(trend.at(-1), wins / total);
+  assert.deepEqual(scoring.recordedOutcomes(Object.entries(results.records), 2, 20),
+    ['win', 'win', ...Array(20).fill('loss')]);
 });
 
 test('undated results keep their saved order before dated results and respect the recorded totals', () => {
@@ -39,13 +34,9 @@ test('undated results keep their saved order before dated results and respect th
     ['another-old-win', { outcome: 'win', counted: false }],
     ['new-loss', { outcome: 'loss', counted: false, completedAt: 1_000 }]
   ];
-  assert.deepEqual(scoring.winStatistics(entries, 2, 2), {
-    wins: 2, total: 4, trend: [0, 1 / 2, 1 / 3, 1 / 2]
-  });
-  assert.deepEqual(scoring.winStatistics(entries, 1, 2), {
-    wins: 1, total: 3, trend: [0, 0, 1 / 3]
-  });
-  assert.deepEqual(scoring.winStatistics([], 5, 0), { wins: 0, total: 0, trend: [] });
+  assert.deepEqual(scoring.recordedOutcomes(entries, 2, 2), ['loss', 'win', 'loss', 'win']);
+  assert.deepEqual(scoring.recordedOutcomes(entries, 1, 2), ['loss', 'loss', 'win']);
+  assert.deepEqual(scoring.recordedOutcomes([], 5, 0), []);
 });
 
 test('portable progress accepts undated and dated outcomes and preserves local outcomes on repeated import', () => {

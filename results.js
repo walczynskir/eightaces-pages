@@ -18,7 +18,7 @@
     + Object.values(results.records).filter(record => record.outcome === 'win' && record.counted).length;
   const validDate = value => Number.isSafeInteger(value) && value >= 0 && value <= 8_640_000_000_000_000;
 
-  function winStatistics(entries, shownWins, shownLosses) {
+  function recordedOutcomes(entries, shownWins, shownLosses) {
     const dated = [];
     const undated = [];
     let countedWins = 0;
@@ -34,7 +34,7 @@
     let legacyWins = Math.max(0, shownWins - countedWins);
     let wins = 0;
     let losses = 0;
-    const trend = [];
+    const outcomes = [];
     for (const [, record] of [...undated, ...dated]) {
       if (record.outcome === 'win') {
         if (wins >= shownWins || (!record.counted && legacyWins <= 0)) continue;
@@ -44,9 +44,9 @@
         if (losses >= shownLosses) continue;
         losses++;
       }
-      trend.push(wins / (wins + losses));
+      outcomes.push(record.outcome);
     }
-    return { wins, total: wins + losses, trend };
+    return outcomes;
   }
 
   function read(save) {
@@ -101,7 +101,7 @@
         && (!Object.hasOwn(record, 'completedAt') || validDate(record.completedAt))));
   }
 
-  const api = { read, finish, merge, importSave, valid, winCount, winStatistics };
+  const api = { read, finish, merge, importSave, valid, winCount, recordedOutcomes };
   if (typeof module !== 'undefined') module.exports = api;
   root.PasjansResults = api;
 })(globalThis);

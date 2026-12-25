@@ -1,5 +1,5 @@
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.18.3-1d8489ef9f27';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.18.3-1d8489ef9f27';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.20.0-b076ac91f34f';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.20.0-b076ac91f34f';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -414,43 +414,10 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   const progressDialog = byId('progress-dialog');
   const paintProgressOverview = GamesChestProgressOverview.mount({
     trigger: byId('my-progress'), dialog: progressDialog,
-    metricsList: byId('progress-metrics'), beforeOpen: renderWinRate,
+    metricsList: byId('progress-metrics'),
   });
   const statisticsReset = createStatisticsReset('eight-aces-statistics-baseline-v1', '#progress-dialog .gc-progress-overview__body',
     () => ({ ...currentStatistics(), ids: Object.keys(results.records) }), renderProgress);
-
-  function renderWinRate() {
-    const language = prefs.language;
-    const [label, sample, noResults, trendLabel, gameLabel, trendRange] =
-      solitaireWinRateStrings[language] ?? solitaireWinRateStrings.en;
-    const number = new Intl.NumberFormat(language);
-    const percent = new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 1 });
-    const entries = statisticsReset.records(Object.entries(results.records));
-    const { wins: recordedWins, total, trend } = scoring.winStatistics(entries,
-      statisticsReset.count('wins', wins), statisticsReset.count('losses', currentStatistics().losses));
-    byId('win-rate-title').textContent = label;
-    byId('win-rate-value').textContent = total ? percent.format(recordedWins / total) : '—';
-    byId('win-rate-sample').textContent = total
-      ? sample.replace('{wins}', number.format(recordedWins)).replace('{total}', number.format(total))
-      : noResults;
-    const chart = byId('win-trend');
-    chart.hidden = !total;
-    if (!total) return;
-
-    byId('win-trend-title').textContent = trendLabel;
-    byId('win-trend-start').textContent = gameLabel.replace('{game}', number.format(1));
-    byId('win-trend-end').textContent = total > 1 ? gameLabel.replace('{game}', number.format(total)) : '';
-    for (const tick of chart.querySelectorAll('[data-tick]')) tick.textContent = percent.format(Number(tick.dataset.tick));
-    const plot = byId('win-trend-plot');
-    plot.setAttribute('aria-label', trendRange.replace('{first}', percent.format(trend[0]))
-      .replace('{last}', percent.format(trend.at(-1))));
-    const step = total > 1 ? 236 / (total - 1) : 0;
-    const heightAt = rate => (98 - 96 * rate).toFixed(2);
-    byId('win-trend-line').setAttribute('points', trend.map((rate, index) =>
-      (2 + step * index).toFixed(2) + ',' + heightAt(rate)).join(' '));
-    byId('win-trend-dot').setAttribute('cx', total > 1 ? 238 : 2);
-    byId('win-trend-dot').setAttribute('cy', heightAt(trend.at(-1)));
-  }
 
   function renderProgress() {
     const next = rewardIds.find(themeLocked);
@@ -463,13 +430,12 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
         unlocked: earnedThemes().length, total: rewardIds.length,
         next: reward && { ...reward, detail: i18n.text(reward.wins ? 'Games won' : 'Completed games', prefs.language) }
       },
-      metrics: () => {
-        const copy = progressTransferStrings[prefs.language] ?? progressTransferStrings.en;
+      solitaire: () => {
         const losses = statisticsReset.count('losses', currentStatistics().losses);
-        return [[statisticsReset.recordedLabel, shownWins + losses], [copy[9], shownWins], [copy[10], losses]];
+        const entries = statisticsReset.records(Object.entries(results.records));
+        return { wins: shownWins, losses, outcomes: scoring.recordedOutcomes(entries, shownWins, losses) };
       }
     });
-    if (progressDialog.open) renderWinRate();
   }
 
   function render(deferVictory = false) {

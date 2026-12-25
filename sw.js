@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.37.6';
+const cacheName = cachePrefix + '1.38.0';
 const scope = self.registration.scope;
 const assetNames = [
 
