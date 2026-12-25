@@ -1,3 +1,7 @@
+## 1.39.0
+
+- Wspólny zegar liczy czas od pierwszego ruchu. Możesz wstrzymać grę i wznowić ją także po zamknięciu aplikacji. Czas w tle nie wlicza się do wyniku. Znak ≈ wskazuje czas od wznowienia starszego zapisu.
+
 ## 1.38.0
 
 - Wspólny wykres odsetka wygranych wskazuje, kiedy starsze liczniki obejmują więcej partii niż zapisana historia.

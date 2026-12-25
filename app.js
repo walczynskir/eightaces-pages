@@ -1,5 +1,6 @@
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.20.0-b076ac91f34f';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.20.0-b076ac91f34f';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.21.0-2dade9599996';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.21.0-2dade9599996';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.21.0-2dade9599996';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -129,17 +130,26 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   const refKey = ref => ref.group + (ref.index ?? '') + (ref.count > 1 ? '-' + ref.count : '');
 
   const saveValue = () => ({ prefs, state, initialState, history, future, wins, rewarded, scenicRewards: true, legacyCopper, unlockedThemes: earnedThemes(), results, session });
-  const serializeSave = () => JSON.stringify(saveValue());
   const lost = () => results.records[session.id]?.outcome === 'loss';
 
   function save() {
     try {
-      localStorage.setItem(key, serializeSave());
+      clockStore.write(saveValue(), clock.snapshot());
       saved = true;
     } catch { saved = false; }
   }
 
   const board = byId('tableau').closest('.gc-solitaire-panel');
+  const clockStore = createClockStore(key);
+  const clock = mountSolitaireClock(board, {
+    language: prefs.language, saved: loadedSave?.timing,
+    started: history.length > 0 || future.length > 0 || Boolean(state.drawn.length),
+    finished: engine.won(state) || lost(),
+    onCheckpoint() {
+      try { clockStore.checkpoint(clock.snapshot()); } catch { saved = false; }
+    },
+    onPauseChange() { stack.reset(); selected = undefined; render(); },
+  });
   const motion = GamesChestCardMotion.mount(board);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const stockNode = () => board.querySelector('[data-action="draw"]');
@@ -305,10 +315,11 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   }
 
   function action(apply, nextSelection, origins) {
-    if (lost()) return false;
+    if (clock.paused || lost()) return false;
     stack.reset();
     const previous = structuredClone(state);
     if (!apply()) return false;
+    clock.start();
     history.push(previous);
     future = [];
     selected = nextSelection;
@@ -318,6 +329,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       engine.move(state, from, to);
     }
     if (engine.won(state)) {
+      clock.finish();
       scoring.finish(results, session, 'win', 'completed', Date.now());
       wins = scoring.winCount(results);
       rewarded = true;
@@ -439,6 +451,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   }
 
   function render(deferVictory = false) {
+    clock.setLanguage(prefs.language);
     motion.cancel();
     if (state.drawn.length) selected = drawnRef;
     updateRouteSearch();
@@ -479,7 +492,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     byId('undo').setAttribute('aria-label', undo);
     byId('undo').title = undo;
     byId('undo').hidden = !prefs.showUndo;
-    byId('undo').disabled = lost() || history.length === 0;
+    byId('undo').disabled = clock.paused || lost() || history.length === 0;
     SolitaireHelp(byId('rules'), prefs.language, state.kingsOnly);
     byId('save-note').textContent = saved ? '' : tr('Could not save the game. Browser storage may be blocked.');
     const [countsLabel, countsNote, undoLabel, undoNote, redo] = solitaireDisplayOptions[prefs.language] ?? solitaireDisplayOptions.pl;
@@ -494,7 +507,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     byId('redo').title = redo;
     const finished = engine.won(state);
     byId('redo').hidden = !prefs.showUndo || finished;
-    byId('redo').disabled = lost() || future.length === 0;
+    byId('redo').disabled = clock.paused || lost() || future.length === 0;
     const pileLabel = (label, count) => prefs.showCounts ? label + ' · ' + count : label;
     const count = state.goals.reduce((total, pile) => total + pile.length, 0);
     board.classList.toggle("game-won", finished);
@@ -725,7 +738,8 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       const nextSave = { ...saveValue(), prefs: nextPrefs, results: nextResults, session: nextSession,
         state: nextState, initialState: nextInitial, history: [], future: [], rewarded: false };
       // Persist the result and replacement together before changing the visible game.
-      localStorage.setItem(key, JSON.stringify(nextSave));
+      clockStore.write(nextSave, null);
+      clock.reset();
       Object.assign(prefs, nextPrefs);
       results = nextResults;
       session = nextSession;
@@ -747,7 +761,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     return saved;
   }
   function stepHistory(from, to) {
-    if (lost() || !prefs.showUndo || !from.length) return;
+    if (clock.paused || lost() || !prefs.showUndo || !from.length) return;
     stack.reset();
     const current = state;
     to.push(current);
@@ -763,11 +777,13 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   byId('undo').onclick = () => stepHistory(history, future);
   byId('redo').onclick = () => stepHistory(future, history);
   byId('end-blocked-game').onclick = () => {
-    if (transitioning || !isBlocked(engine.won(state))) return;
+    if (clock.paused || transitioning || !isBlocked(engine.won(state))) return;
     const nextResults = structuredClone(results);
     if (!scoring.finish(nextResults, session, 'loss', 'completed', Date.now())) return;
     try {
-      localStorage.setItem(key, JSON.stringify({ ...saveValue(), results: nextResults }));
+      const timing = clock.snapshot();
+      clockStore.write({ ...saveValue(), results: nextResults }, timing && { ...timing, finished: true });
+      clock.finish();
       results = nextResults;
       selected = undefined;
       saved = true;
@@ -844,7 +860,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     const nextSave = { ...saveValue(), prefs: nextPrefs, results: merged.results,
       legacyCopper: merged.legacyCopper, unlockedThemes: merged.unlockedThemes,
       wins: scoring.winCount(merged.results) };
-    try { localStorage.setItem(key, JSON.stringify(nextSave)); }
+    try { clockStore.write(nextSave, clock.snapshot()); }
     catch {
       byId('progress-import-error').textContent = (preferencesTransferStrings[prefs.language] ?? preferencesTransferStrings.en)[12];
       byId('progress-import-error').hidden = false;

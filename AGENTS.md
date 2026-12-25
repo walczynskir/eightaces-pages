@@ -116,3 +116,5 @@ Od Games Chest UI 1.11.1 opisy pod ⓘ w Ustawieniach i Nowej grze otwierają si
 - Od Games Chest UI 1.18.3 przypięta belka w pionowym pełnym ekranie ma przezroczyste tło. Jej przyciski używają wypełnienia, obramowania i narożników aktywnej palety. Pola motywu i języka używają powierzchni z biblioteki. Sprawdzaj `npm run check:ui` po zmianie motywu i obrocie z A+ oraz RTL.
 
 - Od Games Chest UI 1.20.0 w pasjansach podłącz statystyki przez `metricsList` i `solitaire: () => ({ outcomes })` w `progress-overview`. Przekazuj po jednym `win` lub `loss` na rozliczoną partię, od najstarszej. Zachowuj reguły gry, nagrody i starsze kopie. Liczniki bez historii przekaż osobno w `wins` i `losses`. Sprawdź pusty widok, ostatni punkt wykresu, ponowny import, A+ i RTL po obrocie.
+
+- W module `game-clock` od Games Chest UI 1.21.0 używaj `mountSolitaireClock` i `createClockStore`. Przechowuj `timing` przy bieżącej partii. Sprawdzaj pierwszą akcję, pauzę, ponowne otwarcie, starszy zapis i obrót z A+ oraz RTL.

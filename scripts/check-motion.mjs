@@ -151,6 +151,7 @@ async function check(language) {
   }
   await page.goto(url);
   await load();
+  assert.equal((await saved()).timing, null);
   await checkPanel(0);
   const portraitCard = await el('.goals .playing-card').first().boundingBox();
   await drawFromEdge();
@@ -158,6 +159,13 @@ async function check(language) {
   await el('[data-card="waste"]').tap();
   await flight('move', 1);
   assert.equal((await saved()).state.waste.length, 1);
+  const pause = el('.gc-game-clock button');
+  await pause.tap();
+  const frozen = await saved();
+  assert.equal(frozen.timing.paused, true);
+  assert.ok(await el('#undo').isDisabled());
+  await pause.tap();
+  assert.deepEqual((await saved()).state, frozen.state);
   await el('#undo').tap();
   assert.ok((await flight('undo', 1)).back);
   assert.equal((await saved()).state.waste.length, 0);
@@ -279,6 +287,7 @@ async function check(language) {
   await flight('finish', 8);
   await settled();
   await el('.shared-victory').waitFor();
+  assert.ok((await saved()).timing.finished);
   await tapDrawer();
   await el('.gc-toolbar-dismiss').tap();
   await page.waitForFunction(() => document.activeElement.matches('.gc-toolbar-toggle'));
