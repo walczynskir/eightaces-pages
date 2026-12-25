@@ -47,7 +47,7 @@
 - Kolory nagłówka, jego selektorów i paska „Moje postępy” określa aktywna paleta `@games-chest/ui`. Klasyczny używa wspólnego jasnozielonego tła tych elementów.
 
 - Nagłówek korzysta z modułu `game-header` biblioteki `@games-chest/ui`. Zachowuj istniejące elementy marki, identyfikatory kontrolek i zapis preferencji gry. Układ i listę języków z flagami rozwijaj w bibliotece.
-- `game-update.js`, `game-update.css` i `game-install.js` generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Komunikat pobiera kolory i promienie z aktywnej palety. Gra wskazuje `version.json` względem strony, zachowuje własną obsługę service workera i ustawia 45 sekund na przejęcie kontroli w `data-update-timeout-ms`.
+- `game-update.js`, `game-update.css` i `game-install.js` generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Komunikat pobiera kolory i promienie z aktywnej palety. Gra wskazuje `version.json` względem strony i zachowuje własną obsługę service workera.
 
 - Wprowadzenie korzysta z modułu `welcome` przypiętej biblioteki UI. Zachowuj treść gry, zapis wyboru „Nie wyświetlaj więcej” i przywracanie fokusu po zamknięciu.
 
@@ -118,3 +118,5 @@ Od Games Chest UI 1.11.1 opisy pod ⓘ w Ustawieniach i Nowej grze otwierają si
 - Od Games Chest UI 1.20.0 w pasjansach podłącz statystyki przez `metricsList` i `solitaire: () => ({ outcomes })` w `progress-overview`. Przekazuj po jednym `win` lub `loss` na rozliczoną partię, od najstarszej. Zachowuj reguły gry, nagrody i starsze kopie. Liczniki bez historii przekaż osobno w `wins` i `losses`. Sprawdź pusty widok, ostatni punkt wykresu, ponowny import, A+ i RTL po obrocie.
 
 - W module `game-clock` od Games Chest UI 1.21.0 używaj `mountSolitaireClock` i `createClockStore`. Przechowuj `timing` przy bieżącej partii. Sprawdzaj pierwszą akcję, pauzę, ponowne otwarcie, starszy zapis i obrót z A+ oraz RTL.
+
+- Od Games Chest UI 1.21.2 aktualizacje PWA prowadzi wspólny moduł `pwa`. Zachowaj `game-update-activate`, `game-update-version` oraz `clients.claim()`. Aktywuj oczekującą aktualizację na żądanie. Pozostaw wygląd, ponowienie i przeładowanie bibliotece. Sprawdź aktualizację z poprzedniego wydania, kolejną z wolnym pobieraniem, ponowienie po błędzie, zapis partii i start offline.

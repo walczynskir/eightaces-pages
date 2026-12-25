@@ -1,3 +1,7 @@
+## 1.39.2
+
+- Przycisk aktualizacji pokazuje postęp. Po wolnym pobieraniu gra sama otwiera nową wersję. W razie błędu możesz ponowić próbę.
+
 ## 1.39.1
 
 - Na telefonie ikona stosu, pasek postępu, licznik kart i zegar mieszczą się w jednym wierszu.
