@@ -1,6 +1,6 @@
-import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.21.2-03e1919a93a5';
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.21.2-03e1919a93a5';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.21.2-03e1919a93a5';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.22.0-f903801fd7fa';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.22.0-f903801fd7fa';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.22.0-f903801fd7fa';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;

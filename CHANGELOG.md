@@ -1,3 +1,7 @@
+## 1.39.3
+
+- Dodano do `check:ui` test wolnej i przerwanej aktualizacji, ponowienia oraz odtworzenia zapisu offline.
+
 ## 1.39.2
 
 - Przycisk aktualizacji pokazuje postęp. Po wolnym pobieraniu gra sama otwiera nową wersję. W razie błędu możesz ponowić próbę.
