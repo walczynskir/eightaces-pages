@@ -1,3 +1,7 @@
+## 1.39.1
+
+- Na telefonie ikona stosu, pasek postępu, licznik kart i zegar mieszczą się w jednym wierszu.
+
 ## 1.39.0
 
 - Wspólny zegar liczy czas od pierwszego ruchu. Możesz wstrzymać grę i wznowić ją także po zamknięciu aplikacji. Czas w tle nie wlicza się do wyniku. Znak ≈ wskazuje czas od wznowienia starszego zapisu.

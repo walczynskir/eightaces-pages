@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "1.21.0",
-  "revision": "2dade95999961878bec8bca1fb9538b44a9148b6",
+  "version": "1.21.1",
+  "revision": "decb4cdf98962d31ad7ddd223b32085d1965c6a7",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -115,7 +115,7 @@
     "card-motion.js": "a411a7b073449f4724dcc1dc8087796123b8020f86583c9c03a35622bcb39ca7",
     "card-stack.js": "73cc3578d7828a22b3ab81a554cca1c2d10fd081c1f19ed1a80f0235f061a251",
     "card-stack.css": "db3940fd5a243996cd766722dab30f3073260c965923e5c33ae4c5ba0cb4c7d9",
-    "solitaire-panel.css": "6b206da2f5b6d2e5c8350c8216191d2772efcccc0f859fb7ca1362408d071fe3",
+    "solitaire-panel.css": "e701a4e0fe0ed333dcf31946594c8c1527f7d2d8589dc69c2987e2b3075f2aa8",
     "solitaire-board.css": "92e183ac6580eab07b9affedd536dfe18f815fe4b4293f1bdf8f7c29267fd14c",
     "solitaire-board.js": "80111f573a7b4be2f40b5523980bc4fa033d092fd8bf1144a004d8474e848a2e",
     "solitaire-preview.css": "6410798feac62e157e568c7b1db21bc6832d123e3887d0f2d66c6862c599ac3a",
