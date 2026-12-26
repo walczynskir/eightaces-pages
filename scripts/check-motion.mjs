@@ -184,8 +184,13 @@ async function check(language) {
         const gallery = el('#theme-gallery[open]');
         await gallery.waitFor();
         await markers(gallery.frameLocator('[data-theme-choice="classic"] iframe'));
+        // The native close event restores focus after the dialog is hidden.
+        await gallery.evaluate(dialog => {
+          window.galleryClosed = new Promise(resolve => dialog.addEventListener('close', () => resolve(), { once: true }));
+        });
         await page.keyboard.press('Escape');
-        await gallery.waitFor({state:'hidden'});
+        await page.evaluate(() => window.galleryClosed);
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'theme');
       }
     }
     assert.deepEqual((await saved()).state, before);
