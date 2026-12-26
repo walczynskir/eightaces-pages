@@ -1,3 +1,7 @@
+## 1.42.0
+
+- Gra pobiera aktualizacje w tle. Po zamknięciu wszystkich kart gry kolejne uruchomienie wczyta gotowe wydanie i zapis partii. Powrót z tła nie przerywa gry.
+
 ## 1.41.0
 
 - Puste stosy docelowe pokazują literę A. Gdy w parze jest już jeden as, drugi stos podpowiada jego kolor. Nadal można położyć dowolnego asa na każdym pustym stosie.
