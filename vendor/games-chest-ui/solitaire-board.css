@@ -9,6 +9,18 @@
   box-shadow: none;
   pointer-events: none;
 }
+.solitaire-board .goals .empty > .gc-pile-marker {
+  font-size: calc(.5 * var(--card-width));
+  line-height: 1;
+  opacity: .76;
+}
+.solitaire-board .goals .empty > .gc-pile-marker[data-gc-suit] {
+  font-size: calc(.42 * var(--card-width));
+  line-height: 1.15;
+}
+:root:is([data-high-contrast], [data-theme="contrast"], [data-gc-palette="contrast"]) .solitaire-board .goals .empty > .gc-pile-marker {
+  opacity: 1;
+}
 /* One measurement drives both the overlap and the available index width.
    Rows grow away from the centre, also on an RTL page. */
 .solitaire-board .card-row {

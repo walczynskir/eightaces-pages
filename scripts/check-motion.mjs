@@ -110,7 +110,13 @@ async function check(language) {
     await page.evaluate(({ language, scene }) => {
       const rows = [[11, 23, 9], [77], [], [], [101], [91], [59], [61]];
       const goals = Array.from({ length: 8 }, () => []);
-      const stock = Array.from({ length: 104 }, (_, i) => i).filter(i => !rows.flat().includes(i));
+      if (scene === 'markers') {
+        goals[0] = [13, 14];
+        goals[2] = [26];
+        rows[6] = [65];
+      }
+      const used = new Set([...rows.flat(), ...goals.flat()]);
+      const stock = Array.from({ length: 104 }, (_, i) => i).filter(i => !used.has(i));
       if (scene === 'finish') {
         for (let i = 0; i < 8; i++) {
           goals[i] = Array.from({ length: 12 }, (_, j) => i * 13 + j);
@@ -149,7 +155,72 @@ async function check(language) {
     const status = await el('#turn-status').boundingBox();
     assert.ok(felt.y + felt.height < status.y);
   }
+  async function checkMarkers() {
+    await load('markers');
+    const before = (await saved()).state;
+    const target = el('[data-card="goals1"]');
+    const markers = async locator => {
+      const items = locator.locator('.goals .empty > .gc-pile-marker');
+      await items.first().waitFor();
+      assert.deepEqual(await items.allTextContents(), ['A♥', 'A♣', 'A', 'A', 'A', 'A']);
+      assert.ok(await items.evaluateAll(nodes => nodes.every(node => {
+        const rect = node.getBoundingClientRect();
+        const slot = node.parentElement.getBoundingClientRect();
+        return node.getAttribute('aria-hidden') === 'true' && getComputedStyle(node).pointerEvents === 'none'
+          && rect.width && rect.height && rect.left >= slot.left - .5 && rect.right <= slot.right + .5
+          && rect.top >= slot.top - .5 && rect.bottom <= slot.bottom + .5;
+      })));
+    };
+    for (const contrast of [false, true]) {
+      if (contrast) await el('#contrast').tap();
+      assert.equal(await el('#contrast').getAttribute('aria-pressed'), String(contrast));
+      for (const viewport of [portrait, landscape]) {
+        await page.setViewportSize(viewport);
+        await markers(page);
+        assert.equal(await el('.goals .gc-pc-solitaire').count(), 2);
+        assert.match(await target.getAttribute('aria-label'), language === 'ar' ? /آس القلوب/ : /as kier/);
+        if (contrast) assert.equal(await target.locator('span').evaluate(s => getComputedStyle(s).opacity), '1');
+        await el('#theme').tap();
+        const gallery = el('#theme-gallery[open]');
+        await gallery.waitFor();
+        await markers(gallery.frameLocator('[data-theme-choice="classic"] iframe'));
+        await page.keyboard.press('Escape');
+        await gallery.waitFor({state:'hidden'});
+      }
+    }
+    assert.deepEqual((await saved()).state, before);
+    // A diamond is still legal in the slot suggesting hearts.
+    await el('[data-card="rows5"]').press('Enter');
+    await el('[data-card="goals1"].legal').waitFor();
+    await el('[data-card="goals0"]').focus();
+    // macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
+    await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+    assert.ok(await target.evaluate(n => n === document.activeElement && n.matches(':focus-visible')));
+    await page.keyboard.press('Enter');
+    await settled();
+    assert.deepEqual((await saved()).state.goals[1], [91]);
+    assert.equal(await target.locator('.gc-pile-marker').count(), 0);
+    assert.ok(await target.evaluate(n => n === document.activeElement));
+    await el('#undo').tap();
+    await settled();
+    await markers(page);
+    await page.setViewportSize(portrait);
+    await el('body[data-gc-page-orientation="portrait"]').waitFor();
+    await el('[data-card="rows6"]').click({ trial: true });
+    await drag('[data-card="rows6"]', '[data-card="goals1"]');
+    await settled();
+    assert.deepEqual((await saved()).state.goals[1], [65]);
+    assert.equal(await target.locator('.gc-pile-marker').count(), 0);
+    await el('#undo').tap();
+    await settled();
+    await page.reload();
+    await markers(page);
+    assert.deepEqual((await saved()).state, before);
+    console.log(engine, language, 'A+ foundation hints, gallery, contrast, keyboard, drop, undo, reload OK');
+  }
   await page.goto(url);
+  await checkMarkers();
+  await page.setViewportSize(portrait);
   await load();
   assert.equal((await saved()).timing, null);
   await checkPanel(0);
@@ -235,7 +306,7 @@ async function check(language) {
   assert.ok(await el('.goals .empty.legal').evaluateAll(nodes =>
     nodes.length === 8 && nodes.every(n => getComputedStyle(n).outlineStyle === 'none')));
   await el('[data-card="rows5"]').tap();
-  assert.deepEqual((await flight('move', 1)).slot, { text: '·', border: 'dashed', aligned: true });
+  assert.deepEqual((await flight('move', 1)).slot, { text: 'A', border: 'dashed', aligned: true });
   assert.ok((await saved()).state.goals.flat().includes(91));
   await settled();
   assert.equal(await el('.gc-card-motion-slot').count(), 0);

@@ -33,7 +33,7 @@
     return element;
   }
 
-  function tableau(container, { rows, goals, incomingRow = -1 }, draw = value => card(value)) {
+  function tableau(container, { rows, goals, incomingRow = -1, foundationMarkers }, draw = value => card(value)) {
     const left = node('div', 'card-rows left-rows');
     const center = node('div', 'goals');
     center.dataset.gcPileKind = 'foundation';
@@ -56,6 +56,14 @@
     });
     goals.forEach((pile, index) => {
       const top = draw(pile.at(-1), { group: 'goals', index }, false);
+      const hint = foundationMarkers?.[index];
+      if (!pile.length && hint?.marker) {
+        top.replaceChildren(GamesChestPlayingCard.pileMarker(hint.marker));
+        if (hint.label) {
+          if (top.localName === 'span' && !top.hasAttribute('role')) top.setAttribute('role', 'img');
+          top.setAttribute('aria-label', hint.label);
+        }
+      }
       center.append(GamesChestPlayingCard.setPileSize(top, pile.length));
     });
     container.style.setProperty('--max-covered-count', Math.max(1, ...rows.map(pile => pile.length - 1)));

@@ -1,6 +1,6 @@
-import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.27.1-267c01a4ce05';
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.27.1-267c01a4ce05';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.27.1-267c01a4ce05';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.28.0-54a8bd5587c9';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.28.0-54a8bd5587c9';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.28.0-54a8bd5587c9';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -63,7 +63,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
         };
       }),
       featured: featuredThemes, current: prefs.theme, trigger: byId('theme'),
-      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.31.1`, label),
+      preview: ({ id, label }) => GamesChestThemeGallery.frame(`theme-preview.html?theme=${id}&v=1.41.0`, label),
       choose: applyTheme
     });
   }
@@ -558,7 +558,8 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       { element: wasteCard, count: state.waste.length }
     ], prefs.showCounts);
     const movable = state.rows.map((_, index) => state.drawn.length ? 1 : engine.sequenceLength(state, index));
-    boardView.tableau(byId('tableau'), state, (card, ref, covered) => {
+    const markers = foundationMarkers(state.goals, prefs.language);
+    boardView.tableau(byId('tableau'), { ...state, foundationMarkers: markers }, (card, ref, covered) => {
       const label = (ref.group === 'rows' ? row : goal) + ' ' + (ref.index + 1);
       const target = covered && ref.count > movable[ref.index] ? undefined : ref;
       return cardNode(card, covered ? label + ' · ×' + ref.count : label, empty, target);

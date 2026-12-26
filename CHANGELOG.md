@@ -1,3 +1,8 @@
+## 1.41.0
+
+- Puste stosy docelowe pokazują literę A. Gdy w parze jest już jeden as, drugi stos podpowiada jego kolor. Nadal można położyć dowolnego asa na każdym pustym stosie.
+- Plansza i galeria motywów korzystają ze wspólnych oznaczeń w Games Chest UI 1.28.0. Zasady gry i format zapisu pozostają bez zmian.
+
 ## 1.40.0
 
 - W oknie „Inne gry” można filtrować gry według kategorii także offline. Zmiana kategorii zachowuje rozmiar okna.
