@@ -1,3 +1,7 @@
+## 1.40.0
+
+- W oknie „Inne gry” można filtrować gry według kategorii także offline. Zmiana kategorii zachowuje rozmiar okna.
+
 ## 1.39.3
 
 - Dodano do `check:ui` test wolnej i przerwanej aktualizacji, ponowienia oraz odtworzenia zapisu offline.
