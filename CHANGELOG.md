@@ -1,3 +1,7 @@
+## 1.46.0
+
+- W pełnym ekranie gra domyślnie utrzymuje włączony ekran na obsługiwanych urządzeniach. Możesz to wyłączyć w Ustawieniach.
+
 ## 1.45.0
 
 - Wspólne okno „Nowa gra” z Games Chest UI 1.33.0. Strzałka udostępnia „Powtórz” dla bieżącego rozdania. Szybki start zachowuje ostatnie zatwierdzone zasady.
