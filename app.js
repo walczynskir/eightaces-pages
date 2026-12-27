@@ -1,6 +1,6 @@
-import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.31.1-495343508075';
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.31.1-495343508075';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.31.1-495343508075';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.33.0-04e9f628b899';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.33.0-04e9f628b899';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.33.0-04e9f628b899';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -484,7 +484,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     const newGameLabel = newGameLabels[i18n.languages.indexOf(prefs.language)] ?? newGameLabels[0];
     updateNewGame({
       label: newGameLabel,
-      optionsLabel: newGameLabel + ' / ' + repeatDealText()[1],
+      optionsLabel: newGameLabel + ' / ' + GamesChestNewGameDialog.replayLabel(prefs.language),
       confirmStart: !Object.hasOwn(results.records, session.id)
     });
     byId('language-label').textContent = tr('Language');
@@ -639,7 +639,10 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   const newGameControls = byId('new-game-controls');
   const newGameRules = byId('new-game-rules');
   const collapseNewGameRuleDescriptions = bindSettingsInfo(newGameRules);
-  const showNewGameDialog = GamesChestNewGameDialog.mount(newGameDialog, { sharedWindow: true });
+  const { open: showNewGameDialog } = GamesChestNewGameDialog.mountSolitaire(newGameDialog, {
+    keepSession: true,
+    onReplay: () => submitDeal('restart'),
+  });
   const updateNewGame = GamesChestNewGame.mount(newGameControls, {
     startId: 'new-game',
     onStart: opener => openNewGame(opener),
@@ -647,19 +650,6 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     optionsId: 'pick-variant',
     onOptions: opener => openNewGame(opener, true)
   });
-  const repeatDealCopy = {
-    pl: ['Powtórz', 'Powtórz rozdanie', 'Powtórzenie przywraca początkowy układ i kolejność talii z regułami tej partii.'],
-    en: ['Replay', 'Replay deal', 'Replay restores the starting layout and stock order with this game’s rules.'],
-    de: ['Wiederholen', 'Wiederholen (Spiel)', 'Die Wiederholung stellt den Startaufbau und die Talonreihenfolge mit den Regeln dieser Partie wieder her.'],
-    es: ['Repetir', 'Repetir reparto', 'Repetir restaura la disposición inicial y el orden del mazo con las reglas de esta partida.'],
-    fr: ['Rejouer', 'Rejouer la donne', 'Rejouer rétablit la disposition initiale et l’ordre de la pioche avec les règles de cette partie.'],
-    it: ['Rigioca', 'Rigioca la mano', 'Rigioca ripristina la disposizione iniziale e l’ordine del mazzo con le regole di questa partita.'],
-    uk: ['Повторити', 'Повторити роздачу', 'Повторення відновлює початкове розташування і порядок колоди за правилами цієї партії.'],
-    ar: ['إعادة', 'إعادة التوزيعة', 'تستعيد الإعادة ترتيب البطاقات وترتيب الرزمة في البداية مع قواعد هذه المباراة.'],
-    hi: ['दोहराएँ', 'दोहराएँ (वही बाँट)', 'दोहराने पर शुरुआती जमावट और गड्डी का क्रम इसी बाज़ी के नियमों के साथ लौट आते हैं।'],
-    'zh-Hans': ['重玩', '重玩本局', '重玩会恢复初始布局和牌库顺序，并沿用本局规则。']
-  };
-  const repeatDealText = () => repeatDealCopy[prefs.language] ?? repeatDealCopy.en;
   function openNewGame(opener, showOptions = false) {
     if (!showOptions && Object.hasOwn(results.records, session.id)) {
       startNewGame();
@@ -691,23 +681,17 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     const interrupted = !Object.hasOwn(results.records, session.id);
     byId('confirm-new-description').hidden = !interrupted;
     byId('confirm-new-description').textContent = replacementCopy[prefs.language] ?? replacementCopy.en;
-    const [shortRepeatLabel, repeatLabel, repeatDescription] = repeatDealText();
-    byId('confirm-repeat-description').hidden = !showOptions;
-    byId('confirm-repeat-description').textContent = repeatDescription;
-    const restart = byId('restart-deal');
-    restart.hidden = !showOptions;
-    restart.setAttribute('aria-label', repeatLabel);
-    byId('restart-deal-label').textContent = shortRepeatLabel;
     const accept = byId('accept-new');
     accept.querySelector('[data-gc-action-label]').textContent = byId('new-game').getAttribute('aria-label');
     accept.querySelector('[data-gc-action-compact]').textContent = prefs.language === 'pl' ? 'Nowa gra' : tr('New game');
-    showNewGameDialog({ opener });
-    newGameDialog.querySelector('.gc-new-game-dialog__body').scrollTop = 0;
+    showNewGameDialog({ opener, options: showOptions });
   }
   newGameDialog.querySelector('form').onsubmit = event => {
     event.preventDefault();
+    submitDeal(event.submitter?.value);
+  };
+  function submitDeal(choice) {
     if (pendingNewGame?.id !== session.id) return;
-    const choice = event.submitter?.value;
     if (choice !== 'start' && choice !== 'restart') return;
     const rules = choice === 'start' && pendingNewGame.showOptions
       ? Object.fromEntries(ruleNames.map(name => [name, byId(name).checked]))
@@ -721,7 +705,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       error.hidden = false;
       error.scrollIntoView({ block: 'nearest' });
     }
-  };
+  }
   newGameDialog.oncancel = () => { pendingNewGame = undefined; };
   newGameDialog.onclose = () => {
     // A queued close may belong to an earlier opening of this dialog.
