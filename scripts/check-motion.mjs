@@ -119,8 +119,9 @@ async function check(language) {
       const stock = Array.from({ length: 104 }, (_, i) => i).filter(i => !used.has(i));
       if (scene === 'finish') {
         for (let i = 0; i < 8; i++) {
-          goals[i] = Array.from({ length: 12 }, (_, j) => i * 13 + j);
-          rows[i] = [i * 13 + 12];
+          const first = Math.floor(i / 2) * 13 + (i % 2) * 52;
+          goals[i] = Array.from({ length: 12 }, (_, j) => first + j);
+          rows[i] = [first + 12];
         }
         stock.length = 0;
       }
@@ -130,7 +131,13 @@ async function check(language) {
         state.waste = stock.splice(0);
       }
       const prefs = { language, showCounts: true, showUndo: true, large: true, theme: language === 'ar' ? 'night-sky' : 'classic' };
-      localStorage.setItem('pasjans.v1', JSON.stringify({ state, prefs }));
+      const history = [];
+      if (scene === 'markers') {
+        const previous = structuredClone(state);
+        previous.rows[7].push(previous.goals[0].pop());
+        history.push(previous);
+      }
+      localStorage.setItem('pasjans.v1', JSON.stringify({ state, prefs, history }));
     }, { language, scene });
     await page.reload();
     await el('[data-card="rows0"]').waitFor();
@@ -158,11 +165,14 @@ async function check(language) {
   async function checkMarkers() {
     await load('markers');
     const before = (await saved()).state;
-    const target = el('[data-card="goals1"]');
+    const target = el('[data-card="goals3"]');
+    const migratedGoals = [[], [], [13, 14], [], [26], [], [], []];
+    assert.deepEqual(before.goals, migratedGoals);
+    assert.deepEqual((await saved()).history[0].goals[2], [13]);
     const markers = async locator => {
       const items = locator.locator('.goals .empty > .gc-pile-marker');
       await items.first().waitFor();
-      assert.deepEqual(await items.allTextContents(), ['A♥', 'A♣', 'A', 'A', 'A', 'A']);
+      assert.deepEqual(await items.allTextContents(), ['A♠', 'A♠', 'A♥', 'A♣', 'A♦', 'A♦']);
       assert.ok(await items.evaluateAll(nodes => nodes.every(node => {
         const rect = node.getBoundingClientRect();
         const slot = node.parentElement.getBoundingClientRect();
@@ -194,16 +204,20 @@ async function check(language) {
       }
     }
     assert.deepEqual((await saved()).state, before);
-    // A diamond is still legal in the slot suggesting hearts.
     await el('[data-card="rows5"]').press('Enter');
-    await el('[data-card="goals1"].legal').waitFor();
-    await el('[data-card="goals0"]').focus();
+    await el('[data-card="goals6"].legal').waitFor();
+    assert.equal(await target.evaluate(node => node.classList.contains('legal')), false);
+    await target.press('Enter');
+    assert.deepEqual((await saved()).state, before);
+    await el('[data-card="rows6"]').press('Enter');
+    await el('[data-card="goals3"].legal').waitFor();
+    await el('[data-card="goals2"]').focus();
     // macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
     await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
     assert.ok(await target.evaluate(n => n === document.activeElement && n.matches(':focus-visible')));
     await page.keyboard.press('Enter');
     await settled();
-    assert.deepEqual((await saved()).state.goals[1], [91]);
+    assert.deepEqual((await saved()).state.goals[3], [65]);
     assert.equal(await target.locator('.gc-pile-marker').count(), 0);
     assert.ok(await target.evaluate(n => n === document.activeElement));
     await el('#undo').tap();
@@ -212,16 +226,22 @@ async function check(language) {
     await page.setViewportSize(portrait);
     await el('body[data-gc-page-orientation="portrait"]').waitFor();
     await el('[data-card="rows6"]').click({ trial: true });
-    await drag('[data-card="rows6"]', '[data-card="goals1"]');
+    await drag('[data-card="rows6"]', '[data-card="goals3"]');
     await settled();
-    assert.deepEqual((await saved()).state.goals[1], [65]);
+    assert.deepEqual((await saved()).state.goals[3], [65]);
     assert.equal(await target.locator('.gc-pile-marker').count(), 0);
     await el('#undo').tap();
     await settled();
     await page.reload();
     await markers(page);
     assert.deepEqual((await saved()).state, before);
-    console.log(engine, language, 'A+ foundation hints, gallery, contrast, keyboard, drop, undo, reload OK');
+    await el('#undo').tap();
+    await settled();
+    assert.deepEqual((await saved()).state.goals[2], [13]);
+    await el('#redo').tap();
+    await settled();
+    assert.deepEqual((await saved()).state.goals, migratedGoals);
+    console.log(engine, language, 'A+ fixed foundations, gallery, contrast, keyboard, drop, migrated undo and redo OK');
   }
   await page.goto(url);
   await checkMarkers();
@@ -309,9 +329,9 @@ async function check(language) {
   await settled();
   await el('[data-card="rows5"]').tap();
   assert.ok(await el('.goals .empty.legal').evaluateAll(nodes =>
-    nodes.length === 8 && nodes.every(n => getComputedStyle(n).outlineStyle === 'none')));
+    nodes.length === 2 && nodes.every(n => getComputedStyle(n).outlineStyle === 'none')));
   await el('[data-card="rows5"]').tap();
-  assert.deepEqual((await flight('move', 1)).slot, { text: 'A', border: 'dashed', aligned: true });
+  assert.deepEqual((await flight('move', 1)).slot, { text: 'A♦', border: 'dashed', aligned: true });
   assert.ok((await saved()).state.goals.flat().includes(91));
   await settled();
   assert.equal(await el('.gc-card-motion-slot').count(), 0);
@@ -329,13 +349,13 @@ async function check(language) {
   await el('[data-card="rows5"]').tap();
   await page.waitForFunction(() => {
     const targets = document.querySelectorAll('.goals .empty.legal');
-    return targets.length === 8 && [...targets].every(n => {
+    return targets.length === 2 && [...targets].every(n => {
       const css = getComputedStyle(n);
       return css.outlineStyle === 'dashed' && css.outlineWidth === '2px' && css.boxShadow !== 'none';
     });
   });
-  await el('[data-card="goals0"]').tap();
-  assert.deepEqual((await saved()).state.goals[0], [91]);
+  await el('[data-card="goals6"]').tap();
+  assert.deepEqual((await saved()).state.goals[6], [91]);
   await load('recycle');
   const before = (await saved()).state;
   await el('[data-action="draw"]').tap();

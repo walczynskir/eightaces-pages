@@ -1,3 +1,7 @@
+## 1.44.0
+
+- Każdy kolor ma dwa stałe stosy. Puste pola pokazują asa, którego przyjmują. Starsze partie i historia ruchów zachowują karty, a stosy trafiają do rzędów swoich kolorów.
+
 ## 1.43.1
 
 - Ikony pauzy i wznowienia przy zegarze są mniejsze i bez ramki. Pole dotykowe nadal ma 44 × 44 px.

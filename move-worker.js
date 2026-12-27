@@ -1,4 +1,4 @@
-importScripts('engine.js?v=1.22.7');
+importScripts('engine.js?v=1.44.0');
 
 self.onmessage = ({ data: { state, from } }) => {
   if (!from) {

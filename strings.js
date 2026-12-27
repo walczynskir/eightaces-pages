@@ -68,33 +68,29 @@ const solitaireKingOption = {
   uk: ['Лише король у порожньому ряду', 'Вимкніть, щоб дозволити будь-яку карту, крім тузів.', 'Порожній ряд приймає лише короля.', 'Порожній ряд приймає будь-яку карту.']
 };
 
-// Neutral ace, suggestion prefix and ace names in deck order (♠ ♥ ♣ ♦).
-const foundationHints = {
-  pl: ['Dowolny as', 'Sugestia', 'as pik', 'as kier', 'as trefl', 'as karo'],
-  en: ['Any ace', 'Suggested', 'ace of spades', 'ace of hearts', 'ace of clubs', 'ace of diamonds'],
-  es: ['Cualquier as', 'Sugerencia', 'as de picas', 'as de corazones', 'as de tréboles', 'as de diamantes'],
-  de: ['Beliebiges Ass', 'Vorschlag', 'Pik-Ass', 'Herz-Ass', 'Kreuz-Ass', 'Karo-Ass'],
-  'zh-Hans': ['任意花色的A', '建议', '黑桃A', '红桃A', '梅花A', '方块A'],
-  hi: ['कोई भी इक्का', 'सुझाव', 'हुकुम का इक्का', 'पान का इक्का', 'चिड़ी का इक्का', 'ईंट का इक्का'],
-  fr: ['As au choix', 'Suggestion', 'as de pique', 'as de cœur', 'as de trèfle', 'as de carreau'],
-  ar: ['أي آس', 'اقتراح', 'آس البستوني', 'آس القلوب', 'آس السباتي', 'آس الماس'],
-  it: ['Qualsiasi asso', 'Suggerimento', 'asso di picche', 'asso di cuori', 'asso di fiori', 'asso di quadri'],
-  uk: ['Будь-який туз', 'Підказка', 'туз пік', 'туз черв', 'туз треф', 'туз бубон']
+// Ace names in deck order (♠ ♥ ♣ ♦).
+const foundationAceNames = {
+  pl: ['as pik', 'as kier', 'as trefl', 'as karo'],
+  en: ['ace of spades', 'ace of hearts', 'ace of clubs', 'ace of diamonds'],
+  es: ['as de picas', 'as de corazones', 'as de tréboles', 'as de diamantes'],
+  de: ['Pik-Ass', 'Herz-Ass', 'Kreuz-Ass', 'Karo-Ass'],
+  'zh-Hans': ['黑桃A', '红桃A', '梅花A', '方块A'],
+  hi: ['हुकुम का इक्का', 'पान का इक्का', 'चिड़ी का इक्का', 'ईंट का इक्का'],
+  fr: ['as de pique', 'as de cœur', 'as de trèfle', 'as de carreau'],
+  ar: ['آس البستوني', 'آس القلوب', 'آس السباتي', 'آس الماس'],
+  it: ['asso di picche', 'asso di cuori', 'asso di fiori', 'asso di quadri'],
+  uk: ['туз пік', 'туз черв', 'туз треф', 'туз бубон']
 };
 
 function foundationMarkers(goals, language) {
   const [, , , , , , , goal, empty] = solitaireStrings[language] ?? solitaireStrings.pl;
-  const [any, suggested, ...names] = foundationHints[language] ?? foundationHints.pl;
-  const suits = goals.map(pile => pile.length ? GamesChestSolitaireBoard.cardData(pile[0]).suit : null);
+  const names = foundationAceNames[language] ?? foundationAceNames.pl;
   return goals.map((pile, index) => {
     if (pile.length) return;
-    // Manual play can split a pair across rows. Never suggest a third ace.
-    const mate = suits[index ^ 1];
-    const pair = mate && suits.indexOf(mate) === suits.lastIndexOf(mate);
-    const hint = pair ? suggested + ' · ' + names['♠♥♣♦'.indexOf(mate)] : any;
+    const suit = PasjansEngine.foundationSuit(index);
     return {
-      marker: pair ? 'A' + mate : 'A',
-      label: [goal + ' ' + (index + 1), empty, hint].join(' · ')
+      marker: 'A' + '♠♥♣♦'[suit],
+      label: [goal + ' ' + (index + 1), empty, names[suit]].join(' · ')
     };
   });
 }

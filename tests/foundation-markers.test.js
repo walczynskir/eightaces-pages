@@ -4,37 +4,34 @@ const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
 const context = {};
-for (const file of ['vendor/games-chest-ui/solitaire-board.js', 'strings.js']) {
+for (const file of ['engine.js', 'strings.js']) {
   runInNewContext(readFileSync(file, 'utf8'), context);
 }
 const { foundationMarkers } = context;
 
-test('a started pair suggests the same suit on either side, even after the pile grows', () => {
-  const goals = [[0, 1], [], [], [65], [], [], [39], [91]];
+test('every empty foundation shows the ace that can start it', () => {
+  const goals = Array.from({ length: 8 }, () => []);
   const original = structuredClone(goals);
   const hints = foundationMarkers(goals, 'en');
   assert.deepEqual(Array.from(hints, item => item?.marker),
-    [undefined, 'A♠', 'A♥', undefined, 'A', 'A', undefined, undefined]);
-  assert.match(hints[2].label, /Foundation 3 · Empty · Suggested · ace of hearts/);
-  assert.match(hints[4].label, /Any ace/);
+    ['A♠', 'A♠', 'A♥', 'A♥', 'A♣', 'A♣', 'A♦', 'A♦']);
+  assert.match(hints[2].label, /Foundation 3 · Empty · ace of hearts/);
   assert.deepEqual(goals, original);
 });
 
-test('split pairs never suggest a third ace, and removing one restores the suggestion', () => {
-  const goals = [[26], [], [], [78], [], [], [], []];
-  const hints = foundationMarkers(goals, 'pl');
-  assert.equal(hints[1].marker, 'A');
-  assert.equal(hints[2].marker, 'A');
-  goals[0].pop();
-  assert.equal(foundationMarkers(goals, 'pl')[2].marker, 'A♣');
-  assert.equal(foundationMarkers(goals, 'pl')[1].marker, 'A');
+test('occupied foundations hide the marker and undo can reveal it again', () => {
+  const goals = [[], [], [], [], [26, 27], [], [], []];
+  assert.equal(foundationMarkers(goals, 'pl')[4], undefined);
+  assert.equal(foundationMarkers(goals, 'pl')[5].marker, 'A♣');
+  goals[4] = [];
+  assert.equal(foundationMarkers(goals, 'pl')[4].marker, 'A♣');
 });
 
 test('all supported languages name the slot and the hinted suit', () => {
   const languages = runInNewContext('Object.keys(solitaireStrings)', context);
   for (const language of languages) {
-    const labels = [0, 13, 26, 39].map(id => foundationMarkers([[id], []], language)[1].label);
+    const labels = [0, 2, 4, 6].map(index => foundationMarkers(Array.from({ length: 8 }, () => []), language)[index].label);
     assert.equal(new Set(labels).size, 4);
-    assert.ok(labels.every(label => label.includes('2') && !label.includes('undefined')));
+    assert.ok(labels.every((label, index) => label.includes(String(index * 2 + 1)) && !label.includes('undefined')));
   }
 });

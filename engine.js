@@ -1,7 +1,20 @@
 (function (root) {
   const rank = card => card % 13 + 1;
   const suit = card => Math.floor(card / 13) % 4;
+  const foundationSuit = index => Math.floor(index / 2);
   const top = pile => pile.at(-1);
+
+  function alignFoundations(state) {
+    const misplaced = state.goals.filter((cards, index) => cards.length && suit(cards[0]) !== foundationSuit(index));
+    if (!misplaced.length) return;
+    const goals = state.goals.map(cards => misplaced.includes(cards) ? [] : cards);
+    for (const cards of misplaced) {
+      const index = goals.findIndex((pile, slot) => !pile.length && foundationSuit(slot) === suit(cards[0]));
+      if (index < 0) return;
+      goals[index] = cards;
+    }
+    state.goals = goals;
+  }
 
   function deal({ sameSuit = false, recycle = false, kingsOnly = true } = {}, random = Math.random) {
     const deck = Array.from({ length: 104 }, (_, index) => index);
@@ -42,7 +55,7 @@
         return fitsRow(state, card, last);
       case 'goals':
         return from.group !== 'goals' && (last === undefined
-          ? rank(card) === 1
+          ? rank(card) === 1 && suit(card) === foundationSuit(to.index)
           : rank(card) === rank(last) + 1 && suit(card) === suit(last));
       case 'waste':
         return from.group === 'drawn';
@@ -244,42 +257,12 @@
     return applySelectionPlan(state, selectionPlan(state, from, to));
   }
 
-  function aceFoundation(state, from, rtl) {
-    const aceSuit = suit(top(pile(state, from)));
-    const occupied = state.goals.map(cards => cards.length ? suit(cards[0]) : undefined);
-    let best;
-    let bestScore = -1;
-
-    // Each row holds both aces of one suit. Try both color orders and both
-    // suit orders within each color, retaining as many existing piles as possible.
-    for (const firstColor of [0, 1]) {
-      for (const firstSuit of [firstColor, firstColor + 2]) {
-        const otherColor = 1 - firstColor;
-        for (const secondSuit of [otherColor, otherColor + 2]) {
-          const rowSuits = [firstSuit, secondSuit, (firstSuit + 2) % 4, (secondSuit + 2) % 4];
-          const left = 2 * rowSuits.indexOf(aceSuit) + (rtl ? 1 : 0);
-          const index = occupied[left] === undefined ? left : left ^ 1;
-          if (occupied[index] !== undefined) continue;
-          const score = occupied.reduce((total, existing, slot) =>
-            total + Number(existing === rowSuits[Math.floor(slot / 2)]), 0);
-          if (score > bestScore || (score === bestScore && index < best)) {
-            best = index;
-            bestScore = score;
-          }
-        }
-      }
-    }
-    return best === undefined ? undefined : { group: 'goals', index: best };
-  }
-
   function collectToFoundation(state, from, rtl = false) {
     if (from.group !== 'rows' && from.group !== 'waste' && from.group !== 'drawn') return false;
-    const isAce = rank(top(pile(state, from))) === 1;
     // The two visible columns contain alternating foundation indices.
     const first = rtl ? 1 : 0;
     const targets = state.goals.map((_, index) => ({ group: 'goals', index }));
-    const preferred = isAce ? aceFoundation(state, from, rtl) : undefined;
-    const to = preferred ?? targets.find(target => target.index % 2 === first && canMove(state, from, target))
+    const to = targets.find(target => target.index % 2 === first && canMove(state, from, target))
       ?? targets.find(target => canMove(state, from, target));
     if (!to || !move(state, from, to)) return false;
     if (from.group === 'rows') {
@@ -343,7 +326,7 @@
       return false;
     });
   }
-  const engine = { deal, rank, suit, top, pile, canMove, move, sequenceLength, selectionPlan, applySelectionPlan, canMoveSelection, moveSelection, collectToFoundation, finishPlan, finish, draw, won, hasImmediateMove, hasAvailableMove };
+  const engine = { deal, rank, suit, foundationSuit, alignFoundations, top, pile, canMove, move, sequenceLength, selectionPlan, applySelectionPlan, canMoveSelection, moveSelection, collectToFoundation, finishPlan, finish, draw, won, hasImmediateMove, hasAvailableMove };
   if (typeof module !== 'undefined') module.exports = engine;
   else root.PasjansEngine = engine;
 })(globalThis);

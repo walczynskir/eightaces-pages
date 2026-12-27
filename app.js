@@ -120,6 +120,8 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     }
   }
   let initialState = structuredClone(loadedSave?.initialState ?? history[0] ?? state);
+  // Keep old games and their undo/redo snapshots playable under the fixed foundation layout.
+  for (const snapshot of [state, initialState, ...history, ...future]) engine.alignFoundations(snapshot);
   const earnedThemes = () => progressBackup.earnedThemes(results, unlockedThemes);
   const themeLocked = theme => rewardIds.includes(theme) && !earnedThemes().includes(theme);
   if (themeLocked(prefs.theme) || !Object.hasOwn(themes, prefs.theme)) prefs.theme = 'classic';
@@ -262,7 +264,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       setTimeout(next, 0);
     };
     try {
-      search.worker = new Worker('move-worker.js?v=1.22.7');
+      search.worker = new Worker('move-worker.js?v=1.44.0');
       search.worker.onmessage = ({ data }) => data.done ? stop() : found(data.index, data.plan);
       search.worker.onerror = fallback;
       search.worker.onmessageerror = fallback;
@@ -286,7 +288,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     const search = { key, blocked: false };
     blockedSearch = search;
     try {
-      const worker = new Worker('move-worker.js?v=1.22.7');
+      const worker = new Worker('move-worker.js?v=1.44.0');
       search.worker = worker;
       const stop = () => {
         worker.terminate();
