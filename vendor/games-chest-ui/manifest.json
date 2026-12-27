@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "1.31.0",
-  "revision": "b7191fcdcd105b954c9bba8be8c2823329d23c25",
+  "version": "1.31.1",
+  "revision": "495343508075acea4446da6616ee1bef78dbe7b5",
   "game": "eightaces-pages",
   "modules": [
     "backup",
@@ -102,7 +102,7 @@
     "playing-card.css": "9df925d047adc166b4b5e35ee81646b22d6a38b76718d4e45c4c08f0eab9c662",
     "playing-card.js": "52d0f8c42a1aae4b9124944f4f1ae751fe195e97aa61f1173f35ba8c1f9ee96d",
     "game-clock.js": "dd4899d60b6fa4d15e6b7afb7dcf224798ab88fc4c345f6e13ff6e0de29dcd35",
-    "game-clock.css": "b54c339ebef2abd5abbd9dc744a8eb629a7e22ae3df088820294f2b83644367b",
+    "game-clock.css": "e866a2ac85c3fbaf43dca5fae3d11c734cbfba2f27d2a80ba76af47c06cfccbc",
     "game-prompt.css": "a0038a5bd57d2e2304ede39fbc339a51c2a2adc11f925a7bd71fb98361c38281",
     "game-panel.css": "80e2d056df299c714715dfd0a2315929347333ca2f3df4c80e0fdf7b225f70d0",
     "game-header.css": "9dd97e7e4d41a88e93efe5b23f1650ddac421207b311d8691b612342fd073b60",
@@ -127,7 +127,7 @@
     "card-motion.js": "e1fef55c01683982194c1ca78ad90771b448c6aac81e027a533d497f0d729e0c",
     "card-stack.js": "73cc3578d7828a22b3ab81a554cca1c2d10fd081c1f19ed1a80f0235f061a251",
     "card-stack.css": "db3940fd5a243996cd766722dab30f3073260c965923e5c33ae4c5ba0cb4c7d9",
-    "solitaire-panel.css": "e701a4e0fe0ed333dcf31946594c8c1527f7d2d8589dc69c2987e2b3075f2aa8",
+    "solitaire-panel.css": "7f69ce3e58655fd0e749648283af46a87bddb82c071fd5e1bc1155c5d88ddf06",
     "solitaire-board.css": "0fd9cd0c64a96a7ad9c875c32fe2e8b06f926bb1a0e05cae83f717ed3c43786a",
     "solitaire-board.js": "85c82f4b733132f4e246a112f5849d3673d9f3fef1cca37bef5fb0ecfad863f3",
     "solitaire-preview.css": "6410798feac62e157e568c7b1db21bc6832d123e3887d0f2d66c6862c599ac3a",

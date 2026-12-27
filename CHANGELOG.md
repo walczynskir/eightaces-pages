@@ -1,3 +1,7 @@
+## 1.43.1
+
+- Ikony pauzy i wznowienia przy zegarze są mniejsze i bez ramki. Pole dotykowe nadal ma 44 × 44 px.
+
 ## 1.43.0
 
 - Pięć szybkich dotknięć numeru wersji w stopce pozwala sprawdzić aktualizację i uruchomić grę ponownie z gotowym wydaniem. Automatyczne aktualizacje nadal działają w tle.
