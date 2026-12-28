@@ -1,3 +1,7 @@
+## 1.47.0
+
+- Po wygranej pod stołem pojawia się „Nowa gra”. Cofanie i przywracanie ruchów pozostawia wysuniętą belkę otwartą.
+
 ## 1.46.1
 
 - Strzałka ↓ w oknie pozwala przewinąć treść i znika po dotarciu do końca.

@@ -96,6 +96,23 @@ button.stock-card:not(:disabled):focus-visible {
   outline-offset: 3px;
 }
 
+.gc-solitaire-panel > #turn-status {
+  grid-column: 1;
+  min-block-size: max(44px, calc(2lh + 4px));
+}
+.gc-solitaire-panel.game-won > #turn-status {
+  clip-path: inset(50%);
+}
+#win-new-game {
+  grid-area: 3 / 1;
+  place-self: center;
+  min-block-size: 44px;
+  margin-block-start: clamp(5px, 1.5vmin, 12px);
+  color: var(--palette-primary-ink);
+  background: var(--palette-primary-bg);
+  border-color: var(--palette-primary-border);
+  border-radius: var(--palette-control-radius);
+}
 .table-only .solitaire > .gc-solitaire-panel {
   max-width: 760px;
   margin-inline: auto;

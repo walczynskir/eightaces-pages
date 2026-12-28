@@ -284,12 +284,20 @@ async function check(language) {
   await tapDrawer();
   await el('#undo').tap();
   await flight('undo', 1);
-  await drawer.tap();
+  await el('#undo').press('Enter');
+  await flight('undo', 1);
+  assert.equal(await drawer.getAttribute('aria-expanded'), 'true');
+  assert.equal(await el('#undo').isDisabled(), true);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'redo');
   await el('#redo').tap();
   await flight('redo', 1);
-  await drawer.tap();
+  await el('#redo').tap();
+  await flight('redo', 1);
+  assert.equal(await drawer.getAttribute('aria-expanded'), 'true');
   await el('#undo').tap();
   await flight('undo', 1);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement.matches('.gc-toolbar-toggle'));
   await settled();
   assert.equal((await saved()).state.drawn.length, 0);
   await el('[data-card="rows0-3"]').press('Enter');
@@ -374,6 +382,7 @@ async function check(language) {
   await el('.game-won').waitFor();
   await checkPanel(104);
   assert.equal((await saved()).wins, 1);
+  assert.ok(await el('#win-new-game').isVisible());
   await load('finish');
   await page.setViewportSize(landscape);
   await el('#fullscreen').tap();
@@ -384,6 +393,11 @@ async function check(language) {
   await settled();
   await el('.shared-victory').waitFor();
   assert.ok((await saved()).timing.finished);
+  assert.ok(await el('#win-new-game').evaluate(button => {
+    const box = button.getBoundingClientRect();
+    const table = document.querySelector('.gc-solitaire-panel__play').getBoundingClientRect();
+    return box.height >= 44 && box.top >= table.bottom && box.bottom <= innerHeight;
+  }));
   await tapDrawer();
   await el('.gc-toolbar-dismiss').tap();
   await page.waitForFunction(() => document.activeElement.matches('.gc-toolbar-toggle'));
@@ -399,6 +413,15 @@ async function check(language) {
   await checkPanel(104);
   assert.equal((await saved()).wins, 1);
   assert.deepEqual(await page.evaluate(() => window.flights), []);
+  await el('#win-new-game').press('Enter');
+  await el('#win-new-game').waitFor({ state: 'hidden' });
+  assert.equal(await el('#confirm-new-game').evaluate(dialog => dialog.open), false);
+  const replacement = await saved();
+  assert.equal(replacement.wins, 1);
+  assert.equal(Object.keys(replacement.results.records).length, 1);
+  assert.equal(replacement.state.stock.length, 64);
+  assert.equal(replacement.state.kingsOnly, true);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'draw');
   assert.deepEqual(errors, []);
   await page.close();
   console.log(engine, language, 'A+ draw, move, sequence, undo, redo, rotation, deal, finish, reload, reduced motion OK');

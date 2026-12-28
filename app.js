@@ -1,6 +1,6 @@
-import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.35.0-2e72a23fcfcb';
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.35.0-2e72a23fcfcb';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.35.0-2e72a23fcfcb';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.36.0-0c8bfbdb8e8d';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.36.0-0c8bfbdb8e8d';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.36.0-0c8bfbdb8e8d';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -523,6 +523,8 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     progress.setAttribute('aria-valuetext', tally);
     byId('foundation-count').textContent = tally;
     byId('turn-status').textContent = gameStatus;
+    winNewGame.hidden = !finished;
+    winNewGame.textContent = prefs.language === 'pl' ? 'Nowa gra' : tr('New game');
     const endGame = byId('end-blocked-game');
     endGame.hidden = !blocked;
     endGame.querySelector('[data-gc-toolbar-label]').textContent = tr('End game');
@@ -636,6 +638,11 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
     uk: 'Початок нового пасьянсу зарахує поточну партію як поразку.'
   };
   const newGameDialog = byId('confirm-new-game');
+  const winNewGame = byId('win-new-game');
+  winNewGame.onclick = () => {
+    openNewGame(winNewGame);
+    if (winNewGame.hidden) stockNode()?.focus({ preventScroll: true });
+  };
   const newGameControls = byId('new-game-controls');
   const newGameRules = byId('new-game-rules');
   const collapseNewGameRuleDescriptions = bindSettingsInfo(newGameRules);
