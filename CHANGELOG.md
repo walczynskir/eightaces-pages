@@ -1,3 +1,7 @@
+## 1.46.1
+
+- Strzałka ↓ w oknie pozwala przewinąć treść i znika po dotarciu do końca.
+
 ## 1.46.0
 
 - W pełnym ekranie gra domyślnie utrzymuje włączony ekran na obsługiwanych urządzeniach. Możesz to wyłączyć w Ustawieniach.
