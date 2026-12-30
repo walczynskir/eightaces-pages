@@ -1,3 +1,7 @@
+## 1.48.0
+
+- Nowa ikona gry w nagłówku, na karcie przeglądarki i przy instalacji na iOS i Androidzie. W oknie „Inne gry” dostępny jest pełny zestaw ikon także bez sieci.
+
 ## 1.47.0
 
 - Po wygranej pod stołem pojawia się „Nowa gra”. Cofanie i przywracanie ruchów pozostawia wysuniętą belkę otwartą.
