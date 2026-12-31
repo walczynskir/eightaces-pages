@@ -1,6 +1,6 @@
-import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.38.0-8b713c00dcc4';
-import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.38.0-8b713c00dcc4';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.38.0-8b713c00dcc4';
+import { createClockStore, mountSolitaireClock } from './vendor/games-chest-ui/game-clock.js?v=1.47.0-f63d7ffc3d5a';
+import { bindGamePageFullscreen, bindGamePageOrientation } from './vendor/games-chest-ui/game-page.js?v=1.47.0-f63d7ffc3d5a';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.47.0-f63d7ffc3d5a';
 (() => {
   const boardView = GamesChestSolitaireBoard;
   const engine = PasjansEngine;
@@ -335,6 +335,11 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
       scoring.finish(results, session, 'win', 'completed', Date.now());
       wins = scoring.winCount(results);
       rewarded = true;
+    }
+    const collected = board => board.goals.reduce((n, pile) => n + pile.length, 0);
+    if ((collected(previous) < 52 && collected(state) >= 52) || engine.won(state)) {
+      window.GamesChestCoins?.submit(JSON.stringify([initialState.rows, initialState.stock, state.sameSuit, state.recycle, state.kingsOnly]),
+        { progress:collected(state), won:engine.won(state) });
     }
     save();
     showMove(previous, nextSelection === drawnRef ? 'flip' : 'move', origins, finishOrder);
@@ -961,4 +966,12 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   if (!loadedSave) document.addEventListener('DOMContentLoaded', () => {
     if (!document.querySelector('dialog[open]')) showDeal();
   }, { once: true });
+
+  window.GamesChestCoins?.configure({
+    sky:()=>({available:!themeLocked('starry-sky'),reward:progressBackup.rewardProgress('starry-sky',results)}),
+    saved:()=>JSON.parse(localStorage.getItem(key))?.unlockedThemes?.includes('starry-sky'),
+    grant() { if (themeLocked('starry-sky')) { unlockedThemes.push('starry-sky'); save(); } },
+    use:()=>applyTheme('starry-sky'),
+    units:()=>foundationLabels[prefs.language]
+  });
 })();
