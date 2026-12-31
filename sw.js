@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.49.0';
+const cacheName = cachePrefix + '1.50.0';
 const scope = self.registration.scope;
 const assetNames = [
   "favicon-16.png", "favicon.svg", "maskable.svg",
@@ -135,6 +135,7 @@ const assetNames = [
   "vendor/games-chest-ui/progress-summary.css",
   "vendor/games-chest-ui/pwa-identity.js",
   "vendor/games-chest-ui/pwa-manifest.js",
+  "vendor/games-chest-ui/save-transfer.html",
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",
   "vendor/games-chest-ui/shared-palettes.css",

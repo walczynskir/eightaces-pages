@@ -1,3 +1,7 @@
+## 1.50.0
+
+- „Inne gry” korzystają z nowych, sprawdzonych adresów również offline. Zachowano historię ostatnich gier i identyfikatory zapisów.
+
 ## 1.49.0
 
 - W oknie „Moje postępy” znajdziesz saldo Chest Coins (GC), zasady i pięć ostatnich operacji. Po przeniesieniu 52 kart na bazy otrzymasz 100 GC, a za wygraną dodatkowe 200 GC.
