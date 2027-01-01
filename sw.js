@@ -1,5 +1,5 @@
 const cachePrefix = 'eight-aces-offline-';
-const cacheName = cachePrefix + '1.52.1';
+const cacheName = cachePrefix + '1.52.2';
 const scope = self.registration.scope;
 const assetNames = [
   "favicon-16.png", "favicon.svg", "maskable.svg",
